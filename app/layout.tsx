@@ -2,18 +2,31 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://jafarolawale.com'),
-  title: 'Jafar Olawale | Entrepreneur, Business Builder & Technology Enthusiast',
-  description: 'The professional portfolio of Jafar Olawale: business, real estate, technology, digital products and ideas.',
+  title: 'Jafar Olawale — Business, Property & Technology',
+  description: 'Jafar Olawale works across business, property and technology, turning curious ideas into useful ventures, products and experiences.',
   openGraph: {
-    title: 'Jafar Olawale — Building ideas into opportunities',
-    description: 'Entrepreneur. Business builder. Technology enthusiast.',
-    url: 'https://jafarolawale.com',
+    title: 'Jafar Olawale — Business × Property × Technology',
+    description: 'Independent thinker, builder and operator based in Lagos, Nigeria.',
     siteName: 'Jafar Olawale',
     type: 'website',
   },
 };
 
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Jafar Olawale',
+  description: 'I work across business, property and technology, turning curious ideas into useful ventures, products and experiences.',
+  sameAs: ['https://github.com/4Buckscodes'],
+};
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return (
+    <html lang="en">
+      <head>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
 }
