@@ -17,7 +17,12 @@ const person = {
   '@type': 'Person',
   name: 'Jafar Olawale',
   description: 'I work across business, property and technology, turning curious ideas into useful ventures, products and experiences.',
-  sameAs: ['https://github.com/4Buckscodes'],
+  sameAs: [
+    'https://github.com/4Buckscodes',
+    'https://www.linkedin.com/in/jafar-olawale?originalSubdomain=ng',
+    'https://www.facebook.com/jf.olawale/',
+    'https://www.instagram.com/jafar_olawale/',
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
