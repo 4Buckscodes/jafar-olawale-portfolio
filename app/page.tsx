@@ -94,7 +94,7 @@ export default function Home() {
       <section className="contact-section" id="contact">
         <div className="contact-top"><span>05 / THE NEXT CONVERSATION</span><span>LAGOS · WORKING EVERYWHERE</span></div>
         <div className="contact-main"><p className="eyebrow">HAVE A GOOD QUESTION, IDEA OR OPPORTUNITY?</p><h2>Let’s make<br/><em>something matter.</em></h2><div className="contact-actions"><a href="https://github.com/4Buckscodes" target="_blank" rel="noreferrer" className="btn-light">Find me on GitHub <Github size={16}/></a><a href="https://github.com/4Buckscodes/jafar-olawale-portfolio" target="_blank" rel="noreferrer" className="contact-repo">View this site’s source <MoveUpRight size={14}/></a></div></div>
-        <footer className="footer"><a className="wordmark footer-mark" href="#top">J<span>O</span>.</a><span>BUILT WITH CURIOSITY & INTENTION.</span><a href="#top">BACK TO TOP ↑</a><span>© 2026 JAFAR OLAWale</span></footer>
+        <footer className="footer"><a className="wordmark footer-mark" href="#top">J<span>O</span>.</a><span>BUILT WITH CURIOSITY & INTENTION.</span><a href="#top">BACK TO TOP ↑</a><span>© 2026 JAFAR OLAWALE</span></footer>
       </section>
     </main>
   );
