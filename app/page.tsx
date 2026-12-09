@@ -49,7 +49,7 @@ export default function Home() {
           <a href="#about">ABOUT</a><a href="#ventures">VENTURES</a><a href="#projects">PROJECTS</a><a href="#journey">JOURNEY</a><a href="#contact">CONTACT</a>
         </nav>
         <button className="button-ghost" style={{padding:'10px 13px'}} onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X size={16}/> : <Menu size={16}/>} <span style={{fontSize:9}}>MENU</span></button>
-        {menuOpen && <div style={{position:'absolute',right:0,top:70,background:'#1c2a32',border:'1px solid rgba(255,255,255,.16)',padding:18,minWidth:190,display:'grid',gap:16,zIndex:30}}>{[['About','#about'],['Ventures','#ventures'],['Projects','#projects'],['Journey','#journey'],['Contact','#contact']].map(([label,href])=><a key={href} href={href} onClick={closeMenu} style={{fontSize:12,color:'#e9e7df'}}>{label} ↗</a>)}</div>}
+        {menuOpen && <div className="mobile-menu">{[['About','#about'],['Ventures','#ventures'],['Projects','#projects'],['Journey','#journey'],['Contact','#contact']].map(([label,href])=><a key={href} href={href} onClick={closeMenu}>{label} ↗</a>)}</div>}
       </header>
 
       <section className="wrap hero" id="home">
@@ -77,8 +77,8 @@ export default function Home() {
           <h2 className="section-heading">Different interests.<br/><span className="serif">One continuous journey.</span></h2>
           <p className="section-intro">I’m interested in how ideas become useful businesses. My work and learning sit across entrepreneurship, property, technology, marketing and data. I enjoy understanding a problem, exploring what is possible and working through the steps required to make something real.</p>
           <div className="identity-grid">{identities.map((item)=><article className="identity-card" key={item.n}><span className="identity-number">{item.n} / FOCUS</span><h3>{item.title}</h3><p>{item.desc}</p></article>)}</div>
-          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:20,marginTop:36,flexWrap:'wrap'}}><span className="eyebrow" style={{color:'#8b7656'}}>CURIOUS BY NATURE. PRACTICAL BY INTENTION.</span><button className="button-ghost" style={{color:'var(--ink)',borderColor:'#b8b7b0'}} onClick={()=>setShowIntro(!showIntro)}>{showIntro ? 'Close introduction' : 'Read a little more'} <ArrowDownDownArrow/></button></div>
-          {showIntro && <div style={{maxWidth:700,marginTop:24,padding:25,borderLeft:'2px solid var(--gold)',background:'#e8e6df',color:'#465158',fontSize:14,lineHeight:1.9}}>My journey has not followed one straight professional path. It has moved through creative work, property, business development and technology. I see that range as an opportunity to connect perspectives: understanding customers, thinking about operations, exploring digital tools and learning how data can improve decisions. I value integrity, continuous learning, meaningful relationships and execution that can stand up to scrutiny.</div>}
+          <div className="intro-control"><span className="eyebrow intro-label">CURIOUS BY NATURE. PRACTICAL BY INTENTION.</span><button className="button-ghost light-button" onClick={()=>setShowIntro(!showIntro)}>{showIntro ? 'Close introduction' : 'Read a little more'} <ArrowDownRight size={14}/></button></div>
+          {showIntro && <div className="intro-expanded">My journey has not followed one straight professional path. It has moved through creative work, property, business development and technology. I see that range as an opportunity to connect perspectives: understanding customers, thinking about operations, exploring digital tools and learning how data can improve decisions. I value integrity, continuous learning, meaningful relationships and execution that can stand up to scrutiny.</div>}
         </div>
       </section>
 
@@ -86,7 +86,7 @@ export default function Home() {
         <div className="wrap">
           <div className="section-kicker eyebrow">02 / BUSINESS & VENTURES</div>
           <h2 className="section-heading">Ideas are interesting.<br/><span className="serif">Building is the work.</span></h2>
-          <p className="journey-copy" style={{maxWidth:600}}>A selection of businesses and initiatives I’m involved in exploring or developing. Each has a different stage, role and set of lessons. I distinguish active operations from concepts and projects in development.</p>
+          <p className="journey-copy venture-intro">A selection of businesses and initiatives I’m involved in exploring or developing. Each has a different stage, role and set of lessons. I distinguish active operations from concepts and projects in development.</p>
           <div className="venture-grid">{ventures.map((v)=><article className="venture-card" data-index={v.n} key={v.name}><div className="venture-meta"><span>{v.type}</span><span>{v.n}</span></div><div><h3>{v.name}</h3><p>{v.desc}</p></div><div className="card-foot"><span>{v.stage}</span><ArrowUpRight size={17}/></div></article>)}</div>
         </div>
       </section>
@@ -96,7 +96,7 @@ export default function Home() {
           <div className="section-kicker eyebrow">03 / SELECTED PROJECTS</div>
           <h2 className="section-heading">Experiments, products<br/><span className="serif">& things in progress.</span></h2>
           <p className="section-intro">Not every idea is a launched product. This is a transparent snapshot of digital projects and explorations, with room to add case studies and evidence as the work develops.</p>
-          <div style={{display:'flex',gap:8,flexWrap:'wrap',marginTop:35}}>{categories.map((c)=><button key={c} onClick={()=>setFilter(c)} className={filter===c?'button-primary':'button-ghost'} style={filter===c?{padding:'10px 14px'}:{padding:'10px 14px',color:'var(--ink)',borderColor:'#c4c2b9'}}>{c}</button>)}</div>
+          <div className="project-filters">{categories.map((c)=><button key={c} onClick={()=>setFilter(c)} className={filter===c?'button-primary':'button-ghost'}>{c}</button>)}</div>
           <div className="project-list">{filtered.map((p,i)=><article className="project-row" key={p.name}><span className="project-index">0{i+1}</span><div><h3>{p.name}</h3><p>{p.category}</p></div><span className="project-status">{p.status}</span><ArrowUpRight size={17}/></article>)}</div>
         </div>
       </section>
@@ -105,7 +105,7 @@ export default function Home() {
         <div className="wrap">
           <div className="section-kicker eyebrow">04 / PROFESSIONAL JOURNEY</div>
           <h2 className="section-heading">Learning across fields.<br/><span className="serif">Growing through practice.</span></h2>
-          <div className="journey-grid"><div><p className="journey-copy">My professional development has been shaped by practical business exposure, independent learning, project work and formal education. This timeline is an evolving record, not a claim that every area represents the same level of experience.</p><div style={{marginTop:35,color:'var(--gold)',fontFamily:'DM Mono',fontSize:10,letterSpacing:'.12em'}}>A WORK IN PROGRESS, BY DESIGN.</div></div><div className="timeline">{journey.map((j)=><article className="timeline-item" key={j.title}><span>{j.period}</span><div><h3>{j.title}</h3><p>{j.desc}</p></div></article>)}</div></div>
+          <div className="journey-grid"><div><p className="journey-copy">My professional development has been shaped by practical business exposure, independent learning, project work and formal education. This timeline is an evolving record, not a claim that every area represents the same level of experience.</p><div className="journey-note">A WORK IN PROGRESS, BY DESIGN.</div></div><div className="timeline">{journey.map((j)=><article className="timeline-item" key={j.title}><span>{j.period}</span><div><h3>{j.title}</h3><p>{j.desc}</p></div></article>)}</div></div>
         </div>
       </section>
 
@@ -114,15 +114,11 @@ export default function Home() {
           <div className="section-kicker eyebrow">05 / HOW I APPROACH THE WORK</div>
           <h2 className="section-heading">The principles behind<br/><span className="serif">the projects.</span></h2>
           <div className="principles"><article className="principle"><span>01 / THINK</span><h3>Stay curious.</h3><p>Ask better questions, understand the context and look beyond the obvious answer.</p></article><article className="principle"><span>02 / BUILD</span><h3>Make it useful.</h3><p>Turn ideas into practical systems, products and experiences that solve real problems.</p></article><article className="principle"><span>03 / GROW</span><h3>Keep improving.</h3><p>Learn from evidence, work with good people and make progress deliberately.</p></article></div>
-          <div className="contact-panel" id="contact"><div><div className="eyebrow">06 / OPEN TO MEANINGFUL CONNECTIONS</div><h2>Good work begins<br/>with a conversation.</h2></div><a className="button-primary" href="mailto:hello@jafarolawale.com?subject=Professional%20enquiry">Start a conversation <ArrowUpRight size={15}/></a></div>
+          <div className="contact-panel" id="contact"><div><div className="eyebrow">06 / OPEN TO MEANINGFUL CONNECTIONS</div><h2>Good work begins<br/>with a conversation.</h2></div><a className="button-primary contact-link" href="mailto:hello@jafarolawale.com?subject=Professional%20enquiry">Start a conversation <ArrowUpRight size={15}/></a></div>
         </div>
       </section>
 
       <footer className="wrap footer"><div className="footer-inner"><a className="brand-mark" href="#home">JO<span style={{color:'var(--gold)'}}>.</span></a><small>© 2026 Jafar Olawale · Building ideas into opportunities.</small><a href="#home" className="scroll-cue"><small>BACK TO TOP</small><ArrowUpRight size={14}/></a></div></footer>
     </main>
   );
-}
-
-function ArrowDownDownArrow() {
-  return <ArrowDownRight size={14}/>;
 }
