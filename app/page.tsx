@@ -71,7 +71,7 @@ export default function Home() {
         <div className="filters" role="group" aria-label="Filter projects">{['All','Ventures','Experiments'].map(x=><button key={x} type="button" aria-pressed={filter===x} className={filter===x?'active':''} onClick={()=>setFilter(x)}>{x}<span>{x==='All'?'06':x==='Ventures'?'03':'03'}</span></button>)}</div>
         <div className="work-grid">{filtered.map(item=><article className={'work-card '+item.accent} key={item.id}>
           <div className="card-visual"><span className="card-number">{item.id} / 06</span><div className="visual-mark"><span>{item.name==='Abundance Abode Realty'?'AA':item.name==='SparklySpace'?'S':item.name==='MyPadi AI'?'MP':item.name==='ReciMatch'?'R':item.name==='4BUCKSHUB'?'4B':'H'}</span></div><span className="visual-caption">{item.type}</span></div>
-          <div className="card-content"><div className="card-overline"><span>{item.type}</span><span>{item.status}</span></div><h3>{item.name}</h3><p>{item.description}</p><div className="tag-row">{item.tags.map(t=><span key={t}>{t}</span>)}</div></div>
+          <div className="card-content"><div className="card-overline"><span>{item.type}</span><span>{item.status}</span></div><h3>{item.name}</h3><p>{item.description}</p><div className="tag-row">{item.tags.map(t=><span key={t}>{t}</span>)}</div><a className="project-link" href={`/work/${item.id==='01'?'hamlet':item.id==='02'?'abundance-abode':item.id==='03'?'sparklyspace':item.id==='04'?'mypadi-ai':item.id==='05'?'recimatch':'4buckshub'}`}>Explore project <ArrowUpRight size={14}/></a></div>
         </article>)}</div>
         <p className="work-footnote"><Sparkles size={14}/> The work is evolving. More detailed case studies will be added as projects mature.</p>
       </section>
