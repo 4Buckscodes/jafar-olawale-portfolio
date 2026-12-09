@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, ArrowRight, Github, Menu, X, Sparkles, MoveUpRight } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, ArrowRight, Github, Linkedin, Instagram, Facebook, Menu, X, Sparkles, MoveUpRight } from 'lucide-react';
 
 const work = [
   { id:'01', name:'HAMLET', type:'PROPERTY TECHNOLOGY', status:'IN DEVELOPMENT', category:'Ventures', description:'A shortlet marketplace connecting guests with property owners, agents and property managers. Building the marketplace model, partner network and booking experience.', tags:['Marketplace','Product strategy','Real estate'], accent:'hamlet' },
@@ -94,7 +94,7 @@ export default function Home() {
 
       <section className="contact-section" id="contact">
         <div className="contact-top"><span>05 / THE NEXT CONVERSATION</span><span>LAGOS · WORKING EVERYWHERE</span></div>
-        <div className="contact-main"><p className="eyebrow">HAVE A GOOD QUESTION, IDEA OR OPPORTUNITY?</p><h2>Let’s make<br/><em>something matter.</em></h2><div className="contact-actions"><a href="https://github.com/4Buckscodes" target="_blank" rel="noreferrer" className="btn-light">Find me on GitHub <Github size={16}/></a><a href="https://github.com/4Buckscodes/jafar-olawale-portfolio" target="_blank" rel="noreferrer" className="contact-repo">View this site’s source <MoveUpRight size={14}/></a></div></div>
+        <div className="contact-main"><p className="eyebrow">HAVE A GOOD QUESTION, IDEA OR OPPORTUNITY?</p><h2>Let’s make<br/><em>something matter.</em></h2><div className="contact-actions"><a href="https://www.linkedin.com/in/jafar-olawale?originalSubdomain=ng" target="_blank" rel="noreferrer" className="btn-light">Connect on LinkedIn <Linkedin size={16}/></a><a href="https://github.com/4Buckscodes" target="_blank" rel="noreferrer" className="contact-repo">GitHub <Github size={15}/></a><a href="https://www.facebook.com/jf.olawale/" target="_blank" rel="noreferrer" className="contact-repo">Facebook <Facebook size={15}/></a><a href="https://www.instagram.com/jafar_olawale/" target="_blank" rel="noreferrer" className="contact-repo">Instagram <Instagram size={15}/></a></div><p className="contact-note">For professional conversations, partnerships and property enquiries, connect through LinkedIn.</p></div>
         <footer className="footer"><a className="wordmark footer-mark" href="#top">J<span>O</span>.</a><span>BUILT WITH CURIOSITY & INTENTION.</span><a href="#top">BACK TO TOP ↑</a><span>© 2026 JAFAR OLAWALE</span></footer>
       </section>
     </main>
