@@ -1,124 +1,101 @@
 'use client';
 
-import { ArrowDown, ArrowDownRight, ArrowUpRight, Menu, X } from 'lucide-react';
 import { useState } from 'react';
+import { ArrowDownRight, ArrowUpRight, ArrowRight, Github, Menu, X, Sparkles, MoveUpRight } from 'lucide-react';
 
-const identities = [
-  { n: '01', title: 'Business & ventures', desc: 'Exploring opportunities, shaping business models and building ventures around real needs.' },
-  { n: '02', title: 'Real estate', desc: 'Property consulting, market research and technology-enabled property experiences.' },
-  { n: '03', title: 'Technology', desc: 'Digital products, software workflows, AI experimentation and practical innovation.' },
-  { n: '04', title: 'Data & learning', desc: 'Developing an analytical foundation through Statistics and Data Science.' },
+const work = [
+  { id:'01', name:'HAMLET', type:'PROPERTY TECHNOLOGY', status:'IN DEVELOPMENT', category:'Ventures', description:'A shortlet marketplace connecting guests with property owners, agents and property managers. Building the marketplace model, partner network and booking experience.', tags:['Marketplace','Product strategy','Real estate'], accent:'hamlet' },
+  { id:'02', name:'Abundance Abode Realty', type:'REAL ESTATE', status:'BUSINESS PLATFORM', category:'Ventures', description:'A real estate business focused on property opportunities, consulting and services across the Nigerian market.', tags:['Property consulting','Business development'], accent:'abode' },
+  { id:'03', name:'SparklySpace', type:'SERVICE OPERATIONS', status:'DIGITAL PROJECT', category:'Ventures', description:'A cleaning-services project connecting customer bookings, service delivery and digital operations.', tags:['Service design','Web','Operations'], accent:'sparkly' },
+  { id:'04', name:'MyPadi AI', type:'PERSONAL AI', status:'EXPERIMENTING', category:'Experiments', description:'A personal assistant experiment exploring local AI models, automation and useful everyday workflows.', tags:['AI','Automation','Learning'], accent:'padi' },
+  { id:'05', name:'ReciMatch', type:'DIGITAL PRODUCT', status:'EXPLORATION', category:'Experiments', description:'A product concept exploring how people discover meals and connect recipes with their needs.', tags:['Product thinking','Concept'], accent:'reci' },
+  { id:'06', name:'4BUCKSHUB', type:'HOUSING + POWER', status:'CONCEPT', category:'Experiments', description:'An early concept exploring the relationship between housing access and reliable power solutions.', tags:['Housing','Energy','Concept'], accent:'bucks' },
 ];
 
-const ventures = [
-  { n: '01', name: 'HAMLET', type: 'Property technology · In development', desc: 'A shortlet marketplace concept connecting guests, property owners, agents and property managers. Work spans product planning, marketplace workflows, partner acquisition and technology integration.', stage: 'Product development' },
-  { n: '02', name: 'Abundance Abode Realty', type: 'Real estate · Business', desc: 'A real estate business identity focused on property opportunities, consulting and services in the Nigerian market.', stage: 'Business platform' },
-  { n: '03', name: 'SparklySpace', type: 'Services · Digital operations', desc: 'A cleaning services project combining a digital booking experience, customer communication and service operations.', stage: 'Digital project' },
-  { n: '04', name: 'Sparkles Laundry', type: 'Consumer services · Business initiative', desc: 'A physical laundry business initiative exploring service delivery, pricing, operational structure and growth.', stage: 'Business development' },
-];
-
-const projects = [
-  { name: 'MyPadi AI', category: 'Personal AI assistant', status: 'Experimentation' },
-  { name: 'ReciMatch', category: 'Culinary platform concept', status: 'Product exploration' },
-  { name: 'Enlync', category: 'Digital platform project', status: 'Exploration' },
-  { name: 'Zan Elimu', category: 'Education technology', status: 'Project exploration' },
-  { name: '4BUCKSHUB', category: 'Housing and power concept', status: 'Concept development' },
-];
-
-const journey = [
-  { period: 'FOUNDATIONS', title: 'Marketing & creative communication', desc: 'Developed experience and practical interest in freelance marketing, creative design, motion graphics, brand positioning and digital communication.' },
-  { period: '2022 →', title: 'Real estate & property consulting', desc: 'Built professional involvement in real estate, property research, client relationships and property opportunities.' },
-  { period: 'ONGOING', title: 'Entrepreneurship & business operations', desc: 'Explored and developed physical business initiatives, service models, operational plans and partnership opportunities.' },
-  { period: 'ONGOING', title: 'Digital products & technology', desc: 'Worked with web development workflows, product planning, APIs, databases, GitHub and deployment platforms.' },
-  { period: 'ACADEMIC', title: 'Data Science & analytical development', desc: 'Studying Data Science through the Department of Statistics at the University of Lagos, with interests in statistics, programming and analytical problem-solving.' },
+const principles = [
+  ['01','Understand the problem','Start with people, context and the real constraint. Not the fashionable solution.'],
+  ['02','Build with intention','Turn the idea into something useful, testable and clear enough to improve.'],
+  ['03','Learn in public','Stay curious, share what works and be honest about what is still being figured out.'],
 ];
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [filter, setFilter] = useState('All');
-  const [showIntro, setShowIntro] = useState(false);
-  const categories = ['All', 'AI', 'Platforms', 'Concepts'];
-  const filtered = projects.filter((p) => filter === 'All' || (filter === 'AI' && p.name === 'MyPadi AI') || (filter === 'Platforms' && ['ReciMatch','Enlync','Zan Elimu'].includes(p.name)) || (filter === 'Concepts' && p.name === '4BUCKSHUB'));
-  const closeMenu = () => setMenuOpen(false);
-
+  const [filter,setFilter] = useState('All');
+  const [menuOpen,setMenuOpen] = useState(false);
+  const filtered = work.filter(item => filter === 'All' || item.category === filter);
+  const nav = [['About','#about'],['Selected work','#work'],['Now','#now'],['Contact','#contact']];
   return (
-    <main className="site-shell">
-      <header className="wrap nav">
-        <a className="brand-mark" href="#home" aria-label="Jafar Olawale home">JO<span style={{color:'var(--gold)'}}>.</span></a>
-        <nav className="nav-links" aria-label="Main navigation">
-          <a href="#about">ABOUT</a><a href="#ventures">VENTURES</a><a href="#projects">PROJECTS</a><a href="#journey">JOURNEY</a><a href="#contact">CONTACT</a>
-        </nav>
-        <button className="button-ghost" style={{padding:'10px 13px'}} onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X size={16}/> : <Menu size={16}/>} <span style={{fontSize:9}}>MENU</span></button>
-        {menuOpen && <div className="mobile-menu">{[['About','#about'],['Ventures','#ventures'],['Projects','#projects'],['Journey','#journey'],['Contact','#contact']].map(([label,href])=><a key={href} href={href} onClick={closeMenu}>{label} ↗</a>)}</div>}
+    <main>
+      <header className="topbar">
+        <a href="#top" className="wordmark">J<span>O</span>.</a>
+        <nav className="desktop-nav">{nav.map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav>
+        <a className="top-cta" href="#contact">Let’s connect <ArrowUpRight size={14}/></a>
+        <button className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button>
+        {menuOpen && <nav className="mobile-nav">{nav.map(([label,href])=><a key={href} href={href} onClick={()=>setMenuOpen(false)}>{label}<ArrowUpRight size={14}/></a>)}</nav>}
       </header>
 
-      <section className="wrap hero" id="home">
-        <div className="hero-grid">
-          <div className="hero-copy">
-            <div className="eyebrow reveal" style={{color:'var(--gold)'}}>ENTREPRENEUR · BUSINESS BUILDER · TECHNOLOGY ENTHUSIAST</div>
-            <h1 className="display hero-title reveal delay-1">Building ideas<br/><span className="line-two serif">into opportunities.</span></h1>
-            <p className="hero-description reveal delay-2">I’m Jafar Olawale. I work across business, real estate and technology, exploring opportunities and developing solutions that connect ideas with real-world needs.</p>
-            <div className="hero-actions reveal delay-3">
-              <a className="button-primary" href="#ventures">Explore my work <ArrowUpRight size={14}/></a>
-              <a className="button-ghost" href="#about">A little about me <ArrowDownRight size={14}/></a>
+      <section className="hero" id="top">
+        <div className="hero-noise"/>
+        <div className="hero-inner">
+          <div className="hero-meta"><span className="availability"><i/> OPEN TO GOOD IDEAS & GOOD PEOPLE</span><span className="meta-location">LAGOS, NIGERIA · 06°27′N 03°24′E</span></div>
+          <div className="hero-main">
+            <div className="hero-copy">
+              <p className="eyebrow">INDEPENDENT THINKER / BUILDER / OPERATOR</p>
+              <h1>I make things<br/> <em>happen.</em></h1>
+              <p className="hero-lede">I’m Jafar Olawale. I work across <strong>business, property and technology</strong>, turning curious ideas into useful ventures, products and experiences.</p>
+              <div className="hero-links"><a className="btn-dark" href="#work">Explore selected work <ArrowUpRight size={16}/></a><a className="text-link" href="#about">A little about me <ArrowDownRight size={16}/></a></div>
+            </div>
+            <div className="hero-art" aria-label="Abstract Jafar Olawale monogram artwork">
+              <div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/>
+              <div className="art-stamp"><span>JO</span><small>IDEAS INTO<br/>OPPORTUNITY</small></div>
+              <div className="art-disc"><div className="disc-core">J<span>O</span></div></div>
+              <div className="art-side-note">CURIOUS BY DEFAULT<br/>INTENTIONAL BY DESIGN</div>
+              <div className="art-index">FIG. 001 / PERSONAL INDEX</div>
             </div>
           </div>
-          <div className="portrait-stage reveal delay-2" aria-label="Portrait placeholder for Jafar Olawale">
-            <div className="orbit"/><div className="portrait-frame"><div className="portrait-inner"><div className="portrait-caption"><span>Jafar Olawale</span><span>Profile / 001</span></div></div></div>
-            <div style={{position:'absolute',right:0,top:'14%',writingMode:'vertical-rl',fontFamily:'DM Mono',fontSize:9,letterSpacing:'.15em',color:'#a7b0b2'}}>LAGOS · NIGERIA</div>
-          </div>
-        </div>
-        <div className="hero-bottom"><span>Think strategically. Build intentionally.</span><a href="#about" className="scroll-cue"><span>Scroll to explore</span><ArrowDown size={14}/></a><span>INDEPENDENT / 2026</span></div>
-      </section>
-
-      <section className="section-light" id="about">
-        <div className="wrap">
-          <div className="section-kicker eyebrow">01 / THE PERSON BEHIND THE WORK</div>
-          <h2 className="section-heading">Different interests.<br/><span className="serif">One continuous journey.</span></h2>
-          <p className="section-intro">I’m interested in how ideas become useful businesses. My work and learning sit across entrepreneurship, property, technology, marketing and data. I enjoy understanding a problem, exploring what is possible and working through the steps required to make something real.</p>
-          <div className="identity-grid">{identities.map((item)=><article className="identity-card" key={item.n}><span className="identity-number">{item.n} / FOCUS</span><h3>{item.title}</h3><p>{item.desc}</p></article>)}</div>
-          <div className="intro-control"><span className="eyebrow intro-label">CURIOUS BY NATURE. PRACTICAL BY INTENTION.</span><button className="button-ghost light-button" onClick={()=>setShowIntro(!showIntro)}>{showIntro ? 'Close introduction' : 'Read a little more'} <ArrowDownRight size={14}/></button></div>
-          {showIntro && <div className="intro-expanded">My journey has not followed one straight professional path. It has moved through creative work, property, business development and technology. I see that range as an opportunity to connect perspectives: understanding customers, thinking about operations, exploring digital tools and learning how data can improve decisions. I value integrity, continuous learning, meaningful relationships and execution that can stand up to scrutiny.</div>}
+          <div className="hero-bottom"><span>BUSINESS × PROPERTY × TECHNOLOGY</span><a href="#about">SCROLL TO EXPLORE <ArrowDownRight size={14}/></a><span>© 2026</span></div>
         </div>
       </section>
 
-      <section className="section-dark" id="ventures">
-        <div className="wrap">
-          <div className="section-kicker eyebrow">02 / BUSINESS & VENTURES</div>
-          <h2 className="section-heading">Ideas are interesting.<br/><span className="serif">Building is the work.</span></h2>
-          <p className="journey-copy venture-intro">A selection of businesses and initiatives I’m involved in exploring or developing. Each has a different stage, role and set of lessons. I distinguish active operations from concepts and projects in development.</p>
-          <div className="venture-grid">{ventures.map((v)=><article className="venture-card" data-index={v.n} key={v.name}><div className="venture-meta"><span>{v.type}</span><span>{v.n}</span></div><div><h3>{v.name}</h3><p>{v.desc}</p></div><div className="card-foot"><span>{v.stage}</span><ArrowUpRight size={17}/></div></article>)}</div>
+      <section className="intro section-pad" id="about">
+        <div className="section-label"><span>01 / THE PERSON</span><span>NOT A ONE-LANE STORY</span></div>
+        <div className="intro-grid">
+          <h2>Different interests.<br/><span>Shared direction.</span></h2>
+          <div className="intro-body"><p>I’m interested in how ideas become useful in the real world. That curiosity has taken me through real estate, entrepreneurship, marketing, digital products and the study of data.</p><p>I’m not trying to squeeze all of that into one job title. I’m building the judgement, relationships and practical skills to connect the dots, then do the work.</p><div className="signature">Jafar Olawale <span>— A work in progress, by design.</span></div></div>
         </div>
+        <div className="discipline-strip"><div><span>01</span><strong>Business</strong><small>Ventures & operations</small></div><div><span>02</span><strong>Property</strong><small>Real estate & markets</small></div><div><span>03</span><strong>Technology</strong><small>Products & systems</small></div><div><span>04</span><strong>Data</strong><small>Learning & analysis</small></div></div>
       </section>
 
-      <section className="section-light" id="projects">
-        <div className="wrap">
-          <div className="section-kicker eyebrow">03 / SELECTED PROJECTS</div>
-          <h2 className="section-heading">Experiments, products<br/><span className="serif">& things in progress.</span></h2>
-          <p className="section-intro">Not every idea is a launched product. This is a transparent snapshot of digital projects and explorations, with room to add case studies and evidence as the work develops.</p>
-          <div className="project-filters">{categories.map((c)=><button key={c} onClick={()=>setFilter(c)} className={filter===c?'button-primary':'button-ghost'}>{c}</button>)}</div>
-          <div className="project-list">{filtered.map((p,i)=><article className="project-row" key={p.name}><span className="project-index">0{i+1}</span><div><h3>{p.name}</h3><p>{p.category}</p></div><span className="project-status">{p.status}</span><ArrowUpRight size={17}/></article>)}</div>
-        </div>
+      <section className="work-section section-pad" id="work">
+        <div className="section-label"><span>02 / SELECTED WORK</span><span>IDEAS IN MOTION</span></div>
+        <div className="work-heading"><h2>Some things<br/><em>I’m building.</em></h2><p>A living collection of ventures, experiments and ideas. Different stages, different lessons. I’ll keep the distinction clear between what’s operating, what’s being built and what’s still a concept.</p></div>
+        <div className="filters">{['All','Ventures','Experiments'].map(x=><button key={x} className={filter===x?'active':''} onClick={()=>setFilter(x)}>{x}<span>{x==='All'?'06':x==='Ventures'?'03':'03'}</span></button>)}</div>
+        <div className="work-grid">{filtered.map(item=><article className={'work-card '+item.accent} key={item.id}>
+          <div className="card-visual"><span className="card-number">{item.id} / 06</span><div className="visual-mark"><span>{item.name==='Abundance Abode Realty'?'AA':item.name==='SparklySpace'?'S':item.name==='MyPadi AI'?'MP':item.name==='ReciMatch'?'R':item.name==='4BUCKSHUB'?'4B':'H'}</span></div><span className="visual-caption">{item.type}</span></div>
+          <div className="card-content"><div className="card-overline"><span>{item.type}</span><span>{item.status}</span></div><h3>{item.name}</h3><p>{item.description}</p><div className="tag-row">{item.tags.map(t=><span key={t}>{t}</span>)}</div></div>
+        </article>)}</div>
+        <p className="work-footnote"><Sparkles size={14}/> The work is evolving. More detailed case studies will be added as projects mature.</p>
       </section>
 
-      <section className="section-dark" id="journey">
-        <div className="wrap">
-          <div className="section-kicker eyebrow">04 / PROFESSIONAL JOURNEY</div>
-          <h2 className="section-heading">Learning across fields.<br/><span className="serif">Growing through practice.</span></h2>
-          <div className="journey-grid"><div><p className="journey-copy">My professional development has been shaped by practical business exposure, independent learning, project work and formal education. This timeline is an evolving record, not a claim that every area represents the same level of experience.</p><div className="journey-note">A WORK IN PROGRESS, BY DESIGN.</div></div><div className="timeline">{journey.map((j)=><article className="timeline-item" key={j.title}><span>{j.period}</span><div><h3>{j.title}</h3><p>{j.desc}</p></div></article>)}</div></div>
-        </div>
+      <section className="now-section section-pad" id="now">
+        <div className="section-label"><span>03 / CURRENT CHAPTER</span><span>WHAT HAS MY ATTENTION</span></div>
+        <div className="now-grid"><div><p className="eyebrow">RIGHT NOW</p><h2>Learning.<br/><em>Building.</em><br/>Connecting.</h2></div><div className="now-content">
+          <div className="now-item"><span>01 / BUSINESS</span><div><h3>Building ventures with real-world value.</h3><p>Developing HAMLET and growing my understanding of property, marketplaces and business operations.</p></div></div>
+          <div className="now-item"><span>02 / TECHNOLOGY</span><div><h3>Getting closer to the tools.</h3><p>Exploring software development, APIs, AI workflows and how technology can make services work better.</p></div></div>
+          <div className="now-item"><span>03 / LEARNING</span><div><h3>Strengthening the analytical side.</h3><p>Studying Data Science at the University of Lagos and building a stronger foundation in statistics and programming.</p></div></div>
+        </div></div>
       </section>
 
-      <section className="section-light" id="approach">
-        <div className="wrap">
-          <div className="section-kicker eyebrow">05 / HOW I APPROACH THE WORK</div>
-          <h2 className="section-heading">The principles behind<br/><span className="serif">the projects.</span></h2>
-          <div className="principles"><article className="principle"><span>01 / THINK</span><h3>Stay curious.</h3><p>Ask better questions, understand the context and look beyond the obvious answer.</p></article><article className="principle"><span>02 / BUILD</span><h3>Make it useful.</h3><p>Turn ideas into practical systems, products and experiences that solve real problems.</p></article><article className="principle"><span>03 / GROW</span><h3>Keep improving.</h3><p>Learn from evidence, work with good people and make progress deliberately.</p></article></div>
-          <div className="contact-panel" id="contact"><div><div className="eyebrow">06 / OPEN TO MEANINGFUL CONNECTIONS</div><h2>Good work begins<br/>with a conversation.</h2></div><a className="button-primary contact-link" href="mailto:hello@jafarolawale.com?subject=Professional%20enquiry">Start a conversation <ArrowUpRight size={15}/></a></div>
-        </div>
+      <section className="principles-section section-pad">
+        <div className="section-label"><span>04 / HOW I THINK</span><span>A FEW WORKING PRINCIPLES</span></div>
+        <h2 className="principles-title">Good work is rarely<br/><em>an accident.</em></h2>
+        <div className="principles-grid">{principles.map(([n,title,desc])=><article key={n}><span>{n}</span><h3>{title}</h3><p>{desc}</p></article>)}</div>
       </section>
 
-      <footer className="wrap footer"><div className="footer-inner"><a className="brand-mark" href="#home">JO<span style={{color:'var(--gold)'}}>.</span></a><small>© 2026 Jafar Olawale · Building ideas into opportunities.</small><a href="#home" className="scroll-cue"><small>BACK TO TOP</small><ArrowUpRight size={14}/></a></div></footer>
+      <section className="contact-section" id="contact">
+        <div className="contact-top"><span>05 / THE NEXT CONVERSATION</span><span>LAGOS · WORKING EVERYWHERE</span></div>
+        <div className="contact-main"><p className="eyebrow">HAVE A GOOD QUESTION, IDEA OR OPPORTUNITY?</p><h2>Let’s make<br/><em>something matter.</em></h2><div className="contact-actions"><a href="https://github.com/4Buckscodes" target="_blank" rel="noreferrer" className="btn-light">Find me on GitHub <Github size={16}/></a><a href="https://github.com/4Buckscodes/jafar-olawale-portfolio" target="_blank" rel="noreferrer" className="contact-repo">View this site’s source <MoveUpRight size={14}/></a></div></div>
+        <footer className="footer"><a className="wordmark footer-mark" href="#top">J<span>O</span>.</a><span>BUILT WITH CURIOSITY & INTENTION.</span><a href="#top">BACK TO TOP ↑</a><span>© 2026 JAFAR OLAWale</span></footer>
+      </section>
     </main>
   );
 }
