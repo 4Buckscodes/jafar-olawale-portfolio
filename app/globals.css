@@ -189,3 +189,12 @@ button{font:inherit;cursor:pointer}
 .case-footer{padding:22px 5vw;display:flex;justify-content:space-between;align-items:center;gap:20px}
 .case-footer>span,.case-footer>a:not(.wordmark){font:9px var(--mono);letter-spacing:.08em}
 @media(max-width:650px){.case-nav{height:66px;padding:0 20px}.case-hero{padding:70px 20px 55px}.case-title-row{display:block;margin:30px 0 20px}.case-title-row h1{font-size:clamp(3.5rem,15vw,5.5rem)}.case-status{display:inline-block;margin-top:22px}.case-summary{font-size:16px}.case-content{padding:20px 20px 60px}.case-section{grid-template-columns:1fr;gap:15px;padding:27px 0}.case-section p,.case-section li{font-size:13px}.case-bottom{padding:65px 20px}.case-footer{padding:20px;flex-wrap:wrap}.case-footer>span{margin-left:auto}}
+
+
+/* Social profile links */
+.contact-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.contact-actions .contact-repo{display:inline-flex;align-items:center;gap:8px}
+.contact-note{margin-top:25px;max-width:520px;font-size:12px;line-height:1.8;color:rgba(255,255,255,.64)}
+.contact-actions a{transition:transform .2s,opacity .2s}
+.contact-actions a:hover{transform:translateY(-3px)}
+@media(max-width:650px){.contact-actions{align-items:flex-start;flex-direction:column;gap:18px}.contact-note{margin-top:22px}}
