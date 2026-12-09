@@ -26,10 +26,10 @@ export default function Home() {
   return (
     <main>
       <header className="topbar">
-        <a href="#top" className="wordmark">J<span>O</span>.</a>
+        <a href="#top" className="wordmark" aria-label="Jafar Olawale home">J<span>O</span>.</a>
         <nav className="desktop-nav">{nav.map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav>
         <a className="top-cta" href="#contact">Let’s connect <ArrowUpRight size={14}/></a>
-        <button className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button>
+        <button className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen}>{menuOpen?<X/>:<Menu/>}</button>
         {menuOpen && <nav className="mobile-nav">{nav.map(([label,href])=><a key={href} href={href} onClick={()=>setMenuOpen(false)}>{label}<ArrowUpRight size={14}/></a>)}</nav>}
       </header>
 
@@ -39,9 +39,9 @@ export default function Home() {
           <div className="hero-meta"><span className="availability"><i/> OPEN TO GOOD IDEAS & GOOD PEOPLE</span><span className="meta-location">LAGOS, NIGERIA · 06°27′N 03°24′E</span></div>
           <div className="hero-main">
             <div className="hero-copy">
-              <p className="eyebrow">INDEPENDENT THINKER / BUILDER / OPERATOR</p>
-              <h1>I make things<br/> <em>happen.</em></h1>
-              <p className="hero-lede">I’m Jafar Olawale. I work across <strong>business, property and technology</strong>, turning curious ideas into useful ventures, products and experiences.</p>
+              <p className="eyebrow">YOUR PROPERTY PADI · BUILDER · OPERATOR</p>
+              <h1>Ideas into<br/><em>impact.</em></h1>
+              <p className="hero-lede">I’m Jafar Olawale. A real estate consultant and builder exploring the intersection of <strong>property, business and technology</strong>. I turn practical problems into better services, useful products and meaningful opportunities.</p>
               <div className="hero-links"><a className="btn-dark" href="#work">Explore selected work <ArrowUpRight size={16}/></a><a className="text-link" href="#about">A little about me <ArrowDownRight size={16}/></a></div>
             </div>
             <div className="hero-art" aria-label="Abstract Jafar Olawale monogram artwork">
@@ -57,10 +57,10 @@ export default function Home() {
       </section>
 
       <section className="intro section-pad" id="about">
-        <div className="section-label"><span>01 / THE PERSON</span><span>NOT A ONE-LANE STORY</span></div>
+        <div className="section-label"><span>01 / THE PERSON</span><span>PROPERTY · BUSINESS · TECHNOLOGY</span></div>
         <div className="intro-grid">
           <h2>Different interests.<br/><span>Shared direction.</span></h2>
-          <div className="intro-body"><p>I’m interested in how ideas become useful in the real world. That curiosity has taken me through real estate, entrepreneurship, marketing, digital products and the study of data.</p><p>I’m not trying to squeeze all of that into one job title. I’m building the judgement, relationships and practical skills to connect the dots, then do the work.</p><div className="signature">Jafar Olawale <span>— A work in progress, by design.</span></div></div>
+          <div className="intro-body"><p>My work started with people, markets and property. Since 2022, I’ve been building experience in real estate while developing a wider interest in entrepreneurship, digital products and technology.</p><p>Today, I bring those interests together: understanding what people need, spotting practical opportunities and building the relationships and systems that help good ideas move forward.</p><div className="signature">Jafar Olawale <span>— A work in progress, by design.</span></div></div>
         </div>
         <div className="discipline-strip"><div><span>01</span><strong>Business</strong><small>Ventures & operations</small></div><div><span>02</span><strong>Property</strong><small>Real estate & markets</small></div><div><span>03</span><strong>Technology</strong><small>Products & systems</small></div><div><span>04</span><strong>Data</strong><small>Learning & analysis</small></div></div>
       </section>
@@ -68,7 +68,7 @@ export default function Home() {
       <section className="work-section section-pad" id="work">
         <div className="section-label"><span>02 / SELECTED WORK</span><span>IDEAS IN MOTION</span></div>
         <div className="work-heading"><h2>Some things<br/><em>I’m building.</em></h2><p>A living collection of ventures, experiments and ideas. Different stages, different lessons. I’ll keep the distinction clear between what’s operating, what’s being built and what’s still a concept.</p></div>
-        <div className="filters">{['All','Ventures','Experiments'].map(x=><button key={x} className={filter===x?'active':''} onClick={()=>setFilter(x)}>{x}<span>{x==='All'?'06':x==='Ventures'?'03':'03'}</span></button>)}</div>
+        <div className="filters" role="group" aria-label="Filter projects">{['All','Ventures','Experiments'].map(x=><button key={x} type="button" aria-pressed={filter===x} className={filter===x?'active':''} onClick={()=>setFilter(x)}>{x}<span>{x==='All'?'06':x==='Ventures'?'03':'03'}</span></button>)}</div>
         <div className="work-grid">{filtered.map(item=><article className={'work-card '+item.accent} key={item.id}>
           <div className="card-visual"><span className="card-number">{item.id} / 06</span><div className="visual-mark"><span>{item.name==='Abundance Abode Realty'?'AA':item.name==='SparklySpace'?'S':item.name==='MyPadi AI'?'MP':item.name==='ReciMatch'?'R':item.name==='4BUCKSHUB'?'4B':'H'}</span></div><span className="visual-caption">{item.type}</span></div>
           <div className="card-content"><div className="card-overline"><span>{item.type}</span><span>{item.status}</span></div><h3>{item.name}</h3><p>{item.description}</p><div className="tag-row">{item.tags.map(t=><span key={t}>{t}</span>)}</div></div>
@@ -81,7 +81,8 @@ export default function Home() {
         <div className="now-grid"><div><p className="eyebrow">RIGHT NOW</p><h2>Learning.<br/><em>Building.</em><br/>Connecting.</h2></div><div className="now-content">
           <div className="now-item"><span>01 / BUSINESS</span><div><h3>Building ventures with real-world value.</h3><p>Developing HAMLET and growing my understanding of property, marketplaces and business operations.</p></div></div>
           <div className="now-item"><span>02 / TECHNOLOGY</span><div><h3>Getting closer to the tools.</h3><p>Exploring software development, APIs, AI workflows and how technology can make services work better.</p></div></div>
-          <div className="now-item"><span>03 / LEARNING</span><div><h3>Strengthening the analytical side.</h3><p>Studying Data Science at the University of Lagos and building a stronger foundation in statistics and programming.</p></div></div>
+          <div className="now-item"><span>03 / LEARNING</span><div><h3>Strengthening the analytical side.</h3><p>Studying Data Science at the University of Lagos and building a stronger foundation in statistics, programming and evidence-led decisions.</p></div></div>
+          <div className="now-item"><span>04 / PROPERTY</span><div><h3>Making property decisions clearer.</h3><p>Growing Your Property Padi through practical real estate education, client service and relationship-led business development.</p></div></div>
         </div></div>
       </section>
 
