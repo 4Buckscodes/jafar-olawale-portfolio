@@ -60,7 +60,7 @@ export function Index() {
             >
               <Link
                 href={`/work/${p.slug}`}
-                className="group grid grid-cols-[1.6rem_4.25rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-6 transition-transform duration-500 ease-out hover:translate-x-2 md:grid-cols-[3rem_9rem_minmax(0,1fr)_11rem_9.5rem_1.5rem] md:gap-x-6 md:py-8 lg:grid-cols-[3rem_9rem_minmax(0,1fr)_12.5rem_10rem_1.5rem] xl:grid-cols-[3rem_9rem_minmax(0,1fr)_14.5rem_10.5rem_1.5rem]"
+                className="group grid grid-cols-[1.6rem_4.25rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-6 transition-transform duration-500 ease-out hover:translate-x-2 md:grid-cols-[2.5rem_7rem_minmax(0,1fr)_auto] md:gap-x-5 md:py-8 lg:grid-cols-[3rem_9rem_minmax(0,1fr)_12.5rem_10rem_1.5rem] lg:gap-x-6 xl:grid-cols-[3rem_9rem_minmax(0,1fr)_14.5rem_10.5rem_1.5rem]"
               >
                 <span className="label self-start pt-1 text-brass-deep md:self-center md:pt-0">{p.number}</span>
                 <span className="relative block aspect-[16/10] w-full overflow-hidden border border-[var(--hair)] bg-paper-2">
@@ -68,18 +68,18 @@ export function Index() {
                     src={p.image}
                     alt=""
                     fill
-                    sizes="(min-width: 768px) 144px, 68px"
+                    sizes="(min-width: 1024px) 144px, (min-width: 768px) 112px, 68px"
                     className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.07]"
                   />
                 </span>
                 <span className="min-w-0 font-serif text-[clamp(1.6rem,4.2vw,3.6rem)] leading-[0.95]">{p.name}</span>
-                <span className="label col-start-3 row-start-2 opacity-60 md:col-start-4 md:row-start-1 md:opacity-70 xl:whitespace-nowrap">
+                <span className="label col-start-3 row-start-2 opacity-60 lg:col-start-4 lg:row-start-1 lg:opacity-70 xl:whitespace-nowrap">
                   {p.type}
                 </span>
-                <span className="label hidden opacity-60 md:col-start-5 md:row-start-1 md:block">{p.status}</span>
+                <span className="label hidden opacity-60 lg:col-start-5 lg:row-start-1 lg:block">{p.status}</span>
                 <ArrowUpRight
                   size={22}
-                  className="col-start-4 row-start-1 justify-self-end transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 md:col-start-6"
+                  className="col-start-4 row-start-1 justify-self-end transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 lg:col-start-6"
                 />
               </Link>
               <motion.span
