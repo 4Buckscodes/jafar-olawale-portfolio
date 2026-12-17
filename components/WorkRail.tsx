@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { projects } from '@/data/projects';
 import { EASE } from '@/lib/motion';
+import { useReducedMotionSafe } from '@/lib/useReducedMotionSafe';
 
 function Card({ p, i }: { p: (typeof projects)[number]; i: number }) {
   return (
@@ -40,7 +41,7 @@ function Card({ p, i }: { p: (typeof projects)[number]; i: number }) {
 }
 
 export function WorkRail() {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const section = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [max, setMax] = useState(0);

@@ -1,9 +1,10 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Logo } from './Logo';
 import { EASE } from '@/lib/motion';
+import { useReducedMotionSafe } from '@/lib/useReducedMotionSafe';
 
 const SEEN = 'jo-intro-seen';
 
@@ -27,7 +28,7 @@ type Fly = { dx: number; dy: number; s: number };
 
 function IntroGate() {
   const { setRevealed } = useIntro();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const [phase, setPhase] = useState<'intro' | 'exit' | 'done'>('intro');
   const [fly, setFly] = useState<Fly>({ dx: 0, dy: 0, s: 1 });
   const [mounted, setMounted] = useState(false);

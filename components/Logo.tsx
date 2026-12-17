@@ -1,7 +1,8 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { EASE } from '@/lib/motion';
+import { useReducedMotionSafe } from '@/lib/useReducedMotionSafe';
 
 const PALETTE = {
   ink: { j: '#14120e', o: '#a8814a', rule: '#a8814a' },
@@ -26,7 +27,7 @@ export function Logo({
   pulse?: boolean;
 }) {
   const c = PALETTE[tone];
-  const still = useReducedMotion() || !animate;
+  const still = useReducedMotionSafe() || !animate;
   const t = (delay: number, duration = 0.9) => (still ? { duration: 0 } : { duration, delay, ease: EASE });
 
   return (

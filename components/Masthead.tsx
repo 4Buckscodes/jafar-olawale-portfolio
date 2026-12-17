@@ -121,10 +121,9 @@ export function Masthead() {
                 className="object-contain object-bottom drop-shadow-[0_30px_40px_rgba(20,18,14,0.25)]"
               />
             </motion.div>
-            <figcaption className="label absolute right-0 top-2 text-right opacity-60">
-              Fig. 001
-              <br />
-              Jafar Olawale · Lagos
+            {/* Magazine spine caption: runs up the left edge, clear of the figure. */}
+            <figcaption className="label absolute left-0 top-1 rotate-180 whitespace-nowrap opacity-60 [writing-mode:vertical-rl]">
+              Fig. 001 — Jafar Olawale · Lagos
             </figcaption>
           </motion.figure>
         </div>

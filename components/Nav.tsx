@@ -19,7 +19,7 @@ export function Nav() {
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.3 });
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--hair)] bg-paper/85 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--hair)] bg-paper/95 backdrop-blur-md">
       <motion.div aria-hidden className="absolute inset-x-0 bottom-[-1px] h-px origin-left bg-brass" style={{ scaleX: progress }} />
       <div className="wrap flex h-[72px] items-center justify-between">
         <Link href="/" id="nav-logo" aria-label="Jafar Olawale, home" className="block"><Logo animate={false} className="h-9 w-auto" /></Link>
