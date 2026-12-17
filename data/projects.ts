@@ -317,20 +317,44 @@ export const projects: Project[] = [
     status: 'Experimenting',
     category: 'Experiments',
     summary:
-      'A personal assistant experiment exploring local AI models, automation and useful everyday workflows.',
-    tags: ['AI', 'Automation', 'Learning'],
+      'A personal assistant experiment: how much of a genuinely useful everyday assistant can run on your own machine, privately, with Ollama.',
+    tags: ['AI', 'Local-first', 'Learning'],
     image: '/img/projects/mypadi-ai.webp',
     imageAlt: 'MyPadi AI cover — “MyPadi AI.” with an orb motif and an Ollama stack line.',
     stack: ['ollama'],
     context:
-      'The project grew from an interest in running useful AI tools with greater control over the environment and cost. It includes exploration of local model runtimes and lightweight assistant workflows.',
+      '“Padi” is Nigerian pidgin for friend. MyPadi AI started from a simple question: how much of a useful everyday assistant can run on your own machine, with your notes and documents staying there and no per-request bill? The experiment sits between cloud assistants that are capable but rented, and local models that are private but need the right tooling around them to be genuinely handy.',
     work: [
-      'Local model experimentation with Ollama',
-      'Exploration of small language models and hardware constraints',
-      'Open-source assistant tooling and workflow experiments',
+      'Local model experiments with Ollama: pulling, prompting and comparing small open models',
+      'Testing what runs comfortably on modest hardware — answer quality, speed and memory limits',
+      'Lightweight assistant workflows: prompts, context files and small automations for everyday tasks',
+      'Mapping where a local model is good enough, and where it is not',
     ],
     stage: 'Personal experiment',
-    next: 'Keep testing practical use cases, reliability and what can run comfortably on modest hardware.',
+    next: 'Test a handful of real daily workflows end to end, measure where local models hold up, and keep the setup light enough to run on ordinary hardware.',
+    exploration: {
+      heading: 'What does a private assistant need to be useful?',
+      intro:
+        'A local model is only one part of the answer. The experiment is about the layer around it: what makes a model running on your own laptop genuinely handy, without pretending to be a cloud service.',
+      points: [
+        {
+          title: 'Privacy by default, not as a setting',
+          body: 'If the model runs on the machine, notes, drafts and documents never have to leave it. The question is whether that convenience is worth the trade in raw capability — and for which tasks it clearly is.',
+        },
+        {
+          title: 'Modest hardware, honest limits',
+          body: 'Small models have to fit in ordinary memory and answer in reasonable time. Part of the work is mapping which tasks stay comfortable on a modest machine and which ones need something larger.',
+        },
+        {
+          title: 'Useful over impressive',
+          body: 'Drafting, summarising, rewriting, answering questions from a folder of notes: the value is everyday reliability, not benchmark scores. Prompts and simple automation matter as much as the model itself.',
+        },
+        {
+          title: 'Where the cloud still wins',
+          body: 'Knowing the boundary is part of the point. Some requests deserve a frontier model; a local assistant is at its best when it does the small, frequent, private work well.',
+        },
+      ],
+    },
   },
   {
     slug: 'recimatch',
@@ -341,16 +365,44 @@ export const projects: Project[] = [
     status: 'Exploration',
     category: 'Experiments',
     summary:
-      'A product concept exploring how people discover meals and connect recipes with their needs.',
-    tags: ['Product thinking', 'Concept'],
+      'A concept for turning “what can I cook tonight?” into a recipe that actually fits — the ingredients on hand, the time available and how the person eats.',
+    tags: ['Food', 'Product thinking', 'Concept'],
     image: '/img/projects/recimatch.webp',
     imageAlt: 'ReciMatch cover — “ReciMatch.” with a plate-like line illustration on warm paper.',
     stack: [],
     context:
-      'The concept is part of a wider interest in building useful digital products. Its user problem, feature set and delivery model still need further validation.',
-    work: ['Early product exploration', 'Problem and opportunity framing'],
+      'Most recipe apps assume the decision is already made: you know what you want, and you go looking for it. ReciMatch starts the other way round — with the constraints a person already has, such as a few ingredients, twenty minutes, a budget or a restriction — and works back to a meal that fits. The concept is still on paper; the first job is deciding whose problem is sharp enough to solve first.',
+    work: [
+      'Early product exploration and problem framing',
+      'Mapping how people actually decide what to cook: leftovers, time, budget, dietary needs',
+      'Sketching the matching logic: ingredients on hand and preferences as inputs to a short, ranked set of recipes',
+      'Deciding what a first version should deliberately leave out',
+    ],
     stage: 'Early concept',
-    next: 'Validate the target user and core problem before committing to a product direction.',
+    next: 'Talk to a small set of home cooks, test whether ingredient-first matching beats browsing, and only then decide on a direction to build.',
+    exploration: {
+      heading: 'What is worth finding out first?',
+      intro:
+        'ReciMatch is not a build yet. It is a set of questions a product would have to answer before any stack is chosen.',
+      points: [
+        {
+          title: 'Is the problem discovery, or decision?',
+          body: 'People rarely lack recipes; they lack a quick decision. If the pain is deciding, matching to what is already in the kitchen matters more than another catalogue.',
+        },
+        {
+          title: 'Inputs that cost nothing to give',
+          body: 'A list of everything in the fridge is tedious to type. The concept is only useful if the input is light: a photo, a few taps, or a short list of what is left over.',
+        },
+        {
+          title: 'Trust in the suggestion',
+          body: 'A meal suggestion has to respect time, budget, taste and restrictions at once. One obviously wrong result, and the user goes back to what they already know.',
+        },
+        {
+          title: 'Where the value could live',
+          body: 'Value could sit in weekly meal planning, in reducing food waste, or in grocery links. Each points to a different user and business model, and only one should come first.',
+        },
+      ],
+    },
   },
   {
     slug: '4buckshub',
@@ -361,19 +413,44 @@ export const projects: Project[] = [
     status: 'Concept',
     category: 'Experiments',
     summary:
-      'An early concept exploring the relationship between housing access and reliable power solutions.',
+      'An early concept that treats housing and reliable power as one need: homes that are liveable, rentable and properly powered from day one.',
     tags: ['Housing', 'Energy', 'Concept'],
     image: '/img/projects/4buckshub.webp',
     imageAlt: '4BUCKSHUB cover — “4BucksHub.” with a line drawing of a house and a bolt.',
     stack: [],
     context:
-      'Housing and energy are connected practical challenges. 4BUCKSHUB explores whether a useful service or business model can address part of that intersection.',
+      'In much of Nigeria a house is not finished when the keys are handed over — power is a second problem to solve, and often the more expensive one. Generators, inverters, solar and fuel quietly add to the real cost of a home for tenants and owners alike. 4BUCKSHUB is an early concept asking whether housing and reliable power can be offered through one service or business model instead of two.',
     work: [
       'Initial concept framing',
-      'Exploration of housing and power as connected needs',
+      'Exploring housing and power as a single customer need rather than two industries',
+      'Sketching what a combined offer could look like: a home with a dependable power arrangement built in',
+      'Identifying who feels the problem most sharply — tenants, landlords, shortlet hosts or developers',
     ],
     stage: 'Early concept',
-    next: 'Research the market, identify a specific customer problem and test whether a viable solution exists.',
+    next: 'Research the market, talk to a specific set of customers and test whether a combined housing-and-power offer is a real business or only a tidy idea.',
+    exploration: {
+      heading: 'What the concept still has to prove.',
+      intro:
+        '4BUCKSHUB is the earliest idea on this list. Before anything is built, it has to survive a few plain questions.',
+      points: [
+        {
+          title: 'Who is the customer?',
+          body: 'A tenant paying a separate electricity bill, a landlord protecting rent, a shortlet host whose reviews depend on steady power: the problem looks different from each seat, and a first version can only serve one.',
+        },
+        {
+          title: 'Which half leads?',
+          body: 'Housing access or reliable power? Whichever brings the customer in decides what the business is. The concept only works if one side makes the other easier to sell.',
+        },
+        {
+          title: 'The money is already being spent',
+          body: 'Fuel, inverters, generators and service charges are a real monthly budget. The question is whether a combined service can beat that spend and still make a margin.',
+        },
+        {
+          title: 'What “reliable” has to mean',
+          body: 'Where power is expected to be unreliable, trust is built on very specific promises. The test is whether those promises can be made honestly and kept at a sensible cost.',
+        },
+      ],
+    },
   },
 ];
 
