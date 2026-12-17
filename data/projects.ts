@@ -11,6 +11,48 @@ export type TechKey =
   | 'vercel'
   | 'ollama';
 
+/** A real screen captured from the live product, shown in a case study gallery. */
+export type CaseScreen = {
+  src: string;
+  alt: string;
+  /** 'wide' renders a 16:10 plate; 'phone' renders a portrait handset frame. */
+  format: 'wide' | 'phone';
+  figure: string;
+  label: string;
+  caption: string;
+  width: number;
+  height: number;
+};
+
+export type CaseStudy = {
+  /** The one-line idea the product turns on, set as a pull quote under the context. */
+  principle: string;
+  flow: {
+    title: string;
+    intro: string;
+    steps: { title: string; body: string }[];
+  };
+  screens: {
+    title: string;
+    intro: string;
+    items: CaseScreen[];
+  };
+  guarantees: {
+    title: string;
+    intro: string;
+    items: { rule: string; how: string }[];
+  };
+  /** Honest limits of the current stage. */
+  note: string;
+};
+
+/** For concepts: the open questions and thinking being tested before a build. */
+export type Exploration = {
+  heading: string;
+  intro: string;
+  points: { title: string; body: string }[];
+};
+
 export type Project = {
   slug: string;
   number: string;
@@ -33,6 +75,10 @@ export type Project = {
   /** Only set for projects that are publicly live. */
   link?: string;
   linkLabel?: string;
+  /** Flagship write-up: how it works, real screens, enforced rules. */
+  caseStudy?: CaseStudy;
+  /** Concept-stage thinking: what the idea is testing. */
+  exploration?: Exploration;
 };
 
 export const projects: Project[] = [
@@ -65,6 +111,119 @@ export const projects: Project[] = [
     next: 'Connect production payment, messaging and identity providers, complete the settlement cash-out leg, then pilot with shortlet operators.',
     link: 'https://kautions.vercel.app',
     linkLabel: 'Visit Kautions',
+    caseStudy: {
+      principle: 'Only what is genuinely disputed stays on hold.',
+      flow: {
+        title: 'From deposit to decision.',
+        intro:
+          'One flow, under rules pinned to the escrow profile when it is created. Money moves at four points, and every move is a balanced ledger transaction.',
+        steps: [
+          {
+            title: 'Fund the deposit',
+            body: 'The guest pays the ₦100,000 caution deposit plus a 5% custody fee. The posting moves the deposit into escrow liability, where the host cannot draw on it while the stay runs.',
+          },
+          {
+            title: 'Seal the check-in',
+            body: 'The host photographs five areas in the app. Each file is hashed on the phone, re-verified on the server and stored write-once beside the keycard count and any pre-existing defects.',
+          },
+          {
+            title: 'Record the check-out',
+            body: 'The same five areas are photographed and sealed again, and a 48-hour claim window opens. Windows come from the pinned profile, not from hard-coded dates.',
+          },
+          {
+            title: 'Claim, then release the rest',
+            body: 'The host gives a reason, an amount, photos and a repair quote. In one transaction Kautions holds only the disputed ₦40,000 and sends the other ₦60,000 back to the guest.',
+          },
+          {
+            title: 'Mediate, then settle',
+            body: 'The guest accepts or contests. A mediator weighs sealed check-in against check-out and rules to uphold, split or dismiss. Payouts post to the ledger; the audit chain records the decision.',
+          },
+        ],
+      },
+      screens: {
+        title: 'One run, screen by screen.',
+        intro:
+          'Captured from the public demo: a ₦100,000 deposit on a Lekki Phase 1 apartment, a ₦40,000 damage claim, a guest contest and a mediator’s 50/50 split. Names and photos are sample data; no real money moves.',
+        items: [
+          {
+            src: '/img/projects/kautions-mediation.webp',
+            alt: 'Mediator case file showing sealed Check-In and Check-Out photos side by side, a pre-existing scratch noted on the TV bezel, and a Split 50/50 decision being drafted for ₦20,000.',
+            format: 'wide',
+            figure: '02',
+            label: 'In mediation — the case file',
+            caption:
+              'The mediator sees the same five areas from check-in and check-out, each sealed with a hash. A 50/50 split is drafted on the award calculator; the written rationale goes to both parties.',
+            width: 1600,
+            height: 1000,
+          },
+          {
+            src: '/img/projects/kautions-checkin.webp',
+            alt: 'Host check-in screen on a phone: sealed thumbnails with hash fragments, keycards handed over set to 2, a pre-existing scratch on the TV bezel noted, and a Seal Check-In button.',
+            format: 'phone',
+            figure: '03',
+            label: 'Check-in, sealed',
+            caption:
+              'Each area is fingerprinted on the phone the moment it is captured. Keycards and existing damage are recorded before the stay starts, so they cannot be blamed on the guest later.',
+            width: 760,
+            height: 1425,
+          },
+          {
+            src: '/img/projects/kautions-claim.webp',
+            alt: 'Guest claim view: “Adaeze made a claim. Your ₦60,000 is already coming back.” with ₦60,000 back to you now, ₦40,000 held until this is settled, and a button to review the photos and respond.',
+            format: 'phone',
+            figure: '04',
+            label: 'The claim, and the instant refund',
+            caption:
+              'Filing a claim does not freeze the whole deposit. The undisputed ₦60,000 is on its way back to the guest the moment the host claims ₦40,000, and contesting costs the guest nothing.',
+            width: 760,
+            height: 1425,
+          },
+          {
+            src: '/img/projects/kautions-settled.webp',
+            alt: 'Settled guest view: ₦0 held, the mediator’s decision awarding ₦20,000 to the host and returning ₦20,000 to the guest, with the rationale quoted and the sealed check-in record below.',
+            format: 'phone',
+            figure: '05',
+            label: 'Settled',
+            caption:
+              'The mediator’s decision is shown in full to both sides, with the sealed record underneath. Held balance: ₦0. ₦20,000 to the host, ₦20,000 back to the guest.',
+            width: 760,
+            height: 1425,
+          },
+        ],
+      },
+      guarantees: {
+        title: 'Enforced, not promised.',
+        intro:
+          'A custody product is only as trustworthy as the rules it cannot break. Each rule below is enforced in application code and, where it can be, again in the database.',
+        items: [
+          {
+            rule: 'Uncontested money is never held',
+            how: 'Filing a claim and releasing the undisputed balance happen in one serialisable transaction under a row lock.',
+          },
+          {
+            rule: 'Silence never approves a claim',
+            how: 'A timer sweeps unanswered claims into mediation, and the profile schema rejects any rule that would auto-approve.',
+          },
+          {
+            rule: 'Evidence cannot be swapped',
+            how: 'The phone hashes every file with SHA-256; the server recomputes the hash before storing it write-once with Object Lock.',
+          },
+          {
+            rule: 'Every naira is posted twice',
+            how: 'Double-entry postings are checked in code and again by a deferred constraint trigger in PostgreSQL.',
+          },
+          {
+            rule: 'Nothing moves twice',
+            how: 'Every mutating request carries an idempotency key, and so does every ledger transaction.',
+          },
+          {
+            rule: 'The record cannot be edited',
+            how: 'The ledger and audit log are append-only; audit rows are hash-chained per escrow and verified on every read.',
+          },
+        ],
+      },
+      note: 'Honest limits: MVP-1 is a public demo. Payment, messaging and identity providers sit behind adapter interfaces with mock implementations, the settlement cash-out leg is still to be built, and no real money moves.',
+    },
   },
   {
     slug: 'hamlet',

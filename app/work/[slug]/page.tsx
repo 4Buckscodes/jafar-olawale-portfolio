@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { getProject, projects } from '@/data/projects';
+import { getProject, projects, type CaseScreen, type Project } from '@/data/projects';
 import { Nav } from '@/components/Nav';
 import { Contact } from '@/components/Contact';
 import { Lines, Reveal } from '@/components/Reveal';
@@ -30,19 +30,147 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const p = getProject(slug);
-  if (!p) notFound();
-  const i = projects.indexOf(p);
-  const next = projects[(i + 1) % projects.length];
-  const host = p.link ? p.link.replace(/^https?:\/\//, '') : null;
+type Section = {
+  title: string;
+  /** Wide sections run across all 12 columns; the lead (heading + intro) sits beside the label. */
+  wide?: boolean;
+  lead?: React.ReactNode;
+  content: React.ReactNode;
+};
 
-  const sections: [string, string, React.ReactNode][] = [
-    ['01', 'Context', <><h2 className="font-serif text-4xl leading-tight">Why this exists.</h2><p className="mt-5 text-mute">{p.context}</p></>],
-    [
-      '02',
-      'Areas of work',
+function CaseScreens({ screens }: { screens: CaseScreen[] }) {
+  const wide = screens.filter((s) => s.format === 'wide');
+  const phones = screens.filter((s) => s.format === 'phone');
+  return (
+    <div>
+      {wide.map((s) => (
+        <figure key={s.src} className={phones.length ? 'mb-14' : undefined}>
+          <div className="relative aspect-[16/10] w-full overflow-hidden border border-[var(--hair)] bg-paper-2">
+            <Image
+              src={s.src}
+              alt={s.alt}
+              fill
+              sizes="(min-width: 1440px) 1264px, 92vw"
+              className="object-cover object-top"
+            />
+          </div>
+          <figcaption className="mt-4 grid gap-x-6 gap-y-2 md:grid-cols-12">
+            <span className="label text-brass-deep md:col-span-3">
+              Fig. {s.figure} <span className="mx-1 opacity-40">·</span> {s.label}
+            </span>
+            <p className="text-[0.95rem] leading-relaxed text-mute md:col-span-8">{s.caption}</p>
+          </figcaption>
+        </figure>
+      ))}
+      {phones.length > 0 && (
+        <div className="grid gap-x-8 gap-y-12 sm:grid-cols-3">
+          {phones.map((s) => (
+            <figure key={s.src} className="mx-auto w-full max-w-[19rem]">
+              <div
+                className="relative w-full overflow-hidden border border-[var(--hair)] bg-paper-2"
+                style={{ aspectRatio: `${s.width} / ${s.height}` }}
+              >
+                <Image
+                  src={s.src}
+                  alt={s.alt}
+                  fill
+                  sizes="(min-width: 640px) 304px, 90vw"
+                  className="object-cover object-top"
+                />
+              </div>
+              <figcaption className="mt-5">
+                <span className="label block text-brass-deep">
+                  Fig. {s.figure} <span className="mx-1 opacity-40">·</span> {s.label}
+                </span>
+                <p className="mt-2 text-[0.92rem] leading-relaxed text-mute">{s.caption}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function buildSections(p: Project): Section[] {
+  const cs = p.caseStudy;
+  const sections: Section[] = [];
+
+  sections.push({
+    title: 'Context',
+    content: (
+      <>
+        <h2 className="font-serif text-4xl leading-tight">Why this exists.</h2>
+        <p className="mt-5 text-mute">{p.context}</p>
+        {cs && (
+          <p className="mt-8 border-l-2 border-brass pl-5 font-serif text-[1.55rem] italic leading-snug text-brass-deep">
+            “{cs.principle}”
+          </p>
+        )}
+      </>
+    ),
+  });
+
+  if (p.exploration) {
+    sections.push({
+      title: 'What I’m testing',
+      content: (
+        <>
+          <h2 className="font-serif text-4xl leading-tight">{p.exploration.heading}</h2>
+          <p className="mt-5 text-mute">{p.exploration.intro}</p>
+          <dl className="mt-8 divide-y divide-[var(--hair)] border-y border-[var(--hair)]">
+            {p.exploration.points.map((pt) => (
+              <div key={pt.title} className="py-5">
+                <dt className="font-serif text-[1.35rem] leading-snug">{pt.title}</dt>
+                <dd className="mt-1.5 text-[0.95rem] leading-relaxed text-mute">{pt.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      ),
+    });
+  }
+
+  if (cs) {
+    sections.push({
+      title: 'How it works',
+      wide: true,
+      lead: (
+        <>
+          <h2 className="font-serif text-4xl leading-tight">{cs.flow.title}</h2>
+          <p className="mt-5 max-w-2xl text-mute">{cs.flow.intro}</p>
+        </>
+      ),
+      content: (
+        <ol className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+          {cs.flow.steps.map((s, k) => (
+            <li key={s.title} className="relative border-t border-[var(--hair)] pt-6">
+              <span aria-hidden className="absolute -top-[3.5px] left-0 h-[7px] w-[7px] rounded-full bg-brass" />
+              <span className="label text-brass-deep">{String(k + 1).padStart(2, '0')}</span>
+              <h3 className="mt-3 font-serif text-[1.45rem] leading-[1.15]">{s.title}</h3>
+              <p className="mt-3 text-[0.92rem] leading-relaxed text-mute">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      ),
+    });
+
+    sections.push({
+      title: 'Screens',
+      wide: true,
+      lead: (
+        <>
+          <h2 className="font-serif text-4xl leading-tight">{cs.screens.title}</h2>
+          <p className="mt-5 max-w-2xl text-mute">{cs.screens.intro}</p>
+        </>
+      ),
+      content: <CaseScreens screens={cs.screens.items} />,
+    });
+  }
+
+  sections.push({
+    title: 'Areas of work',
+    content: (
       <>
         <h2 className="font-serif text-4xl leading-tight">What I&rsquo;m working on.</h2>
         <ul className="mt-6 divide-y divide-[var(--hair)] border-y border-[var(--hair)]">
@@ -53,10 +181,58 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </li>
           ))}
         </ul>
-      </>,
-    ],
-    ['03', 'Current stage', <><h2 className="font-serif text-4xl leading-tight">{p.stage}.</h2><p className="mt-5 text-mute">{p.next}</p></>],
-  ];
+      </>
+    ),
+  });
+
+  if (cs) {
+    sections.push({
+      title: 'Built to hold',
+      wide: true,
+      lead: (
+        <>
+          <h2 className="font-serif text-4xl leading-tight">{cs.guarantees.title}</h2>
+          <p className="mt-5 max-w-2xl text-mute">{cs.guarantees.intro}</p>
+        </>
+      ),
+      content: (
+        <ul className="grid gap-x-14 md:grid-cols-2">
+          {cs.guarantees.items.map((g, k) => (
+            <li key={g.rule} className="flex gap-5 border-t border-[var(--hair)] py-5">
+              <span className="label mt-1 shrink-0 text-brass-deep">{String(k + 1).padStart(2, '0')}</span>
+              <div>
+                <h3 className="font-serif text-[1.35rem] leading-snug">{g.rule}</h3>
+                <p className="mt-1.5 text-[0.95rem] leading-relaxed text-mute">{g.how}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      ),
+    });
+  }
+
+  sections.push({
+    title: 'Current stage',
+    content: (
+      <>
+        <h2 className="font-serif text-4xl leading-tight">{p.stage}.</h2>
+        <p className="mt-5 text-mute">{p.next}</p>
+        {cs && <p className="mt-5 text-[0.95rem] leading-relaxed text-mute">{cs.note}</p>}
+      </>
+    ),
+  });
+
+  return sections;
+}
+
+export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const p = getProject(slug);
+  if (!p) notFound();
+  const i = projects.indexOf(p);
+  const next = projects[(i + 1) % projects.length];
+  const host = p.link ? p.link.replace(/^https?:\/\//, '') : null;
+  const sections = buildSections(p);
 
   return (
     <>
@@ -123,12 +299,28 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </Reveal>
 
         <section className="wrap mt-20 border-t border-[var(--hair)]" style={{ paddingBottom: 'var(--section)' }}>
-          {sections.map(([n, t, body], k) => (
-            <Reveal key={n} index={k} className="grid gap-6 border-b border-[var(--hair)] py-14 lg:grid-cols-12">
-              <span className="label lg:col-span-3">
-                <span className="text-brass-deep">{n}</span> <span className="mx-2 opacity-40">/</span> {t}
-              </span>
-              <div className="lg:col-span-7">{body}</div>
+          {sections.map((s, k) => (
+            <Reveal key={s.title} index={k} className="border-b border-[var(--hair)] py-14">
+              {s.wide ? (
+                <>
+                  <div className="grid gap-6 lg:grid-cols-12">
+                    <span className="label lg:col-span-3">
+                      <span className="text-brass-deep">{String(k + 1).padStart(2, '0')}</span>{' '}
+                      <span className="mx-2 opacity-40">/</span> {s.title}
+                    </span>
+                    <div className="lg:col-span-9">{s.lead}</div>
+                  </div>
+                  <div className="mt-12">{s.content}</div>
+                </>
+              ) : (
+                <div className="grid gap-6 lg:grid-cols-12">
+                  <span className="label lg:col-span-3">
+                    <span className="text-brass-deep">{String(k + 1).padStart(2, '0')}</span>{' '}
+                    <span className="mx-2 opacity-40">/</span> {s.title}
+                  </span>
+                  <div className="lg:col-span-7">{s.content}</div>
+                </div>
+              )}
             </Reveal>
           ))}
           <Reveal
