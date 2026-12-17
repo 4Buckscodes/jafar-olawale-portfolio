@@ -17,7 +17,7 @@ export function Statement() {
         <div className="mt-20 grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <Reveal>
-              <p className="label mb-6 text-brass">A multidisciplinary mind</p>
+              <p className="label mb-6 text-brass-deep">A multidisciplinary mind</p>
             </Reveal>
             <Lines className="display h-section" lines={['One curiosity.', <em key="e">Many directions.</em>]} />
           </div>
@@ -42,7 +42,7 @@ export function Statement() {
             </Reveal>
             <Reveal index={3}>
               <p className="label pt-4">
-                Jafar Olawale <span className="mx-2 text-brass">/</span>
+                Jafar Olawale <span className="mx-2 text-brass-deep">/</span>
                 <span className="opacity-60">Real estate · Business · Technology</span>
               </p>
             </Reveal>
@@ -52,7 +52,7 @@ export function Statement() {
         <ul className="mt-24 grid border-t border-[var(--hair)] sm:grid-cols-2 lg:grid-cols-4">
           {disciplines.map(([n, t, s], i) => (
             <Reveal as="li" index={i} key={n} className="border-b border-[var(--hair)] py-8 lg:border-b-0 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0">
-              <span className="label text-brass">{n}</span>
+              <span className="label text-brass-deep">{n}</span>
               <strong className="mt-5 block font-serif text-4xl font-normal">{t}</strong>
               <small className="label mt-2 block opacity-60">{s}</small>
             </Reveal>

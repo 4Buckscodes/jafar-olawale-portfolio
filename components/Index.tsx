@@ -56,7 +56,7 @@ export function Index() {
                 href={`/work/${p.slug}`}
                 className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-4 gap-y-1 py-8 transition-transform duration-500 ease-out hover:translate-x-3 md:grid-cols-[4rem_1fr_14rem_11rem_2rem] md:py-10"
               >
-                <span className="label text-brass">{p.number}</span>
+                <span className="label text-brass-deep">{p.number}</span>
                 <span className="font-serif text-[clamp(1.9rem,4.4vw,3.8rem)] leading-none">{p.name}</span>
                 <span className="label col-start-2 opacity-60 md:col-start-auto">{p.type}</span>
                 <span className="label hidden opacity-60 md:block">{p.status}</span>

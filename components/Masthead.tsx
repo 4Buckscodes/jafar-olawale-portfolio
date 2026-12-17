@@ -31,7 +31,7 @@ export function Masthead() {
         >
           <span>Independent thinker · Builder · Operator</span>
           <span>
-            {site.location} <span className="mx-2 text-brass">/</span> {site.coordinates}
+            {site.location} <span className="mx-2 text-brass-deep">/</span> {site.coordinates}
           </span>
         </motion.div>
         <motion.div
@@ -45,7 +45,7 @@ export function Masthead() {
         <div className="grid flex-1 items-end gap-10 lg:grid-cols-12 lg:gap-8">
           <motion.div className="self-center pb-8 pt-12 lg:col-span-7 lg:pb-16" style={{ y: textY }}>
             <motion.p
-              className="label mb-8 text-brass"
+              className="label mb-8 text-brass-deep"
               initial={{ opacity: 0, y: 16 }}
               animate={go({ opacity: 1, y: 0 })}
               transition={{ duration: 0.8, ease: EASE, delay: 0.3 }}

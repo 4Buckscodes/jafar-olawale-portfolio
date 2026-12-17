@@ -16,7 +16,7 @@ export default function WorkIndex() {
       <Nav />
       <main id="main">
         <header className="wrap pb-10 pt-[calc(72px+clamp(48px,9vh,110px))]">
-          <p className="label mb-6 text-brass">Index · 06 projects</p>
+          <p className="label mb-6 text-brass-deep">Index · 06 projects</p>
           <Lines as="h1" animateOnMount className="display h-hero" lines={['Curiosity,', <em key="e">made tangible.</em>]} />
         </header>
         <WorkRail />

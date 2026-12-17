@@ -15,7 +15,7 @@ function Card({ p, i }: { p: (typeof projects)[number]; i: number }) {
       className="group relative flex h-full w-full flex-col justify-between overflow-hidden border border-[var(--hair)] bg-paper-2 p-8 transition-colors duration-500 hover:bg-ink hover:text-paper md:p-10"
     >
       <div className="label flex items-center justify-between">
-        <span className="text-brass">{p.number} / 06</span>
+        <span className="text-brass-deep group-hover:text-brass-lt">{p.number} / 06</span>
         <span className="opacity-60">{p.category}</span>
       </div>
       <span
@@ -29,7 +29,7 @@ function Card({ p, i }: { p: (typeof projects)[number]; i: number }) {
         <h2 className="font-serif text-[clamp(2.2rem,4vw,3.6rem)] leading-[0.98]">{p.name}</h2>
         <p className="mt-5 max-w-md opacity-75">{p.summary}</p>
         <div className="label mt-8 flex items-center justify-between border-t border-current/20 pt-5">
-          <span className="text-brass group-hover:text-brass-lt">{p.status}</span>
+          <span className="text-brass-deep group-hover:text-brass-lt">{p.status}</span>
           <span className="inline-flex items-center gap-2">
             Explore <ArrowUpRight size={14} className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </span>

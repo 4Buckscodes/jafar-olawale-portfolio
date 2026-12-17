@@ -17,7 +17,7 @@ export function SectionHead({ n, title, note }: { n: string; title: string; note
       />
       <div className="label flex items-baseline justify-between gap-6 pt-5">
         <span>
-          <span className="text-brass">{n}</span>
+          <span className="text-brass-deep">{n}</span>
           <span className="mx-3 opacity-40">/</span>
           {title}
         </span>

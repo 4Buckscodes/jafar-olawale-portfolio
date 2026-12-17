@@ -6,7 +6,7 @@ export default function NotFound() {
     <>
       <Nav />
       <main className="wrap flex min-h-[100svh] flex-col justify-center pt-[72px]">
-        <p className="label mb-6 text-brass">404</p>
+        <p className="label mb-6 text-brass-deep">404</p>
         <h1 className="display h-hero">
           Nothing <em>here.</em>
         </h1>

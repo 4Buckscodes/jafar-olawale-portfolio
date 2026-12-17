@@ -158,7 +158,7 @@ function IntroGate() {
           transition={exiting ? { duration: 0.4, ease: EASE } : { duration: 0.9, ease: EASE, delay: 1.7 }}
         >
           <p className="tracking-[0.42em]">Jafar Olawale</p>
-          <p className="mt-3 text-brass">Business · Property · Technology</p>
+          <p className="mt-3 text-brass-deep">Business · Property · Technology</p>
         </motion.div>
       </div>
 

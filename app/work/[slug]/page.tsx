@@ -58,12 +58,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <Link href="/work" className="label u-link inline-flex items-center gap-2 py-1">
             <ArrowLeft size={14} /> All projects
           </Link>
-          <p className="label mb-6 mt-12 text-brass">
+          <p className="label mb-6 mt-12 text-brass-deep">
             {p.number} <span className="mx-2 opacity-40">/</span> {p.type}
           </p>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <Lines as="h1" animateOnMount className="display h-hero" lines={[p.name]} />
-            <span className="label border border-brass px-4 py-2 text-brass">{p.status}</span>
+            <span className="label border border-brass px-4 py-2 text-brass-deep">{p.status}</span>
           </div>
           <Reveal>
             <p className="mt-10 max-w-2xl font-serif text-[1.9rem] leading-snug">{p.summary}</p>
@@ -79,7 +79,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           {sections.map(([n, t, body], k) => (
             <Reveal key={n} index={k} className="grid gap-6 border-b border-[var(--hair)] py-14 lg:grid-cols-12">
               <span className="label lg:col-span-3">
-                <span className="text-brass">{n}</span> <span className="mx-2 opacity-40">/</span> {t}
+                <span className="text-brass-deep">{n}</span> <span className="mx-2 opacity-40">/</span> {t}
               </span>
               <div className="lg:col-span-7">{body}</div>
             </Reveal>
