@@ -42,7 +42,7 @@ export function Masthead() {
           transition={{ duration: 1.4, ease: EASE, delay: 0.1 }}
         />
 
-        <div className="grid flex-1 items-end gap-10 lg:grid-cols-12 lg:gap-8">
+        <div className="grid flex-[1_0_auto] items-end gap-10 lg:grid-cols-12 lg:gap-8">
           <motion.div className="self-center pb-8 pt-12 lg:col-span-7 lg:pb-16" style={{ y: textY }}>
             <motion.p
               className="label mb-8 text-brass-deep"
@@ -84,43 +84,45 @@ export function Masthead() {
             </motion.div>
           </motion.div>
 
-          {/* The portrait stands on the rule below: arch behind, figure rising out of it. */}
+          {/* The portrait sits in an arch behind, and its base dissolves softly into the paper. */}
           <motion.figure
-            className="relative mx-auto aspect-[3/4] w-full max-w-[520px] self-end lg:col-span-5 lg:mr-0"
+            className="hero-figure relative mx-auto aspect-[3/4] self-end lg:col-span-5 lg:mr-0"
             initial={{ opacity: 0 }}
             animate={go({ opacity: 1 })}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <motion.div aria-hidden className="absolute inset-x-[7%] bottom-0 h-[84%]" style={{ y: archY, scale: archScale, transformOrigin: 'bottom' }}>
+            <div className="hero-fade absolute inset-0 overflow-hidden">
+              <motion.div aria-hidden className="absolute inset-x-[7%] bottom-0 h-[84%]" style={{ y: archY, scale: archScale, transformOrigin: 'bottom' }}>
+                <motion.div
+                  className="absolute inset-0 rounded-t-[999px] bg-gradient-to-b from-brass-lt via-[#e6d6b0] to-paper-2"
+                  initial={{ clipPath: 'inset(100% 0 0 0)' }}
+                  animate={go({ clipPath: 'inset(0% 0 0 0)' })}
+                  transition={{ duration: 1.3, ease: EASE, delay: 0.25 }}
+                />
+                <motion.div
+                  className="absolute -inset-3 rounded-t-[999px] border border-b-0 border-brass"
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={go({ opacity: 1, y: 0 })}
+                  transition={{ duration: 1.1, ease: EASE, delay: 0.55 }}
+                />
+              </motion.div>
               <motion.div
-                className="absolute inset-0 rounded-t-[999px] bg-gradient-to-b from-brass-lt via-[#e6d6b0] to-paper-2"
-                initial={{ clipPath: 'inset(100% 0 0 0)' }}
-                animate={go({ clipPath: 'inset(0% 0 0 0)' })}
-                transition={{ duration: 1.3, ease: EASE, delay: 0.25 }}
-              />
-              <motion.div
-                className="absolute -inset-3 rounded-t-[999px] border border-b-0 border-brass"
-                initial={{ opacity: 0, y: 24 }}
-                animate={go({ opacity: 1, y: 0 })}
-                transition={{ duration: 1.1, ease: EASE, delay: 0.55 }}
-              />
-            </motion.div>
-            <motion.div
-              className="absolute inset-0"
-              style={{ y: personY }}
-              initial={{ opacity: 0, y: 60 }}
-              animate={go({ opacity: 1 })}
-              transition={{ duration: 1.2, ease: EASE, delay: 0.5 }}
-            >
-              <Image
-                src="/img/jafar-cutout.webp"
-                alt="Portrait of Jafar Olawale in a navy blazer and blue-tinted glasses"
-                fill
-                priority
-                sizes="(min-width: 1024px) 520px, 90vw"
-                className="object-contain object-bottom drop-shadow-[0_30px_40px_rgba(20,18,14,0.25)]"
-              />
-            </motion.div>
+                className="absolute inset-0"
+                style={{ y: personY }}
+                initial={{ opacity: 0 }}
+                animate={go({ opacity: 1 })}
+                transition={{ duration: 1.2, ease: EASE, delay: 0.5 }}
+              >
+                <Image
+                  src="/img/jafar-cutout.webp"
+                  alt="Portrait of Jafar Olawale in a navy blazer and blue-tinted glasses"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 520px, 90vw"
+                  className="object-contain object-bottom drop-shadow-[0_18px_24px_rgba(20,18,14,0.18)]"
+                />
+              </motion.div>
+            </div>
             {/* Magazine spine caption: runs up the left edge, clear of the figure. */}
             <figcaption className="label absolute left-0 top-1 rotate-180 whitespace-nowrap opacity-60 [writing-mode:vertical-rl]">
               Fig. 001 — Jafar Olawale · Lagos

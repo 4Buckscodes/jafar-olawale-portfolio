@@ -88,6 +88,23 @@ body {
 .h-hero {
   font-size: clamp(3.2rem, 9vw, 8.5rem);
 }
+
+/* Hero portrait: never taller than the space the hero actually has, and its base
+   dissolves into the paper instead of ending in a hard cut across the suit. */
+.hero-figure {
+  width: 100%;
+  max-width: 520px;
+}
+@media (min-width: 1024px) {
+  .hero-figure {
+    width: min(100%, calc((100svh - 244px) * 0.75));
+    min-width: 300px;
+  }
+}
+.hero-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, rgba(0, 0, 0, 0.55) 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, rgba(0, 0, 0, 0.55) 88%, transparent 100%);
+}
 .h-section {
   font-size: clamp(2.2rem, 5vw, 4.5rem);
 }
