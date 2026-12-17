@@ -41,17 +41,32 @@ type Project = {
 - **Tech icons** are inline SVG paths from Simple Icons (CC0) in `components/TechIcon.tsx`, rendered through `components/TechStack.tsx`. They inherit `currentColor`, so they need no external requests or icon fonts. Adding a new technology means adding a key to `TechKey`, its path to `TECH`, and the key to a project's `stack`.
 - **Concepts** (ReciMatch, 4BUCKSHUB) and experiments carry an `exploration` block that renders as an extra “What I’m testing” section on the project page.
 
+## SEO, CV and machine-readable files
+
+Everything search and AI crawlers read is generated from `site` and `projects` in `data/projects.ts`, so it stays in sync when a project or stage changes.
+
+- **Identity.** `site.name` is Jafar Olawale; `site.fullName` (Jafar Olawale Abdul-Rasheed) is the alternate name in the Person JSON-LD and on the CV. `metadataBase` and every canonical, Open Graph and JSON-LD URL resolve from `site.url` — after adding a custom domain, update that one value (plus the domain in Vercel) and everything follows.
+- **Structured data.** `app/layout.tsx` emits a JSON-LD `@graph` with `Person` (`#person`), `WebSite` (`#website`), `ProfilePage` and an `ItemList` of projects. `/work` adds a `CollectionPage` and breadcrumbs; each `/work/[slug]` adds a `CreativeWork` with `author`/`creator` pointing at `#person` and a `BreadcrumbList`. Per-page metadata carries title, description, keywords, author, canonical, Open Graph and Twitter cards.
+- **`/llms.txt`** (`app/llms.txt/route.ts`, `text/plain`): an llmstxt.org-style overview of Jafar Olawale, every project (context, case-study facts, honest limits, stack) and links to pages and social profiles.
+- **`/robots.txt`** (`app/robots.txt/route.ts`, `text/plain`): allows all crawlers, explicitly welcomes major AI crawlers, names `site.fullName`, and points to `/llms.txt`, the sitemap and the host. The root layout also links `/llms.txt` via `<link rel="alternate" type="text/plain">`.
+- **`/sitemap.xml`** (`app/sitemap.ts`): home, `/work`, each project page (case studies at higher priority) and the CV.
+- **`/manifest.webmanifest`** (`app/manifest.ts`): installable name, colours and icons.
+- **CV.** `public/cv/jafar-olawale-cv.pdf` is a one-page, A4, branded CV (paper/ink/brass, Instrument Serif + Archivo, name as Jafar Olawale Abdul-Rasheed). It is linked with a `download` attribute from the about block and the contact section; the download filename is `site.cvFilename`. Regenerate the PDF from the same content if anything material changes.
+- **Vercel Web Analytics** is mounted in the root layout (`<Analytics />`); enable it in the Vercel dashboard if the project does not have it on already.
+
 ## Structure
 
 ```
-app/                    routes: /, /work, /work/[slug], not-found, sitemap, robots, icon
+app/                    routes: /, /work, /work/[slug], not-found, icon,
+                        llms.txt + robots.txt (route handlers), sitemap.ts, manifest.ts
 components/             Masthead, Statement, Index, Now, Approach, Contact, Nav, Intro, Logo,
                         WorkRail, TechIcon, TechStack, Reveal, SectionHead
 data/projects.ts        projects + site metadata (single source of truth)
 lib/motion.ts           shared easing and variants
 lib/useReducedMotionSafe.ts  hydration-safe prefers-reduced-motion hook
 public/img/             portrait (cutout + original) and Open Graph image
-public/img/projects/    project plates (1600×1000 WebP)
+public/img/projects/    project plates and case-study screens (WebP)
+public/cv/              downloadable CV (PDF)
 public/brand/           logo files
 ```
 

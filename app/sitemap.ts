@@ -10,7 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${site.url}/work/${p.slug}`,
       lastModified: now,
       changeFrequency: 'monthly' as const,
-      priority: 0.6,
+      priority: p.caseStudy ? 0.8 : 0.6,
     })),
+    { url: `${site.url}${site.cv}`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
   ];
 }

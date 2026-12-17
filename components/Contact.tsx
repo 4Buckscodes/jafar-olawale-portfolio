@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Download } from 'lucide-react';
 import { site } from '@/data/projects';
 import { Lines, Reveal } from './Reveal';
 import { SectionHead } from './SectionHead';
@@ -54,6 +54,9 @@ export function Contact() {
           <Reveal index={1} className="label mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
             <a href={`mailto:${site.email}`} className="btn">
               Email me <ArrowUpRight size={16} />
+            </a>
+            <a href={site.cv} download={site.cvFilename} className="btn">
+              Download CV <Download size={15} />
             </a>
             <a href={primary.href} target="_blank" rel="noreferrer" className="u-link inline-flex items-center gap-2 py-1">
               {primary.label} <ArrowUpRight size={13} />

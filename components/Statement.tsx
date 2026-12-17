@@ -1,3 +1,5 @@
+import { Download } from 'lucide-react';
+import { site } from '@/data/projects';
 import { Lines, Reveal } from './Reveal';
 import { GhostNumber, SectionHead } from './SectionHead';
 
@@ -40,11 +42,18 @@ export function Statement() {
                 somewhere useful.
               </p>
             </Reveal>
-            <Reveal index={3}>
-              <p className="label pt-4">
+            <Reveal index={3} className="flex flex-col items-start gap-2 pt-4">
+              <p className="label">
                 Jafar Olawale <span className="mx-2 text-brass-deep">/</span>
                 <span className="opacity-60">Real estate · Business · Technology</span>
               </p>
+              <a
+                href={site.cv}
+                download={site.cvFilename}
+                className="label u-link inline-flex items-center gap-2 py-1 text-brass-deep"
+              >
+                Download CV <Download size={13} />
+              </a>
             </Reveal>
           </div>
         </div>

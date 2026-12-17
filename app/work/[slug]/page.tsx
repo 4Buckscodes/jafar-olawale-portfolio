@@ -3,11 +3,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { getProject, projects, type CaseScreen, type Project } from '@/data/projects';
+import { getProject, projects, site, type CaseScreen, type Project } from '@/data/projects';
 import { Nav } from '@/components/Nav';
 import { Contact } from '@/components/Contact';
 import { Lines, Reveal } from '@/components/Reveal';
 import { TechStack } from '@/components/TechStack';
+import { TECH } from '@/components/TechIcon';
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -17,16 +18,62 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) return { title: 'Project not found' };
+  const stack = p.stack.map((k) => TECH[k].label);
+  const title = `${p.name} · Jafar Olawale`;
   return {
     title: p.name,
     description: p.summary,
+    keywords: [p.name, 'Jafar Olawale', p.type, p.status, ...p.tags, ...stack],
+    authors: [{ name: site.fullName, url: site.url }],
     alternates: { canonical: `/work/${p.slug}` },
     openGraph: {
-      title: `${p.name} · Jafar Olawale`,
+      title,
       description: p.summary,
       url: `/work/${p.slug}`,
+      siteName: site.name,
+      locale: 'en_NG',
+      type: 'website',
       images: [{ url: p.image, width: 1600, height: 1000, alt: p.imageAlt }],
     },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description: p.summary,
+      images: [p.image],
+    },
+  };
+}
+
+function projectJsonLd(p: Project) {
+  const url = `${site.url}/work/${p.slug}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CreativeWork',
+        '@id': `${url}/#project`,
+        name: p.name,
+        description: p.summary,
+        url,
+        image: `${site.url}${p.image}`,
+        genre: p.type,
+        creativeWorkStatus: p.status,
+        keywords: [...p.tags, ...p.stack.map((k) => TECH[k].label)].join(', '),
+        author: { '@type': 'Person', '@id': `${site.url}/#person`, name: site.name, url: site.url },
+        creator: { '@id': `${site.url}/#person` },
+        isPartOf: { '@id': `${site.url}/#website` },
+        ...(p.link ? { sameAs: [p.link] } : {}),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}/#breadcrumbs`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Jafar Olawale', item: `${site.url}/` },
+          { '@type': 'ListItem', position: 2, name: 'Work', item: `${site.url}/work` },
+          { '@type': 'ListItem', position: 3, name: p.name, item: url },
+        ],
+      },
+    ],
   };
 }
 
@@ -236,6 +283,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd(p)) }}
+      />
       <Nav />
       <main id="main">
         <header className="wrap pt-[calc(72px+clamp(40px,8vh,96px))]">
