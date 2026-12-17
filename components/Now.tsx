@@ -2,7 +2,7 @@ import { Lines, Reveal } from './Reveal';
 import { GhostNumber, SectionHead } from './SectionHead';
 
 const items = [
-  ['01 / Business', 'Building ventures with real-world value.', 'Developing HAMLET and learning what it takes to build a trusted property marketplace.'],
+  ['01 / Business', 'Building ventures with real-world value.', 'Building Kautions for fairer caution deposits and developing HAMLET, a trusted shortlet marketplace.'],
   ['02 / Technology', 'Getting closer to the tools.', 'Exploring software development, APIs, AI workflows and thoughtful digital experiences.'],
   ['03 / Learning', 'Strengthening the analytical side.', 'Studying Data Science at the University of Lagos, with a focus on statistics and programming.'],
   ['04 / Property', 'Making property decisions clearer.', 'Growing Your Property Padi through practical education, client service and relationship-led business development.'],

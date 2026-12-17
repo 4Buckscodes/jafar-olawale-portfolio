@@ -1,15 +1,21 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { projects } from '@/data/projects';
 import { EASE, fadeUp, viewOnce } from '@/lib/motion';
+import { useReducedMotionSafe } from '@/lib/useReducedMotionSafe';
 import { Lines, Reveal } from './Reveal';
 import { GhostNumber, SectionHead } from './SectionHead';
+import { TechStack } from './TechStack';
+
+const total = String(projects.length).padStart(2, '0');
 
 export function Index() {
+  const reduce = useReducedMotionSafe();
   const [hover, setHover] = useState<string | null>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -24,7 +30,7 @@ export function Index() {
       style={{ paddingBlock: 'var(--section)' }}
       onMouseMove={(e) => {
         x.set(e.clientX + 28);
-        y.set(e.clientY - 120);
+        y.set(e.clientY - 150);
       }}
     >
       <div className="wrap relative">
@@ -54,15 +60,26 @@ export function Index() {
             >
               <Link
                 href={`/work/${p.slug}`}
-                className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-4 gap-y-1 py-8 transition-transform duration-500 ease-out hover:translate-x-3 md:grid-cols-[4rem_1fr_14rem_11rem_2rem] md:py-10"
+                className="group grid grid-cols-[1.6rem_4.25rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-6 transition-transform duration-500 ease-out hover:translate-x-2 md:grid-cols-[3rem_9rem_minmax(0,1fr)_11rem_9.5rem_1.5rem] md:gap-x-6 md:py-8 lg:grid-cols-[3rem_9rem_minmax(0,1fr)_12.5rem_10rem_1.5rem] xl:grid-cols-[3rem_9rem_minmax(0,1fr)_14.5rem_10.5rem_1.5rem]"
               >
-                <span className="label text-brass-deep">{p.number}</span>
-                <span className="font-serif text-[clamp(1.9rem,4.4vw,3.8rem)] leading-none">{p.name}</span>
-                <span className="label col-start-2 opacity-60 md:col-start-auto">{p.type}</span>
-                <span className="label hidden opacity-60 md:block">{p.status}</span>
+                <span className="label self-start pt-1 text-brass-deep md:self-center md:pt-0">{p.number}</span>
+                <span className="relative block aspect-[16/10] w-full overflow-hidden border border-[var(--hair)] bg-paper-2">
+                  <Image
+                    src={p.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 144px, 68px"
+                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.07]"
+                  />
+                </span>
+                <span className="min-w-0 font-serif text-[clamp(1.6rem,4.2vw,3.6rem)] leading-[0.95]">{p.name}</span>
+                <span className="label col-start-3 row-start-2 opacity-60 md:col-start-4 md:row-start-1 md:opacity-70 xl:whitespace-nowrap">
+                  {p.type}
+                </span>
+                <span className="label hidden opacity-60 md:col-start-5 md:row-start-1 md:block">{p.status}</span>
                 <ArrowUpRight
                   size={22}
-                  className="col-start-3 row-start-1 justify-self-end transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 md:col-start-auto md:row-start-auto"
+                  className="col-start-4 row-start-1 justify-self-end transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 md:col-start-6"
                 />
               </Link>
               <motion.span
@@ -85,20 +102,39 @@ export function Index() {
       </div>
 
       <AnimatePresence>
-        {active && (
+        {active && !reduce && (
           <motion.div
             key={active.slug}
             aria-hidden
-            className="pointer-events-none fixed left-0 top-0 z-40 hidden h-[260px] w-[200px] flex-col justify-between bg-ink p-6 text-paper shadow-2xl md:flex"
+            className="pointer-events-none fixed left-0 top-0 z-40 hidden w-[264px] overflow-hidden border border-[var(--hair-dark)] bg-ink text-paper shadow-2xl md:block"
             style={{ x: sx, y: sy }}
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.3 } }}
             transition={{ duration: 0.4, ease: EASE }}
           >
-            <span className="label text-brass-lt">{active.number} / 06</span>
-            <span className="font-serif text-7xl italic text-brass-lt">{active.initials}</span>
-            <span className="label opacity-70">{active.status}</span>
+            <div className="relative aspect-[16/10] w-full overflow-hidden">
+              <Image src={active.image} alt="" fill sizes="264px" className="object-cover object-top" />
+            </div>
+            <div className="p-5">
+              <div className="label flex items-center justify-between gap-3">
+                <span className="text-brass-lt">
+                  {active.number} / {total}
+                </span>
+                <span className="opacity-60">{active.category}</span>
+              </div>
+              <p className="mt-3 font-serif text-[1.7rem] italic leading-none text-brass-lt">{active.name}</p>
+              {active.stack.length > 0 ? (
+                <TechStack
+                  stack={active.stack}
+                  showLabels={false}
+                  className="mt-4 gap-x-3 gap-y-2 opacity-80"
+                  iconClassName="h-[1.05rem] w-[1.05rem]"
+                />
+              ) : (
+                <p className="label mt-4 opacity-60">Concept on paper</p>
+              )}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
