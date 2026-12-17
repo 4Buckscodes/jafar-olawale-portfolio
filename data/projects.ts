@@ -164,6 +164,7 @@ export const site = {
   title: 'Jafar Olawale · Business, Property & Technology',
   description:
     'Jafar Olawale works across business, property and technology, turning curious ideas into useful ventures, products and experiences.',
+  email: 'jfolawaley@gmail.com',
   location: 'Lagos, Nigeria',
   coordinates: '06°27′N 03°24′E',
   socials: [

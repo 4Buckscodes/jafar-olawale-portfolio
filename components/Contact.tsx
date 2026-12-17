@@ -44,10 +44,19 @@ export function Contact() {
               A thoughtful introduction, a property conversation, a collaboration or simply an interesting idea. My
               inbox is open through the channels below.
             </p>
+            <a
+              href={`mailto:${site.email}`}
+              className="u-link mt-8 inline-block font-serif text-[clamp(1.6rem,3.4vw,2.4rem)] italic text-brass-lt"
+            >
+              {site.email}
+            </a>
           </Reveal>
           <Reveal index={1} className="label mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
-            <a href={primary.href} target="_blank" rel="noreferrer" className="btn">
-              Connect on {primary.label} <ArrowUpRight size={16} />
+            <a href={`mailto:${site.email}`} className="btn">
+              Email me <ArrowUpRight size={16} />
+            </a>
+            <a href={primary.href} target="_blank" rel="noreferrer" className="u-link inline-flex items-center gap-2 py-1">
+              {primary.label} <ArrowUpRight size={13} />
             </a>
             {rest.map((s) => (
               <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="u-link inline-flex items-center gap-2 py-1">
