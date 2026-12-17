@@ -24,11 +24,15 @@ function projectEntry(p: (typeof projects)[number]) {
       `- Built to hold: ${p.caseStudy.guarantees.items.map((g) => `${g.rule} (${g.how})`).join(' ')}`,
     );
   }
+  if (p.snapshot) {
+    out.push(`- On the platform: ${p.snapshot.facts.map((f) => `${f.value} ${f.label}`).join('; ')}.`);
+  }
   if (p.exploration) {
     out.push(`- Open questions: ${p.exploration.points.map((pt) => `${pt.title} — ${pt.body}`).join(' ')}`);
   }
   out.push(`- Current stage: ${p.stage}. Next: ${p.next}`);
   if (p.caseStudy) out.push(`- Limits: ${p.caseStudy.note.replace(/^Honest limits:\s*/, '')}`);
+  if (p.snapshot?.note) out.push(`- Limits: ${p.snapshot.note.replace(/^Honest limits:\s*/, '')}`);
   if (p.link) out.push(`- Live at: ${p.link}`);
   out.push(`- Stack: ${stack || 'Not committed yet — concept on paper'}`);
   return out.join('\n');
@@ -64,7 +68,7 @@ ${experiments.map(projectEntry).join('\n\n')}
 - [Home](${base}): Introduction, the person behind the projects, selected work, what is in progress right now, the approach, and contact.
 - [About](${base}/#about): A multidisciplinary mind working across real estate, entrepreneurship, marketing and digital products.
 - [Selected work](${base}/#work): Index of every project with its stage and stack.
-- [Right now](${base}/#now): Current chapter — building Kautions and HAMLET, exploring software and AI workflows, studying Data Science at the University of Lagos, and growing Your Property Padi.
+- [Right now](${base}/#now): Current chapter — building Kautions and HAMLET, exploring software and AI workflows, studying Data Science at the University of Lagos, and growing Abundance Abodes.
 - [The approach](${base}/#approach): Start with people; make it useful; keep getting better.
 - [Work](${base}/work): Full index of ventures, experiments and concepts.
 - [Contact](${base}/#contact): Email ${site.email} or reach out on the channels below.

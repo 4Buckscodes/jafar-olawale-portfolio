@@ -2,10 +2,10 @@ import { Lines, Reveal } from './Reveal';
 import { GhostNumber, SectionHead } from './SectionHead';
 
 const items = [
-  ['01 / Business', 'Building ventures with real-world value.', 'Building Kautions for fairer caution deposits and developing HAMLET, a trusted shortlet marketplace.'],
+  ['01 / Business', 'Building ventures with real-world value.', 'Building Kautions for fairer caution deposits and developing HAMLET, a request-to-book shortlet marketplace for Lagos.'],
   ['02 / Technology', 'Getting closer to the tools.', 'Exploring software development, APIs, AI workflows and thoughtful digital experiences.'],
   ['03 / Learning', 'Strengthening the analytical side.', 'Studying Data Science at the University of Lagos, with a focus on statistics and programming.'],
-  ['04 / Property', 'Making property decisions clearer.', 'Growing Your Property Padi through practical education, client service and relationship-led business development.'],
+  ['04 / Property', 'Making property decisions clearer.', 'Growing Abundance Abodes through verified listings, practical guides and client-first brokerage.'],
 ];
 
 export function Now() {

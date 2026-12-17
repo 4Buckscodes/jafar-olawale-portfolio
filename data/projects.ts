@@ -46,6 +46,16 @@ export type CaseStudy = {
   note: string;
 };
 
+/** Concrete, verifiable facts and real screens for a live venture platform. */
+export type Snapshot = {
+  title: string;
+  intro: string;
+  facts: { value: string; label: string }[];
+  screens: CaseScreen[];
+  /** Honest limits of the platform as it stands. */
+  note?: string;
+};
+
 /** For concepts: the open questions and thinking being tested before a build. */
 export type Exploration = {
   heading: string;
@@ -77,6 +87,8 @@ export type Project = {
   linkLabel?: string;
   /** Flagship write-up: how it works, real screens, enforced rules. */
   caseStudy?: CaseStudy;
+  /** Lighter proof for an operating venture: live facts and real screens. */
+  snapshot?: Snapshot;
   /** Concept-stage thinking: what the idea is testing. */
   exploration?: Exploration;
 };
@@ -234,24 +246,134 @@ export const projects: Project[] = [
     status: 'In development',
     category: 'Ventures',
     summary:
-      'A shortlet marketplace bringing guests, property owners, agents and managers into one considered booking experience.',
-    tags: ['Marketplace', 'Product strategy', 'Real estate'],
+      'A request-to-book shortlet marketplace for Lagos: guests request dates, a partner accepts, and payment only opens for two hours once the stay is confirmed.',
+    tags: ['Marketplace', 'Bookings & payments', 'Real estate'],
     image: '/img/projects/hamlet.webp',
-    imageAlt: 'HAMLET homepage — search for shortlets across Lagos with verified listing cards.',
+    imageAlt:
+      'HAMLET search page — “Find your place to belong.” with Lagos area filters and two verified shortlet cards showing nightly prices.',
     stack: ['nextjs', 'react', 'typescript', 'supabase', 'postgresql', 'tailwindcss'],
     context:
-      'Shortlet discovery and booking can involve fragmented listings, multiple intermediaries and inconsistent guest journeys. HAMLET is being shaped around a unified marketplace experience where listings can be discovered in one place and booking requests follow a consistent process.',
+      'Shortlet discovery in Lagos is scattered across agents, chat threads and listings that may never have been checked. Guests are asked to pay before availability is confirmed, and addresses and arrival details are often shared before anyone has verified the home. HAMLET is being built the other way round: discover a verified shortlet, send a free request, let the partner accept the dates, and only then pay inside a two-hour window. The exact address stays private until the booking is paid.',
     work: [
-      'Marketplace positioning and product direction',
-      'Guest-facing listing discovery and booking request journey',
-      'Partner model for owners, agents and property managers',
-      'Exploration of external listing API integration and cached inventory',
-      'Admin and operational workflows',
+      'Request-to-book flow: guests request dates, partners accept, and payment opens for a two-hour window',
+      'Verified-only discovery through an approved listings view, with four checks before a stay goes live',
+      'Paystack payments confirmed by signature-verified webhooks, with pricing handled server-side',
+      'Partner workspace for owners, managers, operators and closing agents, with explicit booking allocations',
+      'Admin and operational workflows for listings, bookings and payment reconciliation',
     ],
     stage: 'Product in development',
-    next: 'Continue validating supply, improve listing quality and verification, and complete the booking and partner workflows before scaling the marketplace.',
+    next: 'Complete production readiness — live Paystack credentials and webhook verification, a broader set of approved Lagos listings, and legal, privacy and operations sign-off — before opening bookings.',
     link: 'https://hamlet.rest',
     linkLabel: 'Visit HAMLET',
+    caseStudy: {
+      principle: 'Nothing is charged until a partner confirms the dates.',
+      flow: {
+        title: 'From request to front door.',
+        intro:
+          'Four steps built around one rule: a request costs nothing, and payment only opens once a partner has accepted the dates.',
+        steps: [
+          {
+            title: 'Request the shortlet',
+            body: 'Pick a shortlet, dates and guest count, then send a request to the partner. Nothing is charged at this point.',
+          },
+          {
+            title: 'The partner confirms',
+            body: 'The partner checks the dates and accepts. That opens a two-hour window to pay, with an email reminder 30 minutes before the deadline and one 30-minute extension on request.',
+          },
+          {
+            title: 'Pay inside the account',
+            body: 'The guest pays by Paystack from their HAMLET account. The displayed nightly price already includes the guest service fee, and the fee is never added a second time at checkout.',
+          },
+          {
+            title: 'Arrive with the address unlocked',
+            body: 'Only a verified payment confirms the stay. The exact address and arrival guide unlock in the account once the booking is paid.',
+          },
+        ],
+      },
+      screens: {
+        title: 'One request, four checks, one payment.',
+        intro:
+          'Captured from the public HAMLET site: a live listing, the guest steps, the verification promise and the partner side. The listings shown are early Lagos inventory while the marketplace is still in development.',
+        items: [
+          {
+            src: '/img/projects/hamlet-stay.webp',
+            alt: 'HAMLET listing page for Luxury 2Bedroom Apartment for Short and Long Stay in Ikate, Lagos — ₦234,000 per night, fees included, with a photo gallery and a Check dates button.',
+            format: 'wide',
+            figure: '02',
+            label: 'A listing, priced with fees included',
+            caption:
+              'Each stay page leads with the home, the nightly price with fees included and one action: check dates. No payment is taken until a partner accepts the request.',
+            width: 1440,
+            height: 900,
+          },
+          {
+            src: '/img/projects/hamlet-how.webp',
+            alt: 'HAMLET how-it-works page on a phone: “Booked clearly. Paid only when confirmed.” followed by step 01, request the shortlet — nothing is charged at this point.',
+            format: 'phone',
+            figure: '03',
+            label: 'Request, confirm, pay, arrive',
+            caption:
+              'The public steps match the booking state machine: a request is free, the partner’s acceptance starts the two-hour payment window, and payment confirms the stay.',
+            width: 720,
+            height: 1350,
+          },
+          {
+            src: '/img/projects/hamlet-safety.webp',
+            alt: 'HAMLET safety page on a phone: “Four-pillar verification.” with cards for Ownership, Identity, Authority to list and Physical inspection.',
+            format: 'phone',
+            figure: '04',
+            label: 'Four-pillar verification',
+            caption:
+              'A listing goes live only after ownership, identity, authority to list and a physical inspection are checked. Only approved inventory is exposed to public discovery.',
+            width: 720,
+            height: 1350,
+          },
+          {
+            src: '/img/projects/hamlet-partner.webp',
+            alt: 'HAMLET partner page on a phone: “List your Lagos stay. Verified, then booked.” with a Create partner account button and the first partner steps.',
+            format: 'phone',
+            figure: '05',
+            label: 'The partner side',
+            caption:
+              'Owners, managers, operators and closing agents create a workspace, add a listing and wait for verification. Guests request; partners accept.',
+            width: 720,
+            height: 1350,
+          },
+        ],
+      },
+      guarantees: {
+        title: 'Rules the booking cannot skip.',
+        intro:
+          'The promises on the public site are tied to code paths: booking states, an approved-only listings view, one pricing authority and a verified payment webhook.',
+        items: [
+          {
+            rule: 'A request is never a charge',
+            how: 'A booking starts in a request state. The payment window opens only after the partner accepts, so unavailable dates never take a guest’s money.',
+          },
+          {
+            rule: 'Only approved listings are public',
+            how: 'Public search, share cards and the sitemap read from an approved-only public_properties view, so unverified or pending listings cannot appear.',
+          },
+          {
+            rule: 'Payment is confirmed server-side',
+            how: 'The Paystack webhook recomputes the HMAC signature and rejects anything unsigned or forged. Returning from checkout never marks a booking paid on its own.',
+          },
+          {
+            rule: 'The price is calculated once',
+            how: 'The 20% guest service fee is built into the displayed nightly price by one server-side pricing module; checkout cannot add it a second time.',
+          },
+          {
+            rule: 'The address waits for payment',
+            how: 'The exact address, gate codes and arrival guide stay hidden until a confirmed, paid booking — not on request and not on acceptance.',
+          },
+          {
+            rule: 'Every partner share is explicit',
+            how: 'Confirmed bookings record fixed shares of the owner’s accommodation rate: 10% closing agent, 2.5% eligible referrer, 5% HAMLET (7.5% with no referrer) and a 2.5% payment reserve.',
+          },
+        ],
+      },
+      note: 'Honest limits: HAMLET is in development. The public site currently shows two early Lagos listings; the booking and payment path is built but not yet open for production. Launch waits on live Paystack credentials and webhook verification, a broader set of approved real listings, and legal, privacy and operations sign-off. The screens above show early inventory, not a marketplace running at scale.',
+    },
   },
   {
     slug: 'abundance-abode',
@@ -262,23 +384,72 @@ export const projects: Project[] = [
     status: 'Business platform',
     category: 'Ventures',
     summary:
-      'Verified property opportunities, advisory and brokerage shaped around clearer decisions and dependable relationships.',
-    tags: ['Property consulting', 'Business development'],
+      'A client-first property brokerage for Nigeria, with live listings, practical buying guides and a consultation funnel running behind a public platform and admin console.',
+    tags: ['Property brokerage', 'Advisory', 'Web platform'],
     image: '/img/projects/abundance.webp',
-    imageAlt: 'Abundance Abodes homepage — “Property That Builds Abundance.” beside an illustration of a home.',
+    imageAlt:
+      'Abundance Abodes homepage — “Property That Builds Abundance.” beside an illustration of a house and a note that titles, surveys and documents are checked on every listing.',
     stack: ['nextjs', 'react', 'typescript', 'tailwindcss', 'vercel'],
     context:
-      'Property decisions require more than matching a person with a listing. Buyers, tenants, investors and owners need clearer information, dependable communication and a professional process.',
+      'Property decisions require more than matching a person with a listing. Buyers, sellers, developers and diaspora investors need verified information, clear documentation status and a process they can follow from wherever they are. Abundance Abodes is both the brokerage and the platform behind that process: public listings and guides up front, consultation and admin workflows behind.',
     work: [
-      'Real estate consulting and client requirements discovery',
-      'Property sourcing across selected Nigerian markets',
-      'Property management and owner relationship development',
-      'Business identity, service positioning and a public website',
+      'Live property pages with prices, specs, location, features and documentation status',
+      'Buyer, seller and developer journeys, plus a due-diligence guide and FAQ',
+      'Practical guides on land documents and Ibeju-Lekki investing',
+      'Admin console for properties, enquiries and site content',
+      'Business identity, service positioning and the public platform',
     ],
     stage: 'Operating business platform',
-    next: 'Strengthen the operating processes, expand credible property relationships and publish practical property education through Your Property Padi.',
+    next: 'Keep listings and documentation status current, follow up every consultation enquiry, and finish the email delivery step already flagged on the consultation form.',
     link: 'https://abundance-abodes.vercel.app',
     linkLabel: 'Visit Abundance Abodes',
+    snapshot: {
+      title: 'The platform, as it stands.',
+      intro:
+        'Not a mock-up: the public site carries real inventory, guides and a consultation funnel, with an admin console behind it for properties, enquiries and content.',
+      facts: [
+        { value: '10', label: 'live property pages — 6 homes and 4 plots' },
+        { value: '3', label: 'published guides on land documents and buying in Lagos' },
+        { value: '4', label: 'client paths: buyers, sellers, developers and due diligence' },
+        { value: 'Next 15', label: 'App Router, TypeScript and Tailwind v4 on Vercel' },
+      ],
+      screens: [
+        {
+          src: '/img/projects/abundance-listings.webp',
+          alt: 'Abundance Abodes properties page — “Verified Properties” with filters for All Properties (10), Homes (6) and Land (4), and listing cards showing prices in naira.',
+          format: 'wide',
+          figure: '02',
+          label: 'Ten verified listings',
+          caption:
+            'Homes and land are filtered separately, and every card carries a price, location and key specs before the detail page opens.',
+          width: 1440,
+          height: 900,
+        },
+        {
+          src: '/img/projects/abundance-crest.webp',
+          alt: 'The Crest — 4 Bedroom Duplex listing on a phone: For Sale, Available, Featured, Lekki Phase 1, Lagos, ₦185,000,000, and a Book a Consultation button.',
+          format: 'phone',
+          figure: '03',
+          label: 'A listing, with documentation on show',
+          caption:
+            'The Crest page leads with price and location, then photos, features and a documentation status section before the consultation ask.',
+          width: 720,
+          height: 1350,
+        },
+        {
+          src: '/img/projects/abundance-consultation.webp',
+          alt: 'Abundance Abodes consultation page — “Book Your Free Property Consultation” beside a request form noting that email delivery is being finalised while submissions are still recorded.',
+          format: 'wide',
+          figure: '04',
+          label: 'From browsing to a booked call',
+          caption:
+            'The consultation form records each request for the team to follow up. The site flags that email delivery is still being finalised — a gap I would rather show than hide.',
+          width: 1440,
+          height: 900,
+        },
+      ],
+      note: 'Honest limits: the consultation form is live, but the site itself notes that email delivery is still being finalised; submissions are recorded for manual follow-up. The inventory is the brokerage’s own published list, not a public multiple-listing feed.',
+    },
   },
   {
     slug: 'sparklyspace',
@@ -289,24 +460,72 @@ export const projects: Project[] = [
     status: 'Digital project',
     category: 'Ventures',
     summary:
-      'A cleaning-services experience connecting customer bookings, service delivery and digital operations.',
-    tags: ['Service design', 'Web', 'Operations'],
+      'A cleaning-services platform for Bournemouth, Poole and Christchurch: service pages, a postcode-aware quote wizard and an admin calendar behind the bookings.',
+    tags: ['Service operations', 'Local business', 'Web platform'],
     image: '/img/projects/sparkly.webp',
     imageAlt:
-      'SparklySpace — “We clean, so you can focus on what matters.” beside a freshly cleaned kitchen.',
-    stack: ['nextjs', 'react', 'typescript', 'supabase', 'tailwindcss', 'zod', 'vercel'],
+      'Sparkly Space homepage — “We Clean, So You Can Focus on What Matters.” beside a freshly cleaned kitchen.',
+    stack: ['nextjs', 'react', 'typescript', 'tailwindcss', 'supabase', 'zod', 'vercel'],
     context:
-      'Service businesses need a straightforward way for customers to explain what they need and for operators to organise the work. SparklySpace has been developed around a booking flow that captures cleaning type, location, duration, preferred time and payment information.',
+      'A local cleaning business needs two things from its website: a clear path from “I need a cleaner” to a useful quote, and a reliable record of the job once it is booked. Sparkly Space is the live UK site for a cleaning team in Bournemouth, Poole and Christchurch — services and local guides up front, a four-step quote wizard that checks the postcode, and an admin calendar and job-photo area for the team.',
     work: [
-      'Cleaning service website and customer-facing information',
-      'Booking flow with WhatsApp hand-off',
-      'Promotion and referral offer planning',
-      'Service review collection concept with web dashboard',
+      'Service pages with scope, guide pricing and quote-only flags where a fixed price does not fit',
+      'Four-step quote wizard with BH1–BH23 postcode validation, schedule, extras and contact capture',
+      'WhatsApp and email handoff that packages each enquiry into a formatted summary for the team',
+      'Admin calendar with Google Calendar and iCal feed, plus job-photo upload and review roles',
+      'Town pages for Bournemouth, Poole and Christchurch, a landlords page and a guide library',
     ],
-    stage: 'Digital service project',
-    next: 'Improve the review collection workflow and connect customer feedback to service quality and repeat business.',
+    stage: 'Live digital project',
+    next: 'Carry each confirmed quote through the admin calendar as volume grows, and tighten the handoff between the wizard summary and the stored booking record.',
     link: 'https://sparklyspace.vercel.app',
-    linkLabel: 'Visit SparklySpace',
+    linkLabel: 'Visit Sparkly Space',
+    snapshot: {
+      title: 'A local service, run on its own rails.',
+      intro:
+        'The site is more than a brochure: services, town pages and guides feed a quote wizard that packages every enquiry, with an admin area for the calendar and job photos.',
+      facts: [
+        { value: '6', label: 'cleaning services, from residential to end of tenancy and offices' },
+        { value: '3', label: 'town pages — Bournemouth, Poole and Christchurch' },
+        { value: 'BH1–BH23', label: 'postcode coverage checked in the quote wizard' },
+        { value: 'Next 16', label: 'React 19, TypeScript, Tailwind v4, Supabase and Vercel Analytics' },
+      ],
+      screens: [
+        {
+          src: '/img/projects/sparkly-quote.webp',
+          alt: 'Sparkly Space quote page — “Request a Personalised Cleaning Quote” above a four-step enquiry wizard with residential cleaning selected and guide prices from £60.',
+          format: 'wide',
+          figure: '02',
+          label: 'The quote wizard',
+          caption:
+            'The wizard asks for service, postcode, property size and schedule, then packages the answers into a summary for WhatsApp or email. Guide prices are shown, and quote-only services say so.',
+          width: 1440,
+          height: 900,
+        },
+        {
+          src: '/img/projects/sparkly-bournemouth.webp',
+          alt: 'Sparkly Space Bournemouth page — “Cleaning Services in Bournemouth” covering BH1–BH11 with a Request a Quote button and local service sections.',
+          format: 'wide',
+          figure: '03',
+          label: 'A town page that does local work',
+          caption:
+            'Bournemouth, Poole and Christchurch each have a page with areas covered, service links, guides and FAQs, linked from the main navigation and footer.',
+          width: 1440,
+          height: 900,
+        },
+        {
+          src: '/img/projects/sparkly-services.webp',
+          alt: 'Sparkly Space services page on a phone: “Our Cleaning Services” with a Residential Cleaning card and a cleaned kitchen photo.',
+          format: 'phone',
+          figure: '04',
+          label: 'Services that fit the job',
+          caption:
+            'Services range from regular residential cleans to deep cleans, end of tenancy, Airbnb turnarounds and offices; fixed-price and quote-only modules are flagged separately.',
+          width: 720,
+          height: 1350,
+        },
+      ],
+      note: 'Honest limits: quotes are confirmed by the team over WhatsApp or email rather than paid online, so there is no card checkout and no online payment. The admin calendar and photo tools depend on Supabase and admin credentials being configured.',
+    },
   },
   {
     slug: 'mypadi-ai',
@@ -480,7 +699,7 @@ export const site = {
     'business builder',
     'real estate Nigeria',
     'property advisory Lagos',
-    'Your Property Padi',
+    'property brokerage Nigeria',
     'Kautions',
     'HAMLET shortlets',
     'Abundance Abodes',

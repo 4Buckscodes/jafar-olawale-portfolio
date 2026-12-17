@@ -30,11 +30,13 @@ type Project = {
   context, work, stage, next,
   link?, linkLabel?,      // only for projects that are publicly live
   caseStudy?,             // flagship write-up: principle, flow steps, real screens, enforced rules, honest limits
+  snapshot?,              // lighter proof for live ventures: concrete facts, real screens, honest limits
   exploration?,           // concept-stage thinking: heading, intro, points[]
 };
 ```
 
-- **Case studies** (currently Kautions): `caseStudy` adds three extra sections to the project page — a numbered “How it works” flow, a “Screens” gallery of captures from the live demo (wide 16:10 plates and portrait phone frames), and “Built to hold”, a two-column list of rules the system enforces. Screens live in `public/img/projects/` alongside the hero plates (`kautions-mediation.webp` 1600×1000; `kautions-checkin.webp`, `kautions-claim.webp`, `kautions-settled.webp` 760×1425).
+- **Case studies** (Kautions, HAMLET): `caseStudy` adds three extra sections to the project page — a numbered “How it works” flow, a “Screens” gallery of captures from the live product (wide 16:10 plates and portrait phone frames), and “Built to hold”, a two-column list of rules the system enforces. Screens live in `public/img/projects/` alongside the hero plates (`kautions-checkin.webp`, `kautions-claim.webp`, `kautions-settled.webp`, `hamlet-how.webp`, `hamlet-safety.webp`, `hamlet-partner.webp` 760×1425 or 720×1350; wide plates 1600×1000 or 1440×900).
+- **Platform snapshots** (Abundance Abodes, Sparkly Space): `snapshot` adds an “On the platform” section after the context — four verified facts, real screens (`abundance-listings.webp`, `abundance-consultation.webp`, `abundance-crest.webp`, `sparkly-quote.webp`, `sparkly-bournemouth.webp`, `sparkly-services.webp`) and an honest-limits line. Only facts visible on the live site or in the repo belong here.
 
 - **Live links are deliberate.** A project only gets `link` when it is publicly reachable. Everything else shows its stack (or says the stack is still open) instead of a stand-in link.
 - **Images are real where a site exists** (captured from the live project), and typographic plates drawn in the site's own palette for concepts (`public/img/projects/`).
@@ -47,7 +49,7 @@ Everything search and AI crawlers read is generated from `site` and `projects` i
 
 - **Identity.** `site.name` is Jafar Olawale; `site.fullName` (Jafar Olawale Abdul-Rasheed) is the alternate name in the Person JSON-LD and on the CV. `metadataBase` and every canonical, Open Graph and JSON-LD URL resolve from `site.url` — after adding a custom domain, update that one value (plus the domain in Vercel) and everything follows.
 - **Structured data.** `app/layout.tsx` emits a JSON-LD `@graph` with `Person` (`#person`), `WebSite` (`#website`), `ProfilePage` and an `ItemList` of projects. `/work` adds a `CollectionPage` and breadcrumbs; each `/work/[slug]` adds a `CreativeWork` with `author`/`creator` pointing at `#person` and a `BreadcrumbList`. Per-page metadata carries title, description, keywords, author, canonical, Open Graph and Twitter cards.
-- **`/llms.txt`** (`app/llms.txt/route.ts`, `text/plain`): an llmstxt.org-style overview of Jafar Olawale, every project (context, case-study facts, honest limits, stack) and links to pages and social profiles.
+- **`/llms.txt`** (`app/llms.txt/route.ts`, `text/plain`): an llmstxt.org-style overview of Jafar Olawale, every project (context, case-study and snapshot facts, honest limits, stack) and links to pages and social profiles.
 - **`/robots.txt`** (`app/robots.txt/route.ts`, `text/plain`): allows all crawlers, explicitly welcomes major AI crawlers, names `site.fullName`, and points to `/llms.txt`, the sitemap and the host. The root layout also links `/llms.txt` via `<link rel="alternate" type="text/plain">`.
 - **`/sitemap.xml`** (`app/sitemap.ts`): home, `/work`, each project page (case studies at higher priority) and the CV.
 - **`/manifest.webmanifest`** (`app/manifest.ts`): installable name, colours and icons.

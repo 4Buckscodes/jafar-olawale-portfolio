@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { getProject, projects, site, type CaseScreen, type Project } from '@/data/projects';
+import { getProject, projects, site, type CaseScreen, type Project, type Snapshot } from '@/data/projects';
 import { Nav } from '@/components/Nav';
 import { Contact } from '@/components/Contact';
 import { Lines, Reveal } from '@/components/Reveal';
@@ -139,6 +139,27 @@ function CaseScreens({ screens }: { screens: CaseScreen[] }) {
   );
 }
 
+function SnapshotProof({ snapshot }: { snapshot: Snapshot }) {
+  return (
+    <div>
+      <dl className="grid gap-x-8 gap-y-8 border-t border-[var(--hair)] pt-8 sm:grid-cols-2 lg:grid-cols-4">
+        {snapshot.facts.map((f) => (
+          <div key={f.label}>
+            <dt className="font-serif text-[2.3rem] leading-none text-brass-deep">{f.value}</dt>
+            <dd className="mt-2.5 text-[0.92rem] leading-relaxed text-mute">{f.label}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="mt-14">
+        <CaseScreens screens={snapshot.screens} />
+      </div>
+      {snapshot.note && (
+        <p className="mt-10 max-w-3xl text-[0.95rem] leading-relaxed text-mute">{snapshot.note}</p>
+      )}
+    </div>
+  );
+}
+
 function buildSections(p: Project): Section[] {
   const cs = p.caseStudy;
   const sections: Section[] = [];
@@ -157,6 +178,20 @@ function buildSections(p: Project): Section[] {
       </>
     ),
   });
+
+  if (p.snapshot) {
+    sections.push({
+      title: 'On the platform',
+      wide: true,
+      lead: (
+        <>
+          <h2 className="font-serif text-4xl leading-tight">{p.snapshot.title}</h2>
+          <p className="mt-5 max-w-2xl text-mute">{p.snapshot.intro}</p>
+        </>
+      ),
+      content: <SnapshotProof snapshot={p.snapshot} />,
+    });
+  }
 
   if (p.exploration) {
     sections.push({
