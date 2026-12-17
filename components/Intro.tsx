@@ -2,11 +2,22 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Logo } from './Logo';
+import { Logo3D } from './Logo3D';
 import { EASE } from '@/lib/motion';
 import { useReducedMotionSafe } from '@/lib/useReducedMotionSafe';
 
 const SEEN = 'jo-intro-seen';
+
+/** Slow brass motes drifting up through the spotlight. */
+const MOTES = [
+  { left: '14%', top: '68%', size: 3, delay: 0, dur: 13, drift: 22, o: 0.5 },
+  { left: '23%', top: '80%', size: 2, delay: 2.4, dur: 15, drift: -16, o: 0.4 },
+  { left: '31%', top: '38%', size: 2, delay: 4.1, dur: 12, drift: 18, o: 0.35 },
+  { left: '68%', top: '62%', size: 3, delay: 1.2, dur: 14, drift: -24, o: 0.5 },
+  { left: '77%', top: '74%', size: 2, delay: 3.4, dur: 16, drift: 14, o: 0.38 },
+  { left: '84%', top: '44%', size: 2, delay: 5.2, dur: 13, drift: -18, o: 0.32 },
+  { left: '42%', top: '24%', size: 2, delay: 2.9, dur: 17, drift: 12, o: 0.3 },
+] as const;
 
 type Ctx = { revealed: boolean; setRevealed: (v: boolean) => void };
 const IntroContext = createContext<Ctx>({ revealed: true, setRevealed: () => {} });
@@ -133,8 +144,31 @@ function IntroGate() {
         <div
           aria-hidden
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(circle at 50% 42%, #f7f4ec 0%, #eae5d9 100%)' }}
+          style={{
+            background:
+              'radial-gradient(ellipse 62% 48% at 50% 40%, #fbf8f1 0%, #f2efe8 48%, #e7e1d4 100%)',
+            boxShadow: 'inset 0 0 160px rgba(20, 18, 14, 0.06)',
+          }}
         />
+        {MOTES.map((m, i) => (
+          <span
+            key={i}
+            aria-hidden
+            className="jo-mote"
+            style={
+              {
+                left: m.left,
+                top: m.top,
+                width: m.size,
+                height: m.size,
+                animationDelay: `${m.delay}s`,
+                animationDuration: `${m.dur}s`,
+                '--drift': `${m.drift}px`,
+                '--mote-o': m.o,
+              } as React.CSSProperties
+            }
+          />
+        ))}
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-brass" />
       </motion.div>
 
@@ -142,13 +176,13 @@ function IntroGate() {
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
         <motion.div
           ref={logoRef}
-          className="-mt-10 w-[min(62vw,380px,40svh)] min-w-[170px]"
+          className="relative -mt-10 aspect-[140/114] w-[min(62vw,380px,40svh)] min-w-[170px]"
           initial={false}
           animate={exiting ? { x: fly.dx, y: fly.dy, scale: fly.s } : { x: 0, y: 0, scale: 1 }}
           transition={{ duration: 1.1, ease: EASE }}
           onAnimationComplete={() => exiting && setPhase('done')}
         >
-          <Logo pulse className="h-auto w-full" />
+          <Logo3D exiting={exiting} className="h-full w-full" />
         </motion.div>
 
         <motion.div

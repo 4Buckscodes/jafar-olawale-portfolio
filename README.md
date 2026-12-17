@@ -8,14 +8,14 @@ Personal site for Jafar Olawale: entrepreneur, business builder and technology e
 
 Premium-property direction: warm paper, deep ink, brass rules. Instrument Serif (display, italic for the emotional word) and Archivo (labels and body), both via `next/font`.
 
-- Landing screen: the JO mark draws itself; scroll, swipe, click or press a key and the screen lifts away while the logo flies into the navbar. Shown once per session, skipped for reduced motion.
+- Landing screen: the JO mark is rendered as an extruded, metallic 3D object (`components/Logo3D.tsx`: 24 CSS-3D SVG layers, gradient brass face, slow specular sweep, orbit rings, drifting brass motes, soft floor shadow) that drifts and tilts toward the pointer. Scroll, swipe, click or press a key and the curtain lifts while the mark flattens and flies into the navbar, handing off to the flat logo. Shown once per session, skipped for reduced motion (the mark sits static and still flies into place).
 - Hero portrait is a transparent cutout standing on the page rule.
 - Motion (Framer Motion): masked headline reveals, self-drawing section rules, ghosted section numbers, project index with a cursor-following thumbnail, scroll-driven horizontal rail on `/work`, brass reading-progress line. Everything respects `prefers-reduced-motion`.
 - Colour tokens live in `app/globals.css`. Small brass text on paper uses `brass-deep` (≥ 5:1 on both `paper` and `paper-2`); `.on-dark` sections switch it to `brass-lt`.
 
 ## The JO mark
 
-Heavy J, high-contrast O, a hairline lintel over both and a brass full stop. Source of truth is `components/Logo.tsx`; static copies live in `public/brand/` (`jo-mark.svg`, `jo-mark-light.svg`, `jo-badge.svg`) and `app/icon.svg` is the favicon. The same geometry drives the video stings and watermark in the video studio.
+Heavy J, high-contrast O, a hairline lintel over both and a brass full stop. Source of truth is `components/Logo.tsx` (flat, used in the navbar); static copies live in `public/brand/` (`jo-mark.svg`, `jo-mark-light.svg`, `jo-badge.svg`) and `app/icon.svg` is the favicon. `components/Logo3D.tsx` reuses the same path geometry (viewBox `24 4 140 114`) for the 3D intro mark, so the hand-off lands on the navbar mark. The same geometry drives the video stings and watermark in the video studio.
 
 ## Projects
 
@@ -61,7 +61,7 @@ Everything search and AI crawlers read is generated from `site` and `projects` i
 ```
 app/                    routes: /, /work, /work/[slug], not-found, icon,
                         llms.txt + robots.txt (route handlers), sitemap.ts, manifest.ts
-components/             Masthead, Statement, Index, Now, Approach, Contact, Nav, Intro, Logo,
+components/             Masthead, Statement, Index, Now, Approach, Contact, Nav, Intro, Logo, Logo3D,
                         WorkRail, TechIcon, TechStack, Reveal, SectionHead
 data/projects.ts        projects + site metadata (single source of truth)
 lib/motion.ts           shared easing and variants
