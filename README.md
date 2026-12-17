@@ -1,38 +1,42 @@
-# Jafar Olawale — Personal Portfolio
+# Jafar Olawale · Portfolio
 
-Premium editorial portfolio for Jafar Olawale.
+Personal site for Jafar Olawale: entrepreneur, business builder and technology enthusiast, Lagos.
 
-**Positioning:** Entrepreneur, Business Builder & Technology Enthusiast  
-**Domain:** JafarOlawale.com  
-**Design:** Premium editorial, dark + light
+**Live:** https://jafar-olawale-portfolio.vercel.app
 
-## Stack
-- Next.js 15 / React 19 / TypeScript
-- Tailwind CSS v4 (PostCSS integration)
-- Framer Motion dependency reserved for future transitions
-- Lucide icons
+## Design
 
-## Local development
+Premium-property direction: warm paper, deep ink, brass rules. Instrument Serif (display, italic for the emotional word) and Archivo (labels and body), both via `next/font`.
+
+- Landing screen: the JO mark draws itself; scroll, swipe, click or press a key and the screen lifts away while the logo flies into the navbar. Shown once per session, skipped for reduced motion.
+- Hero portrait is a transparent cutout standing on the page rule.
+- Motion (Framer Motion): masked headline reveals, self-drawing section rules, ghosted section numbers, project index with a cursor-following thumbnail, scroll-driven horizontal rail on `/work`, brass reading-progress line. Everything respects `prefers-reduced-motion`.
+
+## The JO mark
+
+Heavy J, high-contrast O, a hairline lintel over both and a brass full stop. Source of truth is `components/Logo.tsx`; static copies live in `public/brand/` (`jo-mark.svg`, `jo-mark-light.svg`, `jo-badge.svg`) and `app/icon.svg` is the favicon. The same geometry drives the video stings and watermark in the video studio.
+
+## Structure
+
+```
+app/                 routes: /, /work, /work/[slug], sitemap, robots, icon
+components/          Masthead, Statement, Index, Now, Approach, Contact, Nav, Intro, Logo, WorkRail, ...
+data/projects.ts     projects + site metadata (single source of truth)
+lib/motion.ts        shared easing and variants
+public/img/          portrait (cutout + original) and Open Graph image
+public/brand/        logo files
+```
+
+## Develop
+
 ```bash
 npm install
 npm run dev
+npm run build && npm start
 ```
 
-## Production build
-```bash
-npm run build
-npm start
-```
+Next.js 15, React 19, TypeScript, Tailwind CSS v4, Framer Motion.
 
-## Current scope
-The initial homepage includes an editorial hero, responsive navigation, interactive introduction, venture cards, filterable project list, professional timeline, principles and contact section.
+## Content notes
 
-## Before public launch
-- Replace the portrait placeholder with approved professional photography.
-- Confirm professional email and social profile URLs.
-- Verify project roles, dates, statuses and outcomes.
-- Add detailed project evidence and case studies.
-- Add privacy-respecting analytics and contact handling.
-- Connect a verified domain only after DNS and deployment checks.
-
-This portfolio deliberately distinguishes projects in development and exploration from launched businesses and verified achievements.
+Project copy describes work as it actually stands (in development, exploration, concept); update `data/projects.ts` as projects ship. Add case-study metrics and screenshots there when available.

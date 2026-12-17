@@ -1,0 +1,17 @@
+import Link from 'next/link';
+import { Nav } from '@/components/Nav';
+
+export default function NotFound() {
+  return (
+    <>
+      <Nav />
+      <main className="wrap flex min-h-[100svh] flex-col justify-center pt-[72px]">
+        <p className="label mb-6 text-brass">404</p>
+        <h1 className="display h-hero">
+          Nothing <em>here.</em>
+        </h1>
+        <Link href="/" className="btn btn-solid mt-12 self-start label">Back home</Link>
+      </main>
+    </>
+  );
+}

@@ -1,0 +1,66 @@
+'use client';
+
+import Link from 'next/link';
+import { useState } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { Logo } from './Logo';
+
+const links = [
+  ['About', '/#about'],
+  ['Work', '/work'],
+  ['Now', '/#now'],
+  ['Contact', '/#contact'],
+] as const;
+
+export function Nav() {
+  const [open, setOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.3 });
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--hair)] bg-paper/85 backdrop-blur-md">
+      <motion.div aria-hidden className="absolute inset-x-0 bottom-[-1px] h-px origin-left bg-brass" style={{ scaleX: progress }} />
+      <div className="wrap flex h-[72px] items-center justify-between">
+        <Link href="/" id="nav-logo" aria-label="Jafar Olawale, home" className="block"><Logo animate={false} className="h-9 w-auto" /></Link>
+        <nav aria-label="Primary" className="label hidden items-center gap-10 md:flex">
+          {links.map(([l, h]) => (
+            <Link key={h} href={h} className="u-link py-1">
+              {l}
+            </Link>
+          ))}
+        </nav>
+        <Link href="/#contact" className="label u-link hidden items-center gap-2 py-1 md:inline-flex">
+          Start a conversation <ArrowUpRight size={14} />
+        </Link>
+        <button
+          className="md:hidden"
+          onClick={() => setOpen(!open)}
+          aria-label={open ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={open}
+        >
+          {open ? <X size={22} /> : <Menu size={22} />}
+        </button>
+      </div>
+      {open && (
+        <nav aria-label="Mobile" className="border-t border-[var(--hair)] bg-paper md:hidden">
+          <div className="wrap flex flex-col py-4">
+            {links.map(([l, h]) => (
+              <Link
+                key={h}
+                href={h}
+                onClick={() => setOpen(false)}
+                className="flex items-center justify-between border-b border-[var(--hair)] py-5 font-serif text-3xl"
+              >
+                {l}
+                <ArrowUpRight size={18} />
+              </Link>
+            ))}
+          </div>
+        </nav>
+      )}
+    </header>
+  );
+}
+
+
