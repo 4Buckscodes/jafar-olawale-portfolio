@@ -22,10 +22,10 @@ export function Approach() {
             </p>
           </Reveal>
         </div>
-        <div className="mt-20 grid border-t border-[var(--hair)] md:grid-cols-3">
+        <div className="mt-20 grid gap-3 md:grid-cols-3">
           {principles.map(([n, t, d], i) => (
-            <Reveal as="article" index={i} key={n} className="border-b border-[var(--hair)] py-10 md:border-b-0 md:border-r md:px-10 md:first:pl-0 md:last:border-r-0">
-              <span className="font-serif text-6xl italic text-brass">{n}</span>
+            <Reveal as="article" index={i} key={n} className="glass glass-hover p-7 md:p-9">
+              <span className="font-serif text-6xl italic text-brass-deep">{n}</span>
               <h3 className="mt-6 font-serif text-3xl">{t}</h3>
               <p className="mt-3 text-mute">{d}</p>
             </Reveal>

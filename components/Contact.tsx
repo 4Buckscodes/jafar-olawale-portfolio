@@ -31,42 +31,44 @@ export function Contact() {
         </div>
       </div>
 
-      <div className="wrap grid gap-12 py-24 lg:grid-cols-12">
-        <div className="lg:col-span-6">
-          <Reveal>
-            <p className="label mb-6 text-brass-lt">Good things start with a conversation</p>
-          </Reveal>
-          <Lines className="display h-section" lines={['Have something', <em key="e">in mind?</em>]} />
-        </div>
-        <div className="lg:col-span-5 lg:col-start-8">
-          <Reveal>
-            <p className="opacity-75">
-              A thoughtful introduction, a property conversation, a collaboration or simply an interesting idea. My
-              inbox is open through the channels below.
-            </p>
-            <a
-              href={`mailto:${site.email}`}
-              className="u-link mt-8 inline-block font-serif text-[clamp(1.6rem,3.4vw,2.4rem)] italic text-brass-lt"
-            >
-              {site.email}
-            </a>
-          </Reveal>
-          <Reveal index={1} className="label mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
-            <a href={`mailto:${site.email}`} className="btn">
-              Email me <ArrowUpRight size={16} />
-            </a>
-            <a href={site.cv} download={site.cvFilename} className="btn">
-              Download CV <Download size={15} />
-            </a>
-            <a href={primary.href} target="_blank" rel="noreferrer" className="u-link inline-flex items-center gap-2 py-1">
-              {primary.label} <ArrowUpRight size={13} />
-            </a>
-            {rest.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="u-link inline-flex items-center gap-2 py-1">
-                {s.label} <ArrowUpRight size={13} />
+      <div className="wrap pb-24">
+        <div className="glass-dark grid gap-12 p-7 sm:p-10 lg:grid-cols-12 lg:p-12">
+          <div className="lg:col-span-6">
+            <Reveal>
+              <p className="label mb-6 text-brass-lt">Good things start with a conversation</p>
+            </Reveal>
+            <Lines className="display h-section" lines={['Have something', <em key="e">in mind?</em>]} />
+          </div>
+          <div className="lg:col-span-5 lg:col-start-8">
+            <Reveal>
+              <p className="opacity-75">
+                A thoughtful introduction, a property conversation, a collaboration or simply an interesting idea. My
+                inbox is open through the channels below.
+              </p>
+              <a
+                href={`mailto:${site.email}`}
+                className="u-link mt-8 inline-block font-serif text-[clamp(1.6rem,3.4vw,2.4rem)] italic text-brass-lt"
+              >
+                {site.email}
               </a>
-            ))}
-          </Reveal>
+            </Reveal>
+            <Reveal index={1} className="label mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
+              <a href={`mailto:${site.email}`} className="btn">
+                Email me <ArrowUpRight size={16} />
+              </a>
+              <a href={site.cv} download={site.cvFilename} className="btn">
+                Download CV <Download size={15} />
+              </a>
+              <a href={primary.href} target="_blank" rel="noreferrer" className="u-link inline-flex items-center gap-2 py-1">
+                {primary.label} <ArrowUpRight size={13} />
+              </a>
+              {rest.map((s) => (
+                <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="u-link inline-flex items-center gap-2 py-1">
+                  {s.label} <ArrowUpRight size={13} />
+                </a>
+              ))}
+            </Reveal>
+          </div>
         </div>
       </div>
 

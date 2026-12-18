@@ -77,7 +77,7 @@ export default function WorkIndex() {
       <Nav />
       <main id="main">
         <header className="wrap pb-10 pt-[calc(72px+clamp(48px,9vh,110px))]">
-          <p className="label mb-6 text-brass-deep">
+          <p className="glass-chip label mb-6 text-brass-deep">
             Index · {String(projects.length).padStart(2, '0')} projects
           </p>
           <Lines as="h1" animateOnMount className="display h-hero" lines={['Curiosity,', <em key="e">made tangible.</em>]} />

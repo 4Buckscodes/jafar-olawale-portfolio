@@ -46,7 +46,7 @@ export function Index() {
           </Reveal>
         </div>
 
-        <ul className="mt-20 border-t border-[var(--hair)]" onMouseLeave={() => setHover(null)}>
+        <ul className="mt-20 grid gap-3" onMouseLeave={() => setHover(null)}>
           {projects.map((p, i) => (
             <motion.li
               key={p.slug}
@@ -55,15 +55,15 @@ export function Index() {
               initial="hidden"
               whileInView="show"
               viewport={viewOnce}
-              className="relative border-b border-[var(--hair)]"
+              className="glass glass-hover relative overflow-hidden"
               onMouseEnter={() => setHover(p.slug)}
             >
               <Link
                 href={`/work/${p.slug}`}
-                className="group grid grid-cols-[1.6rem_4.25rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-6 transition-transform duration-500 ease-out hover:translate-x-2 md:grid-cols-[2.5rem_7rem_minmax(0,1fr)_auto] md:gap-x-5 md:py-8 lg:grid-cols-[3rem_9rem_minmax(0,1fr)_12.5rem_10rem_1.5rem] lg:gap-x-6 xl:grid-cols-[3rem_9rem_minmax(0,1fr)_14.5rem_10.5rem_1.5rem]"
+                className="group grid grid-cols-[1.6rem_4.25rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-4 py-5 transition-transform duration-500 ease-out hover:translate-x-1.5 md:grid-cols-[2.5rem_7rem_minmax(0,1fr)_auto] md:gap-x-5 md:px-5 md:py-6 lg:grid-cols-[3rem_9rem_minmax(0,1fr)_12.5rem_10rem_1.5rem] lg:gap-x-6 xl:grid-cols-[3rem_9rem_minmax(0,1fr)_14.5rem_10.5rem_1.5rem]"
               >
                 <span className="label self-start pt-1 text-brass-deep md:self-center md:pt-0">{p.number}</span>
-                <span className="relative block aspect-[16/10] w-full overflow-hidden border border-[var(--hair)] bg-paper-2">
+                <span className="relative block aspect-[16/10] w-full overflow-hidden rounded-[10px] border border-white/55 bg-paper-2">
                   <Image
                     src={p.image}
                     alt=""
@@ -84,7 +84,7 @@ export function Index() {
               </Link>
               <motion.span
                 aria-hidden
-                className="absolute -bottom-px left-0 h-px w-full origin-left bg-brass"
+                className="absolute bottom-0 left-0 h-px w-full origin-left bg-brass"
                 initial={false}
                 animate={{ scaleX: hover === p.slug ? 1 : 0 }}
                 transition={{ duration: hover === p.slug ? 0.7 : 0.3, ease: EASE }}
@@ -106,7 +106,7 @@ export function Index() {
           <motion.div
             key={active.slug}
             aria-hidden
-            className="pointer-events-none fixed left-0 top-0 z-40 hidden w-[264px] overflow-hidden border border-[var(--hair-dark)] bg-ink text-paper shadow-2xl md:block"
+            className="glass-dark pointer-events-none fixed left-0 top-0 z-40 hidden w-[264px] overflow-hidden text-paper md:block"
             style={{ x: sx, y: sy }}
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}

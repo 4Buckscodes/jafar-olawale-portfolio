@@ -24,9 +24,9 @@ export function Now() {
               <p className="mt-8 max-w-sm opacity-70">A few things have my attention at the moment.</p>
             </Reveal>
           </div>
-          <ul className="lg:col-span-7">
+          <ul className="grid gap-3 lg:col-span-7">
             {items.map(([k, h, p], i) => (
-              <Reveal as="li" index={i} key={k} className="grid gap-3 border-t border-[var(--hair-dark)] py-8 first:border-t-0 first:pt-0 sm:grid-cols-[9rem_1fr]">
+              <Reveal as="li" index={i} key={k} className="glass-dark grid gap-3 p-6 sm:grid-cols-[9rem_1fr] sm:p-7">
                 <span className="label text-brass-lt">{k}</span>
                 <div>
                   <h3 className="font-serif text-[1.9rem] leading-tight">{h}</h3>

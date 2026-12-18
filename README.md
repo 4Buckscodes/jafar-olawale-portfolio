@@ -9,7 +9,8 @@ Personal site for Jafar Olawale: entrepreneur, business builder and technology e
 Premium-property direction: warm paper, deep ink, brass rules. Instrument Serif (display, italic for the emotional word) and Archivo (labels and body), both via `next/font`.
 
 - Landing screen: the JO mark draws itself on a frosted-glass card over slow-drifting brass, sage and warm colour fields; the card’s glare follows the pointer and the colour fields parallax behind it. Scroll, swipe, click or press a key and the curtain lifts away while the logo flies into the navbar. Shown once per session, skipped for reduced motion.
-- Hero portrait is a transparent cutout standing on the page rule.
+- Site-wide glass system: a fixed warm colour field (`.site-ambient` in `app/layout.tsx`) sits behind every page, and frosted surfaces refract it — `.glass` panels and cards, `.glass-dark` panels on ink sections, `.glass-chip` labels, `.glass-frame` screenshot plates, `.glass-hover` (hover sheen; `.glass-work` for the dark `/work` rail hover), `.nav-glass` and pill `.btn` CTAs. They share one recipe: translucent gradient, `backdrop-filter` blur + saturation, inner highlight and warm shadow. Blur drops to 9–11px at ≤640px, and browsers without `backdrop-filter` get opaque fallbacks. The intro keeps its own `.jo-glass*` card (stronger blur, pointer-fed glare).
+- Hero portrait is a transparent cutout standing in a frosted brass arch (`.hero-arch`).
 - Motion (Framer Motion): masked headline reveals, self-drawing section rules, ghosted section numbers, project index with a cursor-following thumbnail, scroll-driven horizontal rail on `/work`, brass reading-progress line. Everything respects `prefers-reduced-motion`.
 - Colour tokens live in `app/globals.css`. Small brass text on paper uses `brass-deep` (≥ 5:1 on both `paper` and `paper-2`); `.on-dark` sections switch it to `brass-lt`.
 

@@ -23,7 +23,7 @@ export function Statement() {
             </Reveal>
             <Lines className="display h-section" lines={['One curiosity.', <em key="e">Many directions.</em>]} />
           </div>
-          <div className="space-y-6 lg:col-span-5 lg:col-start-8">
+          <div className="glass space-y-6 p-7 sm:p-9 lg:col-span-5 lg:col-start-8">
             <Reveal>
               <p className="font-serif text-[1.7rem] leading-snug">
                 I&rsquo;m interested in the space between a good idea and something that genuinely makes life better.
@@ -58,9 +58,9 @@ export function Statement() {
           </div>
         </div>
 
-        <ul className="mt-24 grid border-t border-[var(--hair)] sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-24 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {disciplines.map(([n, t, s], i) => (
-            <Reveal as="li" index={i} key={n} className="border-b border-[var(--hair)] py-8 lg:border-b-0 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0">
+            <Reveal as="li" index={i} key={n} className="glass glass-hover p-6">
               <span className="label text-brass-deep">{n}</span>
               <strong className="mt-5 block font-serif text-4xl font-normal">{t}</strong>
               <small className="label mt-2 block opacity-60">{s}</small>

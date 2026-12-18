@@ -92,14 +92,16 @@ function CaseScreens({ screens }: { screens: CaseScreen[] }) {
     <div>
       {wide.map((s) => (
         <figure key={s.src} className={phones.length ? 'mb-14' : undefined}>
-          <div className="relative aspect-[16/10] w-full overflow-hidden border border-[var(--hair)] bg-paper-2">
-            <Image
-              src={s.src}
-              alt={s.alt}
-              fill
-              sizes="(min-width: 1440px) 1264px, 92vw"
-              className="object-cover object-top"
-            />
+          <div className="glass-frame glass-frame-sm">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] border border-white/40 bg-paper-2">
+              <Image
+                src={s.src}
+                alt={s.alt}
+                fill
+                sizes="(min-width: 1440px) 1264px, 92vw"
+                className="object-cover object-top"
+              />
+            </div>
           </div>
           <figcaption className="mt-4 grid gap-x-6 gap-y-2 md:grid-cols-12">
             <span className="label text-brass-deep md:col-span-3">
@@ -113,17 +115,19 @@ function CaseScreens({ screens }: { screens: CaseScreen[] }) {
         <div className="grid gap-x-8 gap-y-12 sm:grid-cols-3">
           {phones.map((s) => (
             <figure key={s.src} className="mx-auto w-full max-w-[19rem]">
-              <div
-                className="relative w-full overflow-hidden border border-[var(--hair)] bg-paper-2"
-                style={{ aspectRatio: `${s.width} / ${s.height}` }}
-              >
-                <Image
-                  src={s.src}
-                  alt={s.alt}
-                  fill
-                  sizes="(min-width: 640px) 304px, 90vw"
-                  className="object-cover object-top"
-                />
+              <div className="glass-frame glass-frame-sm">
+                <div
+                  className="relative w-full overflow-hidden rounded-[14px] border border-white/40 bg-paper-2"
+                  style={{ aspectRatio: `${s.width} / ${s.height}` }}
+                >
+                  <Image
+                    src={s.src}
+                    alt={s.alt}
+                    fill
+                    sizes="(min-width: 640px) 304px, 90vw"
+                    className="object-cover object-top"
+                  />
+                </div>
               </div>
               <figcaption className="mt-5">
                 <span className="label block text-brass-deep">
@@ -142,9 +146,9 @@ function CaseScreens({ screens }: { screens: CaseScreen[] }) {
 function SnapshotProof({ snapshot }: { snapshot: Snapshot }) {
   return (
     <div>
-      <dl className="grid gap-x-8 gap-y-8 border-t border-[var(--hair)] pt-8 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {snapshot.facts.map((f) => (
-          <div key={f.label}>
+          <div key={f.label} className="glass glass-hover p-5">
             <dt className="font-serif text-[2.3rem] leading-none text-brass-deep">{f.value}</dt>
             <dd className="mt-2.5 text-[0.92rem] leading-relaxed text-mute">{f.label}</dd>
           </div>
@@ -200,7 +204,7 @@ function buildSections(p: Project): Section[] {
         <>
           <h2 className="font-serif text-4xl leading-tight">{p.exploration.heading}</h2>
           <p className="mt-5 text-mute">{p.exploration.intro}</p>
-          <dl className="mt-8 divide-y divide-[var(--hair)] border-y border-[var(--hair)]">
+          <dl className="mt-8 divide-y divide-current/10 border-y border-current/10">
             {p.exploration.points.map((pt) => (
               <div key={pt.title} className="py-5">
                 <dt className="font-serif text-[1.35rem] leading-snug">{pt.title}</dt>
@@ -224,10 +228,9 @@ function buildSections(p: Project): Section[] {
         </>
       ),
       content: (
-        <ol className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {cs.flow.steps.map((s, k) => (
-            <li key={s.title} className="relative border-t border-[var(--hair)] pt-6">
-              <span aria-hidden className="absolute -top-[3.5px] left-0 h-[7px] w-[7px] rounded-full bg-brass" />
+            <li key={s.title} className="glass glass-hover relative p-6">
               <span className="label text-brass-deep">{String(k + 1).padStart(2, '0')}</span>
               <h3 className="mt-3 font-serif text-[1.45rem] leading-[1.15]">{s.title}</h3>
               <p className="mt-3 text-[0.92rem] leading-relaxed text-mute">{s.body}</p>
@@ -255,7 +258,7 @@ function buildSections(p: Project): Section[] {
     content: (
       <>
         <h2 className="font-serif text-4xl leading-tight">What I&rsquo;m working on.</h2>
-        <ul className="mt-6 divide-y divide-[var(--hair)] border-y border-[var(--hair)]">
+        <ul className="mt-6 divide-y divide-current/10 border-y border-current/10">
           {p.work.map((w) => (
             <li key={w} className="flex gap-4 py-4 text-mute">
               <span className="mt-[0.7em] h-px w-5 shrink-0 bg-brass" />
@@ -278,9 +281,9 @@ function buildSections(p: Project): Section[] {
         </>
       ),
       content: (
-        <ul className="grid gap-x-14 md:grid-cols-2">
+        <ul className="grid gap-3 md:grid-cols-2">
           {cs.guarantees.items.map((g, k) => (
-            <li key={g.rule} className="flex gap-5 border-t border-[var(--hair)] py-5">
+            <li key={g.rule} className="glass glass-hover flex gap-5 p-6">
               <span className="label mt-1 shrink-0 text-brass-deep">{String(k + 1).padStart(2, '0')}</span>
               <div>
                 <h3 className="font-serif text-[1.35rem] leading-snug">{g.rule}</h3>
@@ -333,7 +336,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </p>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <Lines as="h1" animateOnMount className="display h-hero" lines={[p.name]} />
-            <span className="label border border-brass px-4 py-2 text-brass-deep">{p.status}</span>
+            <span className="glass-chip glass-chip-sm label text-brass-deep">{p.status}</span>
           </div>
           <Reveal>
             <p className="mt-10 max-w-2xl font-serif text-[1.9rem] leading-snug">{p.summary}</p>
@@ -344,7 +347,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           >
             <div className="flex flex-wrap gap-3">
               {p.tags.map((t) => (
-                <span key={t} className="label border border-[var(--hair)] px-3 py-1.5 opacity-80">
+                <span key={t} className="glass-chip glass-chip-sm label opacity-80">
                   {t}
                 </span>
               ))}
@@ -365,15 +368,17 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
         <Reveal className="wrap mt-14 md:mt-16">
           <figure>
-            <div className="relative aspect-[16/10] w-full overflow-hidden border border-[var(--hair)] bg-paper-2">
-              <Image
-                src={p.image}
-                alt={p.imageAlt}
-                fill
-                priority
-                sizes="(min-width: 1440px) 1264px, 92vw"
-                className="object-cover object-top"
-              />
+            <div className="glass-frame">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] border border-white/40 bg-paper-2">
+                <Image
+                  src={p.image}
+                  alt={p.imageAlt}
+                  fill
+                  priority
+                  sizes="(min-width: 1440px) 1264px, 92vw"
+                  className="object-cover object-top"
+                />
+              </div>
             </div>
             <figcaption className="label mt-4 flex flex-wrap justify-between gap-x-6 gap-y-2 opacity-60">
               <span>
@@ -404,7 +409,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                     <span className="text-brass-deep">{String(k + 1).padStart(2, '0')}</span>{' '}
                     <span className="mx-2 opacity-40">/</span> {s.title}
                   </span>
-                  <div className="lg:col-span-7">{s.content}</div>
+                  <div className="glass p-6 sm:p-8 lg:col-span-7">{s.content}</div>
                 </div>
               )}
             </Reveal>

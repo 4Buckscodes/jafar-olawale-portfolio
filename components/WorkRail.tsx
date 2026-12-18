@@ -17,7 +17,7 @@ function Card({ p, i, variant = 'stack' }: { p: Project; i: number; variant?: 'r
   return (
     <Link
       href={`/work/${p.slug}`}
-      className="group relative flex h-full w-full flex-col overflow-hidden border border-[var(--hair)] bg-paper-2 transition-colors duration-500 hover:bg-ink hover:text-paper"
+      className="glass glass-work group relative flex h-full w-full flex-col overflow-hidden hover:text-paper"
     >
       <div
         className={

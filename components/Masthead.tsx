@@ -94,7 +94,7 @@ export function Masthead() {
             <div className="hero-fade absolute inset-0 overflow-hidden">
               <motion.div aria-hidden className="absolute inset-x-[7%] bottom-0 h-[84%]" style={{ y: archY, scale: archScale, transformOrigin: 'bottom' }}>
                 <motion.div
-                  className="absolute inset-0 rounded-t-[999px] bg-gradient-to-b from-brass-lt via-[#e6d6b0] to-paper-2"
+                  className="hero-arch absolute inset-0 rounded-t-[999px]"
                   initial={{ clipPath: 'inset(100% 0 0 0)' }}
                   animate={go({ clipPath: 'inset(0% 0 0 0)' })}
                   transition={{ duration: 1.3, ease: EASE, delay: 0.25 }}
