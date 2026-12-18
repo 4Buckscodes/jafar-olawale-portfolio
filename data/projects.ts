@@ -387,7 +387,7 @@ export const projects: Project[] = [
     status: 'Business platform',
     category: 'Ventures',
     summary:
-      'A client-first property brokerage for Nigeria, with live listings, practical buying guides and a consultation funnel running behind a public platform and admin console.',
+      'A client-first property brokerage for Nigeria, with live listings, buying guides and a consultation funnel behind a public platform and admin console.',
     tags: ['Property brokerage', 'Advisory', 'Web platform'],
     image: '/img/projects/abundance.webp',
     imageAlt:
@@ -587,7 +587,7 @@ export const projects: Project[] = [
     status: 'Live',
     category: 'Ventures',
     summary:
-      'A live recipe platform that starts with what is already in the kitchen: search by the ingredients on hand or by food name, then browse, save and cook from a community catalogue.',
+      'A live recipe platform that starts with what is in the kitchen: search by ingredients on hand or food name, then browse, save and cook from a community catalogue.',
     tags: ['Food', 'Recipe discovery', 'Community'],
     image: '/img/projects/recimatch.webp',
     imageAlt:

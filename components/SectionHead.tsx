@@ -31,13 +31,12 @@ export function GhostNumber({ n, className = '' }: { n: string; className?: stri
   return (
     <motion.span
       aria-hidden
+      data-n={n}
       className={`ghost-num absolute select-none ${className}`}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 0.08, y: 0 }}
       viewport={viewOnce}
       transition={{ duration: 1.2, ease: EASE }}
-    >
-      {n}
-    </motion.span>
+    />
   );
 }

@@ -17,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = getProject(slug);
-  if (!p) return { title: 'Project not found' };
+  if (!p) return { title: 'Project not found', robots: { index: false, follow: false } };
   const stack = p.stack.map((k) => TECH[k].label);
   const title = `${p.name} · Jafar Olawale`;
   return {
@@ -33,13 +33,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       siteName: site.name,
       locale: 'en_NG',
       type: 'website',
-      images: [{ url: p.image, width: 1600, height: 1000, alt: p.imageAlt }],
+      images: [{ url: `/img/og/${p.slug}.jpg`, width: 1200, height: 750, alt: p.imageAlt }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description: p.summary,
-      images: [p.image],
+      images: [`/img/og/${p.slug}.jpg`],
     },
   };
 }
@@ -326,7 +326,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd(p)) }}
       />
       <Nav />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <header className="wrap pt-[calc(72px+clamp(40px,8vh,96px))]">
           <Link href="/work" className="label u-link inline-flex items-center gap-2 py-1">
             <ArrowLeft size={14} /> All projects

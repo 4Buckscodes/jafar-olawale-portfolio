@@ -11,7 +11,12 @@ export function Contact() {
   const primary = site.socials[0];
   const rest = site.socials.slice(1);
   return (
-    <section id="contact" className="on-dark relative overflow-hidden bg-ink text-paper" style={{ paddingTop: 'var(--section)' }}>
+    <section
+      id="contact"
+      aria-label="Contact"
+      className="on-dark relative overflow-hidden bg-ink text-paper"
+      style={{ paddingTop: 'var(--section)' }}
+    >
       <div className="wrap">
         <SectionHead n="05" title="The next conversation" note="Lagos · working everywhere" />
       </div>
@@ -76,7 +81,13 @@ export function Contact() {
         <div className="wrap label flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-7 opacity-70">
           <Link href="/" aria-label="Jafar Olawale, home"><Logo tone="light" animate={false} className="h-8 w-auto" /></Link>
           <span>Built with curiosity &amp; intention.</span>
-          <Link href="/#top" className="u-link">Back to top ↑</Link>
+          <Link
+            href="/#top"
+            className="u-link -my-1.5 inline-flex items-center py-1.5"
+            style={{ backgroundPosition: '0 calc(100% - 6px)' }}
+          >
+            Back to top ↑
+          </Link>
           <span>© 2026 Jafar Olawale</span>
         </div>
       </footer>

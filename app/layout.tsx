@@ -31,7 +31,6 @@ export const metadata: Metadata = {
   category: 'Business & Technology',
   keywords: site.keywords,
   manifest: '/manifest.webmanifest',
-  alternates: { canonical: '/' },
   robots: {
     index: true,
     follow: true,

@@ -132,7 +132,7 @@ export function Masthead() {
 
         <div className="label flex items-center justify-between gap-6 border-t border-[var(--hair)] py-5 opacity-70">
           <span className="hidden sm:inline">Curious by default. Intentional by design.</span>
-          <Link href="/#about" className="inline-flex items-center gap-2">
+          <Link href="/#about" className="-my-1.5 inline-flex items-center gap-2 py-1.5">
             Scroll to discover <ArrowDown size={13} />
           </Link>
           <span>© 2026</span>

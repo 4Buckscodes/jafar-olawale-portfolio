@@ -8,7 +8,7 @@ export default function NotFound() {
   return (
     <>
       <Nav />
-      <main className="wrap flex min-h-[100svh] flex-col justify-center pt-[72px]">
+      <main id="main" tabIndex={-1} className="wrap flex min-h-[100svh] flex-col justify-center pt-[72px]">
         <div className="glass max-w-xl p-8 sm:p-10">
           <p className="label mb-6 text-brass-deep">404</p>
           <h1 className="display h-hero">

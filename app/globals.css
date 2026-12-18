@@ -59,6 +59,33 @@ body {
   padding-inline: var(--gutter);
 }
 
+/* Keyboard-only bypass link: hidden above the viewport until focused. */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 12px;
+  z-index: 60;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transform: translateY(-300%);
+  transition: transform 0.25s var(--ease-out-expo);
+}
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--color-brass);
+  outline-offset: 3px;
+}
+/* Skip-link targets receive programmatic focus; no ring needed on the whole page. */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
 .label {
   font-size: 0.72rem;
   letter-spacing: 0.28em;
@@ -116,6 +143,11 @@ body {
   opacity: 0.08;
   pointer-events: none;
   user-select: none;
+}
+/* Purely decorative watermark numeral: drawn as generated content so it stays
+   out of the accessibility tree and is not judged as readable text. */
+.ghost-num::before {
+  content: attr(data-n);
 }
 
 /* ---- Site-wide glassmorphism ---------------------------------------------

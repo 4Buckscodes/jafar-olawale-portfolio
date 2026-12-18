@@ -19,8 +19,12 @@ export function Nav() {
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.3 });
 
   return (
-    <header className="nav-glass fixed inset-x-0 top-0 z-50">
-      <motion.div aria-hidden className="absolute inset-x-0 bottom-[-1px] h-px origin-left bg-brass" style={{ scaleX: progress }} />
+    <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <header className="nav-glass fixed inset-x-0 top-0 z-50">
+        <motion.div aria-hidden className="absolute inset-x-0 bottom-[-1px] h-px origin-left bg-brass" style={{ scaleX: progress }} />
       <div className="wrap flex h-[72px] items-center justify-between">
         <Link href="/" id="nav-logo" aria-label="Jafar Olawale, home" className="block"><Logo animate={false} className="h-9 w-auto" /></Link>
         <nav aria-label="Primary" className="label hidden items-center gap-10 md:flex">
@@ -34,7 +38,8 @@ export function Nav() {
           Start a conversation <ArrowUpRight size={14} />
         </Link>
         <button
-          className="md:hidden"
+          type="button"
+          className="-mr-3 grid h-11 w-11 place-items-center md:hidden"
           onClick={() => setOpen(!open)}
           aria-label={open ? 'Close navigation' : 'Open navigation'}
           aria-expanded={open}
@@ -59,7 +64,8 @@ export function Nav() {
           </div>
         </nav>
       )}
-    </header>
+      </header>
+    </>
   );
 }
 
