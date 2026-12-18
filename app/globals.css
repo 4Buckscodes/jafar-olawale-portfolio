@@ -218,6 +218,17 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.13),
     inset 0 0 0 1px rgba(217, 192, 138, 0.04);
 }
+/* Dark glass for floating surfaces that sit over light sections (the work
+   preview). glass-dark's gradient is mostly translucent, which washes out to
+   paper there and hides paper-coloured text and icons; this keeps it dark. */
+.glass-dark-solid {
+  background: linear-gradient(
+    145deg,
+    rgba(20, 18, 14, 0.95) 0%,
+    rgba(20, 18, 14, 0.9) 55%,
+    rgba(29, 26, 21, 0.93) 100%
+  );
+}
 .glass-chip {
   display: inline-flex;
   align-items: center;

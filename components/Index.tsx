@@ -144,7 +144,7 @@ export function Index() {
             key={active.slug}
             ref={previewRef}
             aria-hidden
-            className="glass-dark pointer-events-none fixed left-0 top-0 z-40 hidden w-[264px] overflow-hidden text-paper md:block"
+            className="glass-dark glass-dark-solid pointer-events-none fixed left-0 top-0 z-40 hidden w-[264px] overflow-hidden text-paper md:block"
             style={{ x: sx, y: sy, position: 'fixed', left: 0, top: 0 }}
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -166,7 +166,7 @@ export function Index() {
                 <TechStack
                   stack={active.stack}
                   showLabels={false}
-                  className="mt-4 gap-x-3 gap-y-2 opacity-80"
+                  className="mt-4 gap-x-3 gap-y-2 opacity-90"
                   iconClassName="h-[1.05rem] w-[1.05rem]"
                 />
               ) : (
