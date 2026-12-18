@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { projects } from '@/data/projects';
@@ -27,6 +27,20 @@ export function Index() {
   const sx = useSpring(x, { stiffness: 700, damping: 44, mass: 0.28 });
   const sy = useSpring(y, { stiffness: 700, damping: 44, mass: 0.28 });
   const active = projects.find((p) => p.slug === hover);
+
+  // The preview is fixed to the viewport, so scrolling would leave it stranded far
+  // from the pointer. Dismiss it whenever the page moves; the next pointer move over
+  // a row brings it back next to the cursor.
+  useEffect(() => {
+    if (!hover) return;
+    const dismiss = () => setHover(null);
+    window.addEventListener('scroll', dismiss, { passive: true });
+    window.addEventListener('resize', dismiss);
+    return () => {
+      window.removeEventListener('scroll', dismiss);
+      window.removeEventListener('resize', dismiss);
+    };
+  }, [hover]);
 
   // Hug the pointer: preview sits just below-right of the cursor, flipping to the
   // other side of it when that would cross a viewport edge, so it never drifts away.
