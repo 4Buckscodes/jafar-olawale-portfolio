@@ -37,12 +37,12 @@ type Project = {
 ```
 
 - **Case studies** (Kautions, HAMLET): `caseStudy` adds three extra sections to the project page — a numbered “How it works” flow, a “Screens” gallery of captures from the live product (wide 16:10 plates and portrait phone frames), and “Built to hold”, a two-column list of rules the system enforces. Screens live in `public/img/projects/` alongside the hero plates (`kautions-checkin.webp`, `kautions-claim.webp`, `kautions-settled.webp`, `hamlet-how.webp`, `hamlet-safety.webp`, `hamlet-partner.webp` 760×1425 or 720×1350; wide plates 1600×1000 or 1440×900).
-- **Platform snapshots** (Abundance Abodes, Sparkly Space): `snapshot` adds an “On the platform” section after the context — four verified facts, real screens (`abundance-listings.webp`, `abundance-consultation.webp`, `abundance-crest.webp`, `sparkly-quote.webp`, `sparkly-bournemouth.webp`, `sparkly-services.webp`) and an honest-limits line. Only facts visible on the live site or in the repo belong here.
+- **Platform snapshots** (Abundance Abodes, Sparkly Space, ReciMatch): `snapshot` adds an “On the platform” section after the context — four verified facts, real screens (`abundance-listings.webp`, `abundance-consultation.webp`, `abundance-crest.webp`, `sparkly-quote.webp`, `sparkly-bournemouth.webp`, `sparkly-services.webp`, `recimatch-signin.webp`, `recimatch-faq.webp`, `recimatch-mobile.webp`) and an honest-limits line. Only facts visible on the live site or in the repo belong here.
 
 - **Live links are deliberate.** A project only gets `link` when it is publicly reachable. Everything else shows its stack (or says the stack is still open) instead of a stand-in link.
 - **Images are real where a site exists** (captured from the live project), and typographic plates drawn in the site's own palette for concepts (`public/img/projects/`).
 - **Tech icons** are inline SVG paths from Simple Icons (CC0) in `components/TechIcon.tsx`, rendered through `components/TechStack.tsx`. They inherit `currentColor`, so they need no external requests or icon fonts. Adding a new technology means adding a key to `TechKey`, its path to `TECH`, and the key to a project's `stack`.
-- **Concepts** (ReciMatch, 4BUCKSHUB) and experiments carry an `exploration` block that renders as an extra “What I’m testing” section on the project page.
+- **Concepts** (4BUCKSHUB) and experiments (MyPadi AI) carry an `exploration` block that renders as an extra “What I’m testing” section on the project page.
 
 ## SEO, CV and machine-readable files
 
@@ -86,4 +86,4 @@ Next.js 15, React 19, TypeScript, Tailwind CSS v4, Framer Motion. Deploys from `
 
 ## Content notes
 
-Project copy describes work as it actually stands (live demo, in development, exploration, concept); update `data/projects.ts` as projects ship. Add case studies, galleries and metrics there when available. `npm audit` flags a PostCSS advisory inside Next 15; the fix currently requires Next 16, so it is left until that upgrade.
+Project copy describes work as it actually stands (live, live demo, in development, exploration, concept); update `data/projects.ts` as projects ship. Add case studies, galleries and metrics there when available. `npm audit` flags a PostCSS advisory inside Next 15; the fix currently requires Next 16, so it is left until that upgrade.

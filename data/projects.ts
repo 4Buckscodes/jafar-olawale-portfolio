@@ -9,7 +9,10 @@ export type TechKey =
   | 'zod'
   | 'vitest'
   | 'vercel'
-  | 'ollama';
+  | 'ollama'
+  | 'firebase'
+  | 'mui'
+  | 'redux';
 
 /** A real screen captured from the live product, shown in a case study gallery. */
 export type CaseScreen = {
@@ -580,47 +583,76 @@ export const projects: Project[] = [
     number: '06',
     name: 'ReciMatch',
     initials: 'R',
-    type: 'Digital product',
-    status: 'Exploration',
-    category: 'Experiments',
+    type: 'Recipe platform',
+    status: 'Live',
+    category: 'Ventures',
     summary:
-      'A concept for turning “what can I cook tonight?” into a recipe that actually fits — the ingredients on hand, the time available and how the person eats.',
-    tags: ['Food', 'Product thinking', 'Concept'],
+      'A live recipe platform that starts with what is already in the kitchen: search by the ingredients on hand or by food name, then browse, save and cook from a community catalogue.',
+    tags: ['Food', 'Recipe discovery', 'Community'],
     image: '/img/projects/recimatch.webp',
-    imageAlt: 'ReciMatch cover — “ReciMatch.” with a plate-like line illustration on warm paper.',
-    stack: [],
+    imageAlt:
+      'ReciMatch homepage — “Search Recipe By Food Name” with a switch between ingredient and food-name search, a search field and six popular collections.',
+    stack: ['react', 'mui', 'redux', 'firebase', 'vercel'],
     context:
-      'Most recipe apps assume the decision is already made: you know what you want, and you go looking for it. ReciMatch starts the other way round — with the constraints a person already has, such as a few ingredients, twenty minutes, a budget or a restriction — and works back to a meal that fits. The concept is still on paper; the first job is deciding whose problem is sharp enough to solve first.',
+      'Most recipe apps start with the decision already made: you know the dish you want, and you go looking for it. ReciMatch starts from the other direction. A person can search by the ingredients already in the kitchen or by a food name, move through collections such as rice, beans, smoothies, pastries and soups, and save recipes from a community catalogue to cook later. The landing page and FAQ are public; the recipe app itself opens after Google sign-in.',
     work: [
-      'Early product exploration and problem framing',
-      'Mapping how people actually decide what to cook: leftovers, time, budget, dietary needs',
-      'Sketching the matching logic: ingredients on hand and preferences as inputs to a short, ranked set of recipes',
-      'Deciding what a first version should deliberately leave out',
+      'Ingredient-first and food-name search modes on the public landing page',
+      'Six popular collections, from rice and beans to smoothies, pastries and soups',
+      'Google sign-in through Firebase Authentication, with the recipe app behind an account',
+      'Signed-in recipe catalogue with category browsing, recipe detail pages, saved recipes and notifications',
+      'Contributor mode: a creator dashboard for adding recipes, editing a contributor profile and reading recipe analytics',
+      'Installable PWA shell with Material UI, Redux state, Firestore and Firebase Storage behind it',
     ],
-    stage: 'Early concept',
-    next: 'Talk to a small set of home cooks, test whether ingredient-first matching beats browsing, and only then decide on a direction to build.',
-    exploration: {
-      heading: 'What is worth finding out first?',
+    stage: 'Live web app',
+    next: 'Keep the catalogue and contributor tools stocked with real recipes and cooks, then tighten the path from an ingredient search to a saved, cooked meal.',
+    link: 'https://recimatch.vercel.app',
+    linkLabel: 'Visit ReciMatch',
+    snapshot: {
+      title: 'The product, now live.',
       intro:
-        'ReciMatch is not a build yet. It is a set of questions a product would have to answer before any stack is chosen.',
-      points: [
+        'ReciMatch is no longer a paper concept. Its public site is live, with ingredient and food-name search, six collections and an open FAQ; the recipe app itself opens after a single Google sign-in.',
+      facts: [
+        { value: '2', label: 'search modes — by the ingredients you have, or by food name' },
+        { value: '6', label: 'popular collections: rice, beans, smoothies, pastries, soups and others' },
+        { value: 'Google', label: 'sign-in in front of the recipe app, through Firebase Authentication' },
+        { value: 'React', label: 'Material UI, Redux and Firebase, shipped on Vercel' },
+      ],
+      screens: [
         {
-          title: 'Is the problem discovery, or decision?',
-          body: 'People rarely lack recipes; they lack a quick decision. If the pain is deciding, matching to what is already in the kitchen matters more than another catalogue.',
+          src: '/img/projects/recimatch-signin.webp',
+          alt: 'ReciMatch homepage with a “Sign in to continue” dialog and a Google sign-in button over the search screen.',
+          format: 'wide',
+          figure: '02',
+          label: 'A single sign-in gate',
+          caption:
+            'Any search or collection opens one Google sign-in step. The recipe catalogue, saved recipes and contributor tools sit behind it.',
+          width: 1440,
+          height: 900,
         },
         {
-          title: 'Inputs that cost nothing to give',
-          body: 'A list of everything in the fridge is tedious to type. The concept is only useful if the input is light: a photo, a few taps, or a short list of what is left over.',
+          src: '/img/projects/recimatch-faq.webp',
+          alt: 'ReciMatch FAQ page — “Frequently asked questions” with “What is ReciMatch?” expanded to describe a community-driven web app for discovering, sharing and creating recipes, beside a support form.',
+          format: 'wide',
+          figure: '03',
+          label: 'A public FAQ and support form',
+          caption:
+            'The FAQ describes ReciMatch as a community-driven web app for discovering, sharing and creating recipes, with suggestions based on the ingredients a cook has. The support form sits beside the same questions.',
+          width: 1440,
+          height: 900,
         },
         {
-          title: 'Trust in the suggestion',
-          body: 'A meal suggestion has to respect time, budget, taste and restrictions at once. One obviously wrong result, and the user goes back to what they already know.',
-        },
-        {
-          title: 'Where the value could live',
-          body: 'Value could sit in weekly meal planning, in reducing food waste, or in grocery links. Each points to a different user and business model, and only one should come first.',
+          src: '/img/projects/recimatch-mobile.webp',
+          alt: 'ReciMatch homepage on a phone — “Search Recipe By Food Name”, the ingredient and food-name switch, a search field and the six popular collections.',
+          format: 'phone',
+          figure: '04',
+          label: 'Search and collections on a phone',
+          caption:
+            'On a phone the whole entry point fits on the first screen: the animated search headline, the mode switch, the search field and six collections.',
+          width: 780,
+          height: 1688,
         },
       ],
+      note: 'Honest limits: the landing page and FAQ are public, but starting a search asks for Google sign-in before the recipe catalogue opens, so the signed-in app and contributor dashboard sit behind that gate. Some secondary public pages still carry placeholder copy from the starter theme — the About page, for instance, still shows demo text and stock team names.',
     },
   },
   {

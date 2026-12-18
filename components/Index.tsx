@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useRef, useState, type MouseEvent } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { projects } from '@/data/projects';
@@ -13,25 +13,45 @@ import { GhostNumber, SectionHead } from './SectionHead';
 import { TechStack } from './TechStack';
 
 const total = String(projects.length).padStart(2, '0');
+const PREVIEW_GAP = 10;
+const PREVIEW_EDGE = 12;
+
+const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 
 export function Index() {
   const reduce = useReducedMotionSafe();
   const [hover, setHover] = useState<string | null>(null);
+  const previewRef = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 260, damping: 28, mass: 0.4 });
-  const sy = useSpring(y, { stiffness: 260, damping: 28, mass: 0.4 });
+  const sx = useSpring(x, { stiffness: 700, damping: 44, mass: 0.28 });
+  const sy = useSpring(y, { stiffness: 700, damping: 44, mass: 0.28 });
   const active = projects.find((p) => p.slug === hover);
+
+  // Hug the pointer: preview sits just below-right of the cursor, flipping to the
+  // other side of it when that would cross a viewport edge, so it never drifts away.
+  const follow = (e: MouseEvent<HTMLElement>) => {
+    const w = previewRef.current?.offsetWidth ?? 264;
+    const h = previewRef.current?.offsetHeight ?? 296;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+
+    let px = e.clientX + PREVIEW_GAP;
+    if (px + w > vw - PREVIEW_EDGE) px = e.clientX - w - PREVIEW_GAP;
+
+    let py = e.clientY + PREVIEW_GAP;
+    if (py + h > vh - PREVIEW_EDGE) py = e.clientY - h - PREVIEW_GAP;
+
+    x.set(clamp(px, PREVIEW_EDGE, Math.max(PREVIEW_EDGE, vw - w - PREVIEW_EDGE)));
+    y.set(clamp(py, PREVIEW_EDGE, Math.max(PREVIEW_EDGE, vh - h - PREVIEW_EDGE)));
+  };
 
   return (
     <section
       id="work"
       className="relative overflow-hidden"
       style={{ paddingBlock: 'var(--section)' }}
-      onMouseMove={(e) => {
-        x.set(e.clientX + 28);
-        y.set(e.clientY - 150);
-      }}
+      onMouseMove={follow}
     >
       <div className="wrap relative">
         <SectionHead n="02" title="Selected work" note="Things taking shape" />
@@ -56,7 +76,10 @@ export function Index() {
               whileInView="show"
               viewport={viewOnce}
               className="glass glass-hover relative overflow-hidden"
-              onMouseEnter={() => setHover(p.slug)}
+              onMouseEnter={(e) => {
+                follow(e);
+                setHover(p.slug);
+              }}
             >
               <Link
                 href={`/work/${p.slug}`}
@@ -105,6 +128,7 @@ export function Index() {
         {active && !reduce && (
           <motion.div
             key={active.slug}
+            ref={previewRef}
             aria-hidden
             className="glass-dark pointer-events-none fixed left-0 top-0 z-40 hidden w-[264px] overflow-hidden text-paper md:block"
             style={{ x: sx, y: sy }}
