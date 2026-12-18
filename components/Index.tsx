@@ -145,7 +145,7 @@ export function Index() {
             ref={previewRef}
             aria-hidden
             className="glass-dark pointer-events-none fixed left-0 top-0 z-40 hidden w-[264px] overflow-hidden text-paper md:block"
-            style={{ x: sx, y: sy }}
+            style={{ x: sx, y: sy, position: 'fixed', left: 0, top: 0 }}
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.3 } }}
