@@ -16,25 +16,31 @@ const links = [
 export function Nav() {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const restoreFocus = useRef(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.3 });
 
-  // Move focus into the menu when it opens, close it on Escape, and put focus
-  // back on the toggle when it closes.
+  // Move focus into the menu when it opens and close it on Escape. Only Escape
+  // returns focus to the toggle: a link click should let focus follow navigation
+  // instead of being pulled back to the header.
   useEffect(() => {
     if (!open) return;
-    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const toggle = document.activeElement as HTMLElement | null;
     menuRef.current?.querySelector<HTMLElement>('a')?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.stopPropagation();
+        restoreFocus.current = true;
         setOpen(false);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => {
       window.removeEventListener('keydown', onKey);
-      if (previouslyFocused && document.contains(previouslyFocused)) previouslyFocused.focus();
+      if (restoreFocus.current) {
+        restoreFocus.current = false;
+        if (toggle && document.contains(toggle)) toggle.focus();
+      }
     };
   }, [open]);
 

@@ -13,7 +13,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
           <h1 className="display h-section">
             This page <em>stumbled.</em>
           </h1>
-          <p className="mt-5 text-mute">The error has been recorded. Try again, or head back to the start.</p>
+          <p className="mt-5 text-mute">Something unexpected happened. Try again, or head back to the start.</p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <button type="button" onClick={reset} className="btn btn-solid label">
               Try again

@@ -1,7 +1,5 @@
 'use client';
 
-import Link from 'next/link';
-
 /**
  * Last-resort boundary: the root layout itself failed, so global CSS may not be
  * present. Keep this self-contained with inline styles.
@@ -63,7 +61,8 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
               >
                 Try again
               </button>
-              <Link
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- global-error can render with a broken root layout/router; a plain anchor is intentional. */}
+              <a
                 href="/"
                 style={{
                   padding: '12px 20px',
@@ -77,7 +76,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
                 }}
               >
                 Back home
-              </Link>
+              </a>
             </div>
             {error.digest ? (
               <p style={{ fontSize: '0.72rem', opacity: 0.6, marginTop: '20px' }}>Reference: {error.digest}</p>

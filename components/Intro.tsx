@@ -30,20 +30,23 @@ export const useIntro = () => useContext(IntroContext);
 
 export function IntroProvider({ children }: { children: React.ReactNode }) {
   const [revealed, setRevealed] = useState(false);
+  const contentRef = useRef<HTMLDivElement>(null);
   const value = useMemo(() => ({ revealed, setRevealed }), [revealed]);
   return (
     <IntroContext.Provider value={value}>
-      <IntroGate />
-      {/* While the curtain is up the page behind it is inert: no tab stops and no
-          screen-reader content, so the intro behaves like the modal it claims to be. */}
-      <div inert={!revealed}>{children}</div>
+      <IntroGate contentRef={contentRef} />
+      {/* The page behind the curtain is made inert by IntroGate while it is up:
+          no tab stops and no screen-reader content, so the intro behaves like the
+          modal it claims to be. The attribute is set from an effect rather than
+          server-rendered, so a visitor without JavaScript is never locked out. */}
+      <div ref={contentRef}>{children}</div>
     </IntroContext.Provider>
   );
 }
 
 type Fly = { dx: number; dy: number; s: number };
 
-function IntroGate() {
+function IntroGate({ contentRef }: { contentRef: React.RefObject<HTMLDivElement | null> }) {
   const { setRevealed } = useIntro();
   const reduce = useReducedMotionSafe();
   const [phase, setPhase] = useState<'intro' | 'exit' | 'done'>('intro');
@@ -53,6 +56,7 @@ function IntroGate() {
   const cardRef = useRef<HTMLDivElement>(null);
   const pillRef = useRef<HTMLButtonElement>(null);
   const phaseRef = useRef(phase);
+  const skipLockRef = useRef(false);
   const scrollRestorationRef = useRef<ScrollRestoration>('auto');
 
   // Keep the ref in step with state without writing to it during render.
@@ -80,11 +84,15 @@ function IntroGate() {
       seen = sessionStorage.getItem(SEEN) === '1';
     } catch {}
     if (reduce || seen) {
+      // Skip the scroll lock/focus trap too; the lock effect runs later in this
+      // same commit and checks this flag.
+      skipLockRef.current = true;
       /* eslint-disable react-hooks/set-state-in-effect -- reading sessionStorage to skip the intro is external-system sync. */
       setPhase('done');
       setRevealed(true);
       /* eslint-enable react-hooks/set-state-in-effect */
     } else {
+      skipLockRef.current = false;
       // the browser restores the last scroll position on reload; the intro must always lead into the top of the page
       if ('scrollRestoration' in history) {
         scrollRestorationRef.current = history.scrollRestoration;
@@ -125,10 +133,12 @@ function IntroGate() {
   // Lock scroll while the intro is up; any scroll / swipe / click / key lets the visitor in.
   // Focus is moved into the dialog and trapped there, and Escape dismisses it.
   useEffect(() => {
-    if (phase !== 'intro') return;
+    if (phase !== 'intro' || reduce || skipLockRef.current) return;
     const root = document.documentElement;
+    const content = contentRef.current;
     root.classList.add('intro-active');
     root.style.overflow = 'hidden';
+    content?.setAttribute('inert', '');
 
     const previouslyFocused = document.activeElement as HTMLElement | null;
     pillRef.current?.focus();
@@ -185,9 +195,16 @@ function IntroGate() {
       window.removeEventListener('touchmove', tm);
       window.removeEventListener('keydown', key);
       window.removeEventListener('keydown', trap);
-      if (previouslyFocused && document.contains(previouslyFocused)) previouslyFocused.focus();
+      content?.removeAttribute('inert');
+      // There is no trigger to return to (the intro is a splash screen), so put
+      // focus at the top of the page's main content unless something else owns it.
+      if (previouslyFocused && previouslyFocused !== document.body && document.contains(previouslyFocused)) {
+        previouslyFocused.focus();
+      } else {
+        document.getElementById('main')?.focus({ preventScroll: true });
+      }
     };
-  }, [phase, leave]);
+  }, [phase, leave, reduce, contentRef]);
 
   useEffect(() => {
     if (phase === 'done') {
@@ -234,7 +251,7 @@ function IntroGate() {
         <motion.div
           ref={cardRef}
           className="jo-glass"
-          initial={reduce ? false : { opacity: 0, y: 26, scale: 0.965 }}
+          initial={reduce ? false : { y: 26, scale: 0.965 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EASE, delay: 0.08 }}
         >
@@ -260,9 +277,9 @@ function IntroGate() {
 
           <motion.div
             className="label relative z-10 mt-7 text-center"
-            initial={reduce ? false : { opacity: 0, y: 14 }}
+            initial={reduce ? false : { y: 14 }}
             animate={exiting ? { opacity: 0, y: 18 } : { opacity: 1, y: 0 }}
-            transition={exiting ? { duration: 0.35, ease: EASE } : { duration: 0.9, ease: EASE, delay: 1.7 }}
+            transition={exiting ? { duration: 0.35, ease: EASE } : { duration: 0.9, ease: EASE, delay: 0.35 }}
           >
             <p className="tracking-[0.42em]">Jafar Olawale</p>
             <p className="jo-glass-sub mt-3 text-balance text-brass-deep">Business · Property · Technology</p>
@@ -279,9 +296,9 @@ function IntroGate() {
             leave();
           }}
           className="jo-glass-pill label pointer-events-auto"
-          initial={reduce ? false : { opacity: 0, y: 12 }}
+          initial={reduce ? false : { y: 12 }}
           animate={exiting ? { opacity: 0, y: 10 } : { opacity: 1, y: 0 }}
-          transition={exiting ? { duration: 0.35, ease: EASE } : { duration: 0.8, ease: EASE, delay: 2.3 }}
+          transition={exiting ? { duration: 0.35, ease: EASE } : { duration: 0.8, ease: EASE, delay: 0.55 }}
         >
           <span>Scroll or click to enter</span>
           <span aria-hidden className="relative block h-px w-7 overflow-hidden bg-[rgba(20,18,14,0.18)] sm:w-9">

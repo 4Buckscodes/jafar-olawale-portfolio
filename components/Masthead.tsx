@@ -144,7 +144,7 @@ export function Masthead() {
           <Link href="/#about" className="-my-1.5 inline-flex items-center gap-2 py-1.5">
             Scroll to discover <ArrowDown size={13} />
           </Link>
-          <span>© 2026</span>
+          <span>© {new Date().getFullYear()}</span>
         </div>
       </div>
     </section>

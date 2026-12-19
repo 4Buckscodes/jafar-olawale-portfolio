@@ -4,10 +4,8 @@ import { Analytics } from '@vercel/analytics/next';
 import { projects, site } from '@/data/projects';
 // Self-hosted fonts (latin subset) via Fontsource: no build-time request to
 // Google Fonts, so `next build` works in network-restricted environments.
-import '@fontsource/archivo/latin-300.css';
 import '@fontsource/archivo/latin-400.css';
 import '@fontsource/archivo/latin-500.css';
-import '@fontsource/archivo/latin-600.css';
 import '@fontsource/instrument-serif/latin-400.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import './globals.css';
@@ -125,6 +123,18 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <head>
         <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt for Jafar Olawale" />
+        <noscript>
+          {/* Without JS the intro cannot be dismissed and Framer Motion's
+              server-rendered initial states never animate in, so hide the intro
+              and show the final state of every reveal. */}
+          <style>{`
+            .jo-intro { display: none !important; }
+            #main [style*="opacity:0"] { opacity: 1 !important; }
+            #main [style*="translateY"], #main [style*="scaleX(0)"] { transform: none !important; }
+            #main [style*="clip-path"] { clip-path: none !important; }
+            #main .ghost-num { opacity: 0.08 !important; }
+          `}</style>
+        </noscript>
       </head>
       <body>
         <div className="site-ambient" aria-hidden />

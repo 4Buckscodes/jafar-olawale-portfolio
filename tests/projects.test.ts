@@ -76,6 +76,19 @@ describe('getProject', () => {
   });
 });
 
+describe('app icons', () => {
+  it('has the icon files the manifest references', () => {
+    for (const file of [
+      'public/icons/icon-192.png',
+      'public/icons/icon-512.png',
+      'app/icon.svg',
+      'app/apple-icon.png',
+    ]) {
+      expect(existsSync(resolve(root, file)), file).toBe(true);
+    }
+  });
+});
+
 describe('site metadata', () => {
   it('has an absolute https url', () => {
     expect(site.url).toMatch(/^https:\/\//);
