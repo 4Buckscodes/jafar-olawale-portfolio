@@ -157,9 +157,7 @@ function SnapshotProof({ snapshot }: { snapshot: Snapshot }) {
       <div className="mt-14">
         <CaseScreens screens={snapshot.screens} />
       </div>
-      {snapshot.note && (
-        <p className="mt-10 max-w-3xl text-[0.95rem] leading-relaxed text-mute">{snapshot.note}</p>
-      )}
+      {snapshot.note && <p className="mt-10 max-w-3xl text-[0.95rem] leading-relaxed text-mute">{snapshot.note}</p>}
     </div>
   );
 }
@@ -321,10 +319,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd(p)) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd(p)) }} />
       <Nav />
       <main id="main" tabIndex={-1}>
         <header className="wrap pt-[calc(72px+clamp(40px,8vh,96px))]">
@@ -414,10 +409,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               )}
             </Reveal>
           ))}
-          <Reveal
-            index={3}
-            className="mt-12 flex flex-col gap-9 lg:flex-row lg:items-center lg:justify-between"
-          >
+          <Reveal index={3} className="mt-12 flex flex-col gap-9 lg:flex-row lg:items-center lg:justify-between">
             {p.link ? (
               <a href={p.link} target="_blank" rel="noreferrer" className="btn btn-solid self-start">
                 {p.linkLabel ?? `Visit ${p.name}`} <ArrowUpRight size={16} />

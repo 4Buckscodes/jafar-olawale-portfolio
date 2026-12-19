@@ -2,15 +2,35 @@ import { Lines, Reveal } from './Reveal';
 import { GhostNumber, SectionHead } from './SectionHead';
 
 const items = [
-  ['01 / Business', 'Building ventures with real-world value.', 'Building Kautions for fairer caution deposits and developing HAMLET, a request-to-book shortlet marketplace for Lagos.'],
-  ['02 / Technology', 'Getting closer to the tools.', 'Exploring software development, APIs, AI workflows and thoughtful digital experiences.'],
-  ['03 / Learning', 'Strengthening the analytical side.', 'Studying Data Science at the University of Lagos, with a focus on statistics and programming.'],
-  ['04 / Property', 'Making property decisions clearer.', 'Growing Abundance Abodes through verified listings, practical guides and client-first brokerage.'],
+  [
+    '01 / Business',
+    'Building ventures with real-world value.',
+    'Building Kautions for fairer caution deposits and developing HAMLET, a request-to-book shortlet marketplace for Lagos.',
+  ],
+  [
+    '02 / Technology',
+    'Getting closer to the tools.',
+    'Exploring software development, APIs, AI workflows and thoughtful digital experiences.',
+  ],
+  [
+    '03 / Learning',
+    'Strengthening the analytical side.',
+    'Studying Data Science at the University of Lagos, with a focus on statistics and programming.',
+  ],
+  [
+    '04 / Property',
+    'Making property decisions clearer.',
+    'Growing Abundance Abodes through verified listings, practical guides and client-first brokerage.',
+  ],
 ];
 
 export function Now() {
   return (
-    <section id="now" className="on-dark relative overflow-hidden bg-ink text-paper" style={{ paddingBlock: 'var(--section)' }}>
+    <section
+      id="now"
+      className="on-dark relative overflow-hidden bg-ink text-paper"
+      style={{ paddingBlock: 'var(--section)' }}
+    >
       <div className="wrap relative">
         <SectionHead n="03" title="Right now" note="The current chapter" />
         <GhostNumber n="03" className="right-0 top-16 hidden lg:block" />

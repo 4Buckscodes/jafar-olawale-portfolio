@@ -6,9 +6,9 @@ Personal site for Jafar Olawale: entrepreneur, business builder and technology e
 
 ## Design
 
-Premium-property direction: warm paper, deep ink, brass rules. Instrument Serif (display, italic for the emotional word) and Archivo (labels and body), both via `next/font`.
+Premium-property direction: warm paper, deep ink, brass rules. Instrument Serif (display, italic for the emotional word) and Archivo (labels and body), self-hosted through Fontsource (`@fontsource/archivo`, `@fontsource/instrument-serif`) so `next build` never calls out to Google Fonts.
 
-- Landing screen: the JO mark draws itself on a frosted-glass card over slow-drifting brass, sage and warm colour fields; the card’s glare follows the pointer and the colour fields parallax behind it. Scroll, swipe, click or press a key and the curtain lifts away while the logo flies into the navbar. Shown once per session, skipped for reduced motion.
+- Landing screen: the JO mark draws itself on a frosted-glass card over slow-drifting brass, sage and warm colour fields; the card’s glare follows the pointer and the colour fields parallax behind it. Scroll, swipe, click or press a key and the curtain lifts away while the logo flies into the navbar. It is a real modal while it shows — focus is trapped inside it, `Escape` dismisses it, and the page behind is inert (set from JS, so no-JS visitors are not locked out; a `<noscript>` fallback hides the intro and shows the final state of the reveals). The card, label and pill are visible from first paint (transform-only settle) so the intro never delays LCP or hides the focused control. Shown once per session, skipped for reduced motion (and hidden from first paint for those visitors).
 - Site-wide glass system: a fixed warm colour field (`.site-ambient` in `app/layout.tsx`) sits behind every page, and frosted surfaces refract it — `.glass` panels and cards, `.glass-dark` panels on ink sections, `.glass-chip` labels, `.glass-frame` screenshot plates, `.glass-hover` (hover sheen; `.glass-work` for the dark `/work` rail hover), `.nav-glass` and pill `.btn` CTAs. They share one recipe: translucent gradient, `backdrop-filter` blur + saturation, inner highlight and warm shadow. Blur drops to 9–11px at ≤640px, and browsers without `backdrop-filter` get opaque fallbacks. The intro keeps its own `.jo-glass*` card (stronger blur, pointer-fed glare).
 - Hero portrait is a transparent cutout standing in a frosted brass arch (`.hero-arch`).
 - Motion (Framer Motion): masked headline reveals, self-drawing section rules, ghosted section numbers, project index with a cursor-following thumbnail, scroll-driven horizontal rail on `/work`, brass reading-progress line. Everything respects `prefers-reduced-motion`.
@@ -24,15 +24,26 @@ Heavy J, high-contrast O, a hairline lintel over both and a brass full stop. Sou
 
 ```ts
 type Project = {
-  slug, number, name, initials, type, status, category,
-  summary, tags,
-  image, imageAlt,        // 16:10 plate in public/img/projects/ (1600×1000 WebP)
-  stack: TechKey[],       // technologies the project actually uses; [] for paper-stage concepts
-  context, work, stage, next,
-  link?, linkLabel?,      // only for projects that are publicly live
-  caseStudy?,             // flagship write-up: principle, flow steps, real screens, enforced rules, honest limits
-  snapshot?,              // lighter proof for live ventures: concrete facts, real screens, honest limits
-  exploration?,           // concept-stage thinking: heading, intro, points[]
+  slug;
+  number;
+  name;
+  type;
+  status;
+  category;
+  summary;
+  tags;
+  image;
+  imageAlt; // 16:10 plate in public/img/projects/ (1600×1000 WebP)
+  stack: TechKey[]; // technologies the project actually uses; [] for paper-stage concepts
+  context;
+  work;
+  stage;
+  next;
+  link?;
+  linkLabel?; // only for projects that are publicly live
+  caseStudy?; // flagship write-up: principle, flow steps, real screens, enforced rules, honest limits
+  snapshot?; // lighter proof for live ventures: concrete facts, real screens, honest limits
+  exploration?; // concept-stage thinking: heading, intro, points[]
 };
 ```
 
@@ -61,16 +72,20 @@ Everything search and AI crawlers read is generated from `site` and `projects` i
 
 ```
 app/                    routes: /, /work, /work/[slug], not-found, icon,
-                        llms.txt + robots.txt (route handlers), sitemap.ts, manifest.ts
+                        llms.txt + robots.txt (route handlers), sitemap.ts, manifest.ts,
+                        error.tsx + global-error.tsx (error boundaries)
 components/             Masthead, Statement, Index, Now, Approach, Contact, Nav, Intro, Logo,
                         WorkRail, TechIcon, TechStack, Reveal, SectionHead
 data/projects.ts        projects + site metadata (single source of truth)
 lib/motion.ts           shared easing and variants
 lib/useReducedMotionSafe.ts  hydration-safe prefers-reduced-motion hook
+tests/                  Vitest data and asset invariants
 public/img/             portrait (cutout + original) and Open Graph image
 public/img/projects/    project plates and case-study screens (WebP)
+public/icons/           192px and 512px PWA icons (generated from the JO badge)
 public/cv/              downloadable CV (PDF)
 public/brand/           logo files
+.github/workflows/      CI: lint, typecheck, test, build
 ```
 
 ## Develop
@@ -78,12 +93,15 @@ public/brand/           logo files
 ```bash
 npm install
 npm run dev          # http://localhost:3000
-npm run lint
+npm run lint         # eslint (flat config from eslint-config-next)
+npm run typecheck    # tsc --noEmit
+npm test             # vitest run (data + asset invariants)
+npm run format       # prettier --write .
 npm run build && npm start
 ```
 
-Next.js 15, React 19, TypeScript, Tailwind CSS v4, Framer Motion. Deploys from `main` on Vercel; pushing to `main` ships to production.
+Next.js 16, React 19, TypeScript, Tailwind CSS v4, Framer Motion. Node 22 (see `.nvmrc`). Deploys from `main` on Vercel; pushing to `main` ships to production. `.github/workflows/ci.yml` runs lint, typecheck, test and build on every push and pull request.
 
 ## Content notes
 
-Project copy describes work as it actually stands (live, live demo, in development, exploration, concept); update `data/projects.ts` as projects ship. Add case studies, galleries and metrics there when available. `npm audit` flags a PostCSS advisory inside Next 15; the fix currently requires Next 16, so it is left until that upgrade.
+Project copy describes work as it actually stands (live, live demo, in development, exploration, concept); update `data/projects.ts` as projects ship. Add case studies, galleries and metrics there when available. `tests/projects.test.ts` guards the invariants that matter: unique slugs/numbers, known stack keys, real image files with real dimensions, unique figure numbers, non-empty copy and an https-only link policy. `npm audit` is clean; the PostCSS advisory that used to ship inside Next 15 is resolved by the Next 16 upgrade.

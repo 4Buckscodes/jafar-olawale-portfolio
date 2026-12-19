@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { projects, type Project } from '@/data/projects';
@@ -78,24 +78,38 @@ export function WorkRail() {
   const section = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [max, setMax] = useState(0);
+  const [vh, setVh] = useState(0);
   const [wide, setWide] = useState(false);
   const [count, setCount] = useState(1);
 
-  useEffect(() => {
-    const measure = () => {
-      const isWide = window.matchMedia('(min-width: 900px)').matches;
-      setWide(isWide);
-      if (track.current) setMax(Math.max(0, track.current.scrollWidth - window.innerWidth));
-    };
-    measure();
-    window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
+  const measure = useCallback(() => {
+    setVh(window.innerHeight);
+    setWide(window.matchMedia('(min-width: 900px)').matches);
+    if (track.current) setMax(Math.max(0, track.current.scrollWidth - window.innerWidth));
   }, []);
+
+  // The rail's scroll distance depends on both the viewport and the track's
+  // content, so re-measure on viewport resizes, on content resizes (URL bar
+  // collapse, orientation change, content edits) and once fonts have swapped in.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- measuring the DOM is this effect's job; the values drive layout.
+    measure();
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
+    if (observer && track.current) observer.observe(track.current);
+    window.addEventListener('resize', measure);
+    document.fonts?.ready.then(measure).catch(() => {});
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [measure, wide]);
 
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] });
   const x = useTransform(scrollYProgress, [0, 1], [0, -max]);
   const bar = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
-  useMotionValueEvent(scrollYProgress, 'change', (v) => setCount(Math.min(projects.length, Math.floor(v * projects.length) + 1)));
+  useMotionValueEvent(scrollYProgress, 'change', (v) =>
+    setCount(Math.min(projects.length, Math.floor(v * projects.length) + 1)),
+  );
 
   // Narrow screens and reduced motion: a plain vertical list.
   if (!wide || reduce) {
@@ -111,11 +125,7 @@ export function WorkRail() {
   }
 
   return (
-    <div
-      ref={section}
-      style={{ height: `${100 + (max / (typeof window === 'undefined' ? 1440 : window.innerHeight)) * 100}vh` }}
-      className="relative"
-    >
+    <div ref={section} style={{ height: vh ? `${100 + (max / vh) * 100}vh` : '100vh' }} className="relative">
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden pt-[72px]">
         <motion.div ref={track} style={{ x }} className="flex w-max gap-6 pl-[var(--gutter)] pr-[var(--gutter)]">
           {projects.map((p, i) => (

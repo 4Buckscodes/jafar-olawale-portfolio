@@ -70,7 +70,6 @@ export type Project = {
   slug: string;
   number: string;
   name: string;
-  initials: string;
   type: string;
   status: string;
   category: 'Ventures' | 'Experiments';
@@ -101,7 +100,6 @@ export const projects: Project[] = [
     slug: 'kautions',
     number: '01',
     name: 'Kautions',
-    initials: 'K',
     type: 'Property fintech',
     status: 'Live demo',
     category: 'Ventures',
@@ -244,7 +242,6 @@ export const projects: Project[] = [
     slug: 'hamlet',
     number: '02',
     name: 'HAMLET',
-    initials: 'H',
     type: 'Property technology',
     status: 'In development',
     category: 'Ventures',
@@ -382,7 +379,6 @@ export const projects: Project[] = [
     slug: 'abundance-abode',
     number: '03',
     name: 'Abundance Abodes',
-    initials: 'AA',
     type: 'Real estate',
     status: 'Business platform',
     category: 'Ventures',
@@ -458,7 +454,6 @@ export const projects: Project[] = [
     slug: 'sparklyspace',
     number: '04',
     name: 'SparklySpace',
-    initials: 'S',
     type: 'Service operations',
     status: 'Digital project',
     category: 'Ventures',
@@ -534,7 +529,6 @@ export const projects: Project[] = [
     slug: 'mypadi-ai',
     number: '05',
     name: 'MyPadi AI',
-    initials: 'MP',
     type: 'Personal AI',
     status: 'Experimenting',
     category: 'Experiments',
@@ -582,7 +576,6 @@ export const projects: Project[] = [
     slug: 'recimatch',
     number: '06',
     name: 'ReciMatch',
-    initials: 'R',
     type: 'Recipe platform',
     status: 'Live',
     category: 'Ventures',
@@ -659,7 +652,6 @@ export const projects: Project[] = [
     slug: '4buckshub',
     number: '07',
     name: '4BUCKSHUB',
-    initials: '4B',
     type: 'Housing + power',
     status: 'Concept',
     category: 'Experiments',

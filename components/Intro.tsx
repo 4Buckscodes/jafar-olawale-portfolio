@@ -5,6 +5,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type PointerEvent as ReactPointerEvent,
@@ -17,6 +18,10 @@ import { useReducedMotionSafe } from '@/lib/useReducedMotionSafe';
 const SEEN = 'jo-intro-seen';
 const ORBS = ['a', 'b', 'c', 'd'] as const;
 
+/** Focusable elements we keep Tab cycling through while the curtain is up. */
+const FOCUSABLE =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 type Ctx = { revealed: boolean; setRevealed: (v: boolean) => void };
 const IntroContext = createContext<Ctx>({ revealed: true, setRevealed: () => {} });
 
@@ -25,27 +30,39 @@ export const useIntro = () => useContext(IntroContext);
 
 export function IntroProvider({ children }: { children: React.ReactNode }) {
   const [revealed, setRevealed] = useState(false);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const value = useMemo(() => ({ revealed, setRevealed }), [revealed]);
   return (
-    <IntroContext.Provider value={{ revealed, setRevealed }}>
-      <IntroGate />
-      {children}
+    <IntroContext.Provider value={value}>
+      <IntroGate contentRef={contentRef} />
+      {/* The page behind the curtain is made inert by IntroGate while it is up:
+          no tab stops and no screen-reader content, so the intro behaves like the
+          modal it claims to be. The attribute is set from an effect rather than
+          server-rendered, so a visitor without JavaScript is never locked out. */}
+      <div ref={contentRef}>{children}</div>
     </IntroContext.Provider>
   );
 }
 
 type Fly = { dx: number; dy: number; s: number };
 
-function IntroGate() {
+function IntroGate({ contentRef }: { contentRef: React.RefObject<HTMLDivElement | null> }) {
   const { setRevealed } = useIntro();
   const reduce = useReducedMotionSafe();
   const [phase, setPhase] = useState<'intro' | 'exit' | 'done'>('intro');
   const [fly, setFly] = useState<Fly>({ dx: 0, dy: 0, s: 1 });
-  const [mounted, setMounted] = useState(false);
   const logoRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLButtonElement>(null);
   const phaseRef = useRef(phase);
-  phaseRef.current = phase;
+  const skipLockRef = useRef(false);
+  const scrollRestorationRef = useRef<ScrollRestoration>('auto');
+
+  // Keep the ref in step with state without writing to it during render.
+  useEffect(() => {
+    phaseRef.current = phase;
+  }, [phase]);
 
   // Pointer feeds the glass glare on the card and a soft parallax on the colour fields.
   const handleMove = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -62,23 +79,36 @@ function IntroGate() {
 
   // Skip for reduced motion and for visitors who already saw it this session.
   useEffect(() => {
-    setMounted(true);
     let seen = false;
     try {
       seen = sessionStorage.getItem(SEEN) === '1';
     } catch {}
     if (reduce || seen) {
+      // Skip the scroll lock/focus trap too; the lock effect runs later in this
+      // same commit and checks this flag.
+      skipLockRef.current = true;
+      /* eslint-disable react-hooks/set-state-in-effect -- reading sessionStorage to skip the intro is external-system sync. */
       setPhase('done');
       setRevealed(true);
+      /* eslint-enable react-hooks/set-state-in-effect */
     } else {
+      skipLockRef.current = false;
       // the browser restores the last scroll position on reload; the intro must always lead into the top of the page
-      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      if ('scrollRestoration' in history) {
+        scrollRestorationRef.current = history.scrollRestoration;
+        history.scrollRestoration = 'manual';
+      }
       window.scrollTo(0, 0);
     }
+    return () => {
+      if ('scrollRestoration' in history) history.scrollRestoration = scrollRestorationRef.current;
+    };
   }, [reduce, setRevealed]);
 
   const leave = useCallback(() => {
     if (phaseRef.current !== 'intro') return;
+    // guard immediately so a click plus a keydown in the same tick cannot start two exits
+    phaseRef.current = 'exit';
     const target = document.querySelector('#nav-logo svg') as SVGElement | null;
     const from = logoRef.current?.getBoundingClientRect();
     if (target && from) {
@@ -101,11 +131,18 @@ function IntroGate() {
   }, [setRevealed]);
 
   // Lock scroll while the intro is up; any scroll / swipe / click / key lets the visitor in.
+  // Focus is moved into the dialog and trapped there, and Escape dismisses it.
   useEffect(() => {
-    if (!mounted || phase !== 'intro') return;
+    if (phase !== 'intro' || reduce || skipLockRef.current) return;
     const root = document.documentElement;
+    const content = contentRef.current;
     root.classList.add('intro-active');
     root.style.overflow = 'hidden';
+    content?.setAttribute('inert', '');
+
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    pillRef.current?.focus();
+
     let y0 = 0;
     const wheel = (e: WheelEvent) => {
       e.preventDefault();
@@ -118,27 +155,63 @@ function IntroGate() {
       if (Math.abs(e.touches[0].clientY - y0) > 14) leave();
     };
     const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        leave();
+        return;
+      }
       if (['Enter', ' ', 'ArrowDown', 'PageDown', 'End', 'ArrowRight'].includes(e.key)) {
         e.preventDefault();
         leave();
+      }
+    };
+    const trap = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !rootRef.current) return;
+      const items = Array.from(rootRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
+      if (items.length === 0) {
+        e.preventDefault();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      const inside = rootRef.current.contains(active);
+      if (e.shiftKey && (active === first || !inside)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !inside)) {
+        e.preventDefault();
+        first.focus();
       }
     };
     window.addEventListener('wheel', wheel, { passive: false });
     window.addEventListener('touchstart', ts, { passive: true });
     window.addEventListener('touchmove', tm, { passive: true });
     window.addEventListener('keydown', key);
+    window.addEventListener('keydown', trap);
     return () => {
       window.removeEventListener('wheel', wheel);
       window.removeEventListener('touchstart', ts);
       window.removeEventListener('touchmove', tm);
       window.removeEventListener('keydown', key);
+      window.removeEventListener('keydown', trap);
+      content?.removeAttribute('inert');
+      // There is no trigger to return to (the intro is a splash screen), so put
+      // focus at the top of the page's main content unless something else owns it.
+      if (previouslyFocused && previouslyFocused !== document.body && document.contains(previouslyFocused)) {
+        previouslyFocused.focus();
+      } else {
+        document.getElementById('main')?.focus({ preventScroll: true });
+      }
     };
-  }, [mounted, phase, leave]);
+  }, [phase, leave, reduce, contentRef]);
 
   useEffect(() => {
     if (phase === 'done') {
       document.documentElement.classList.remove('intro-active');
       document.documentElement.style.overflow = '';
+      // put the browser's scroll-restore behaviour back the way we found it
+      if ('scrollRestoration' in history) history.scrollRestoration = scrollRestorationRef.current;
     }
   }, [phase]);
 
@@ -150,6 +223,7 @@ function IntroGate() {
       ref={rootRef}
       className="jo-intro fixed inset-0 z-[100] overflow-hidden"
       role="dialog"
+      aria-modal="true"
       aria-label="Welcome"
       onClick={leave}
       onPointerMove={handleMove}
@@ -177,7 +251,7 @@ function IntroGate() {
         <motion.div
           ref={cardRef}
           className="jo-glass"
-          initial={reduce ? false : { opacity: 0, y: 26, scale: 0.965 }}
+          initial={reduce ? false : { y: 26, scale: 0.965 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EASE, delay: 0.08 }}
         >
@@ -203,9 +277,9 @@ function IntroGate() {
 
           <motion.div
             className="label relative z-10 mt-7 text-center"
-            initial={reduce ? false : { opacity: 0, y: 14 }}
+            initial={reduce ? false : { y: 14 }}
             animate={exiting ? { opacity: 0, y: 18 } : { opacity: 1, y: 0 }}
-            transition={exiting ? { duration: 0.35, ease: EASE } : { duration: 0.9, ease: EASE, delay: 1.7 }}
+            transition={exiting ? { duration: 0.35, ease: EASE } : { duration: 0.9, ease: EASE, delay: 0.35 }}
           >
             <p className="tracking-[0.42em]">Jafar Olawale</p>
             <p className="jo-glass-sub mt-3 text-balance text-brass-deep">Business · Property · Technology</p>
@@ -215,15 +289,16 @@ function IntroGate() {
 
       <div className="pointer-events-none absolute inset-x-0 bottom-6 flex justify-center px-4">
         <motion.button
+          ref={pillRef}
           type="button"
           onClick={(e) => {
             e.stopPropagation();
             leave();
           }}
           className="jo-glass-pill label pointer-events-auto"
-          initial={reduce ? false : { opacity: 0, y: 12 }}
+          initial={reduce ? false : { y: 12 }}
           animate={exiting ? { opacity: 0, y: 10 } : { opacity: 1, y: 0 }}
-          transition={exiting ? { duration: 0.35, ease: EASE } : { duration: 0.8, ease: EASE, delay: 2.3 }}
+          transition={exiting ? { duration: 0.35, ease: EASE } : { duration: 0.8, ease: EASE, delay: 0.55 }}
         >
           <span>Scroll or click to enter</span>
           <span aria-hidden className="relative block h-px w-7 overflow-hidden bg-[rgba(20,18,14,0.18)] sm:w-9">

@@ -1,22 +1,37 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
+
+let cached: MediaQueryList | null = null;
+
+function getQuery(): MediaQueryList | null {
+  if (typeof window === 'undefined') return null;
+  if (!cached) cached = window.matchMedia('(prefers-reduced-motion: reduce)');
+  return cached;
+}
+
+function subscribe(callback: () => void) {
+  const query = getQuery();
+  if (!query) return () => {};
+  query.addEventListener('change', callback);
+  return () => query.removeEventListener('change', callback);
+}
+
+function getSnapshot() {
+  return getQuery()?.matches ?? false;
+}
+
+/** Server snapshot must match the server render, which never knows the media query. */
+function getServerSnapshot() {
+  return false;
+}
 
 /**
- * `prefers-reduced-motion` that is always `false` for the first client render, so it matches the
- * server-rendered markup (Framer Motion's `useReducedMotion` reads the media query during the first
- * render, which causes a hydration mismatch for visitors who have reduced motion turned on).
+ * `prefers-reduced-motion` read without a hydration mismatch and without a
+ * first-paint flash. `useSyncExternalStore` returns the server snapshot during
+ * hydration, then the real value, so a reduced-motion visitor never sees the
+ * animated intro paint before it is skipped.
  */
 export function useReducedMotionSafe() {
-  const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setReduced(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
-
-  return reduced;
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }

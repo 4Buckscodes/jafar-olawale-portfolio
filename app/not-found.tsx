@@ -14,7 +14,9 @@ export default function NotFound() {
           <h1 className="display h-hero">
             Nothing <em>here.</em>
           </h1>
-          <Link href="/" className="btn btn-solid mt-12 self-start label">Back home</Link>
+          <Link href="/" className="btn btn-solid mt-12 self-start label">
+            Back home
+          </Link>
         </div>
       </main>
     </>

@@ -22,7 +22,11 @@ export function Reveal({
   );
 }
 
-/** Headline revealed line by line behind a mask. Each entry in `lines` is one visual line. */
+/**
+ * Headline revealed line by line behind a mask. Each entry in `lines` is one
+ * visual line. `delay` is a number of seconds added before the per-line
+ * 0.06s stagger (not a line index).
+ */
 export function Lines({
   lines,
   className,
@@ -35,6 +39,7 @@ export function Lines({
   className?: string;
   as?: 'h1' | 'h2' | 'h3';
   animateOnMount?: boolean;
+  /** Seconds to wait before the first line starts revealing. */
   delay?: number;
   play?: boolean;
 }) {
@@ -44,7 +49,7 @@ export function Lines({
     <Tag className={className} initial="hidden" {...trigger} aria-label={undefined}>
       {lines.map((line, i) => (
         <span key={i} className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
-          <motion.span className="block" variants={lineReveal} custom={i + delay}>
+          <motion.span className="block" variants={lineReveal} custom={delay + i * 0.06}>
             {line}
           </motion.span>
         </span>
@@ -52,4 +57,3 @@ export function Lines({
     </Tag>
   );
 }
-

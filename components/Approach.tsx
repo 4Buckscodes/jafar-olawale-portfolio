@@ -9,7 +9,7 @@ const principles = [
 
 export function Approach() {
   return (
-    <section className="relative overflow-hidden" style={{ paddingBlock: 'var(--section)' }}>
+    <section id="approach" className="relative overflow-hidden" style={{ paddingBlock: 'var(--section)' }}>
       <div className="wrap relative">
         <SectionHead n="04" title="The approach" note="How I like to work" />
         <GhostNumber n="04" className="right-0 top-16 hidden lg:block" />

@@ -13,19 +13,16 @@ function projectEntry(p: (typeof projects)[number]) {
   out.push(`- Page: ${url(`/work/${p.slug}`)}`);
   out.push(`- Summary: ${p.summary}`);
   out.push(`- Context: ${p.context}`);
+  out.push(`- Work: ${p.work.join('; ')}`);
   if (p.caseStudy) {
     out.push(`- Principle: “${p.caseStudy.principle}”`);
-    out.push(
-      `- How it works: ${p.caseStudy.flow.steps
-        .map((s, i) => `${i + 1}) ${s.title} — ${s.body}`)
-        .join(' ')}`,
-    );
-    out.push(
-      `- Built to hold: ${p.caseStudy.guarantees.items.map((g) => `${g.rule} (${g.how})`).join(' ')}`,
-    );
+    out.push(`- How it works: ${p.caseStudy.flow.steps.map((s, i) => `${i + 1}) ${s.title} — ${s.body}`).join(' ')}`);
+    out.push(`- Screens: ${p.caseStudy.screens.items.map((s) => s.label).join(', ')}.`);
+    out.push(`- Built to hold: ${p.caseStudy.guarantees.items.map((g) => `${g.rule} (${g.how})`).join(' ')}`);
   }
   if (p.snapshot) {
     out.push(`- On the platform: ${p.snapshot.facts.map((f) => `${f.value} ${f.label}`).join('; ')}.`);
+    out.push(`- Screens: ${p.snapshot.screens.map((s) => s.label).join(', ')}.`);
   }
   if (p.exploration) {
     out.push(`- Open questions: ${p.exploration.points.map((pt) => `${pt.title} — ${pt.body}`).join(' ')}`);
@@ -82,7 +79,6 @@ ${site.socials.map((s) => `- [${s.label}](${s.href})`).join('\n')}
 
 - [Sitemap](${url('/sitemap.xml')})
 - [robots.txt](${url('/robots.txt')})
-- [llms.txt](${url('/llms.txt')})
 `;
 
   return new Response(body, {

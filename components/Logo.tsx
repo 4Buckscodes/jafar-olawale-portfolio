@@ -40,7 +40,7 @@ export function Logo({
           stroke={c.o}
           initial={{ r: 6, opacity: 0, strokeWidth: 2.4 }}
           animate={{ r: [6, 40], opacity: [0.9, 0], strokeWidth: [2.4, 0.4] }}
-          transition={{ duration: 1.1, delay: 1.3, ease: EASE }}
+          transition={{ duration: 1.1, delay: 1.3, ease: EASE, repeat: Infinity, repeatDelay: 1.6 }}
         />
       )}
       <motion.path
