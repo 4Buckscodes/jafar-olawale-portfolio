@@ -5,6 +5,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type PointerEvent as ReactPointerEvent,
@@ -17,6 +18,10 @@ import { useReducedMotionSafe } from '@/lib/useReducedMotionSafe';
 const SEEN = 'jo-intro-seen';
 const ORBS = ['a', 'b', 'c', 'd'] as const;
 
+/** Focusable elements we keep Tab cycling through while the curtain is up. */
+const FOCUSABLE =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 type Ctx = { revealed: boolean; setRevealed: (v: boolean) => void };
 const IntroContext = createContext<Ctx>({ revealed: true, setRevealed: () => {} });
 
@@ -25,10 +30,13 @@ export const useIntro = () => useContext(IntroContext);
 
 export function IntroProvider({ children }: { children: React.ReactNode }) {
   const [revealed, setRevealed] = useState(false);
+  const value = useMemo(() => ({ revealed, setRevealed }), [revealed]);
   return (
-    <IntroContext.Provider value={{ revealed, setRevealed }}>
+    <IntroContext.Provider value={value}>
       <IntroGate />
-      {children}
+      {/* While the curtain is up the page behind it is inert: no tab stops and no
+          screen-reader content, so the intro behaves like the modal it claims to be. */}
+      <div inert={!revealed}>{children}</div>
     </IntroContext.Provider>
   );
 }
@@ -40,12 +48,17 @@ function IntroGate() {
   const reduce = useReducedMotionSafe();
   const [phase, setPhase] = useState<'intro' | 'exit' | 'done'>('intro');
   const [fly, setFly] = useState<Fly>({ dx: 0, dy: 0, s: 1 });
-  const [mounted, setMounted] = useState(false);
   const logoRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLButtonElement>(null);
   const phaseRef = useRef(phase);
-  phaseRef.current = phase;
+  const scrollRestorationRef = useRef<ScrollRestoration>('auto');
+
+  // Keep the ref in step with state without writing to it during render.
+  useEffect(() => {
+    phaseRef.current = phase;
+  }, [phase]);
 
   // Pointer feeds the glass glare on the card and a soft parallax on the colour fields.
   const handleMove = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -62,23 +75,32 @@ function IntroGate() {
 
   // Skip for reduced motion and for visitors who already saw it this session.
   useEffect(() => {
-    setMounted(true);
     let seen = false;
     try {
       seen = sessionStorage.getItem(SEEN) === '1';
     } catch {}
     if (reduce || seen) {
+      /* eslint-disable react-hooks/set-state-in-effect -- reading sessionStorage to skip the intro is external-system sync. */
       setPhase('done');
       setRevealed(true);
+      /* eslint-enable react-hooks/set-state-in-effect */
     } else {
       // the browser restores the last scroll position on reload; the intro must always lead into the top of the page
-      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      if ('scrollRestoration' in history) {
+        scrollRestorationRef.current = history.scrollRestoration;
+        history.scrollRestoration = 'manual';
+      }
       window.scrollTo(0, 0);
     }
+    return () => {
+      if ('scrollRestoration' in history) history.scrollRestoration = scrollRestorationRef.current;
+    };
   }, [reduce, setRevealed]);
 
   const leave = useCallback(() => {
     if (phaseRef.current !== 'intro') return;
+    // guard immediately so a click plus a keydown in the same tick cannot start two exits
+    phaseRef.current = 'exit';
     const target = document.querySelector('#nav-logo svg') as SVGElement | null;
     const from = logoRef.current?.getBoundingClientRect();
     if (target && from) {
@@ -101,11 +123,16 @@ function IntroGate() {
   }, [setRevealed]);
 
   // Lock scroll while the intro is up; any scroll / swipe / click / key lets the visitor in.
+  // Focus is moved into the dialog and trapped there, and Escape dismisses it.
   useEffect(() => {
-    if (!mounted || phase !== 'intro') return;
+    if (phase !== 'intro') return;
     const root = document.documentElement;
     root.classList.add('intro-active');
     root.style.overflow = 'hidden';
+
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    pillRef.current?.focus();
+
     let y0 = 0;
     const wheel = (e: WheelEvent) => {
       e.preventDefault();
@@ -118,27 +145,56 @@ function IntroGate() {
       if (Math.abs(e.touches[0].clientY - y0) > 14) leave();
     };
     const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        leave();
+        return;
+      }
       if (['Enter', ' ', 'ArrowDown', 'PageDown', 'End', 'ArrowRight'].includes(e.key)) {
         e.preventDefault();
         leave();
+      }
+    };
+    const trap = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !rootRef.current) return;
+      const items = Array.from(rootRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
+      if (items.length === 0) {
+        e.preventDefault();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      const inside = rootRef.current.contains(active);
+      if (e.shiftKey && (active === first || !inside)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !inside)) {
+        e.preventDefault();
+        first.focus();
       }
     };
     window.addEventListener('wheel', wheel, { passive: false });
     window.addEventListener('touchstart', ts, { passive: true });
     window.addEventListener('touchmove', tm, { passive: true });
     window.addEventListener('keydown', key);
+    window.addEventListener('keydown', trap);
     return () => {
       window.removeEventListener('wheel', wheel);
       window.removeEventListener('touchstart', ts);
       window.removeEventListener('touchmove', tm);
       window.removeEventListener('keydown', key);
+      window.removeEventListener('keydown', trap);
+      if (previouslyFocused && document.contains(previouslyFocused)) previouslyFocused.focus();
     };
-  }, [mounted, phase, leave]);
+  }, [phase, leave]);
 
   useEffect(() => {
     if (phase === 'done') {
       document.documentElement.classList.remove('intro-active');
       document.documentElement.style.overflow = '';
+      // put the browser's scroll-restore behaviour back the way we found it
+      if ('scrollRestoration' in history) history.scrollRestoration = scrollRestorationRef.current;
     }
   }, [phase]);
 
@@ -150,6 +206,7 @@ function IntroGate() {
       ref={rootRef}
       className="jo-intro fixed inset-0 z-[100] overflow-hidden"
       role="dialog"
+      aria-modal="true"
       aria-label="Welcome"
       onClick={leave}
       onPointerMove={handleMove}
@@ -215,6 +272,7 @@ function IntroGate() {
 
       <div className="pointer-events-none absolute inset-x-0 bottom-6 flex justify-center px-4">
         <motion.button
+          ref={pillRef}
           type="button"
           onClick={(e) => {
             e.stopPropagation();

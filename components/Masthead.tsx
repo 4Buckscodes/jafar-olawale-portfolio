@@ -56,9 +56,14 @@ export function Masthead() {
               as="h1"
               animateOnMount
               play={revealed}
-              delay={4}
+              delay={0.4}
               className="display h-hero"
-              lines={['Make room', <>for <em>what&rsquo;s next.</em></>]}
+              lines={[
+                'Make room',
+                <>
+                  for <em>what&rsquo;s next.</em>
+                </>,
+              ]}
             />
             <motion.p
               className="mt-10 max-w-[34rem] text-[1.15rem] text-mute"
@@ -92,7 +97,11 @@ export function Masthead() {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <div className="hero-fade absolute inset-0 overflow-hidden">
-              <motion.div aria-hidden className="absolute inset-x-[7%] bottom-0 h-[84%]" style={{ y: archY, scale: archScale, transformOrigin: 'bottom' }}>
+              <motion.div
+                aria-hidden
+                className="absolute inset-x-[7%] bottom-0 h-[84%]"
+                style={{ y: archY, scale: archScale, transformOrigin: 'bottom' }}
+              >
                 <motion.div
                   className="hero-arch absolute inset-0 rounded-t-[999px]"
                   initial={{ clipPath: 'inset(100% 0 0 0)' }}
@@ -141,5 +150,3 @@ export function Masthead() {
     </section>
   );
 }
-
-

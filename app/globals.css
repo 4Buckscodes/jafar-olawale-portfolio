@@ -1,21 +1,22 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   --color-paper: #f2efe8;
   --color-paper-2: #e9e4d9;
   --color-ink: #14120e;
-  --color-ink-2: #1d1a15;
   --color-brass: #a8814a;
   --color-brass-deep: #7c5627; /* brass for small text on paper & paper-2 (≥ 5:1 contrast) */
   --color-brass-lt: #d9c08a;
-  --color-sage: #5c6b58;
-  --color-mute: #6b665c;
-  --font-serif: var(--font-instrument), "Times New Roman", serif;
+  --color-mute: #59544a; /* 6.5:1 on paper, 5.9:1 on paper-2 */
+  --font-serif: var(--font-instrument), 'Times New Roman', serif;
   --font-sans: var(--font-archivo), system-ui, sans-serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
+  /* Self-hosted families (Fontsource @font-face declarations). */
+  --font-archivo: 'Archivo', system-ui, sans-serif;
+  --font-instrument: 'Instrument Serif', 'Times New Roman', serif;
   --hair: rgba(20, 18, 14, 0.16);
   --hair-dark: rgba(242, 239, 232, 0.18);
   --gutter: clamp(20px, 5vw, 88px);
@@ -338,11 +339,19 @@ body {
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass,
   .glass-chip,
-  .glass-frame {
+  .glass-frame,
+  .btn,
+  .jo-glass-pane {
     background: rgba(252, 249, 242, 0.94);
   }
   .glass-dark {
     background: rgba(20, 18, 14, 0.94);
+  }
+  .nav-glass {
+    background: rgba(246, 242, 234, 0.96);
+  }
+  .hero-arch {
+    background: rgba(230, 214, 176, 0.6);
   }
 }
 
@@ -708,10 +717,13 @@ body {
   .jo-intro-orb > span {
     animation: none;
   }
+  /* Reduced-motion visitors skip the intro entirely; hide it from first paint. */
+  .jo-intro {
+    display: none;
+  }
 }
 
 /* the intro's flying logo owns the nav slot until it lands */
 html.intro-active #nav-logo svg {
   visibility: hidden;
 }
-

@@ -1,24 +1,16 @@
 import type { Metadata, Viewport } from 'next';
-import { Archivo, Instrument_Serif } from 'next/font/google';
 import { MotionConfig } from 'framer-motion';
 import { Analytics } from '@vercel/analytics/next';
 import { projects, site } from '@/data/projects';
+// Self-hosted fonts (latin subset) via Fontsource: no build-time request to
+// Google Fonts, so `next build` works in network-restricted environments.
+import '@fontsource/archivo/latin-300.css';
+import '@fontsource/archivo/latin-400.css';
+import '@fontsource/archivo/latin-500.css';
+import '@fontsource/archivo/latin-600.css';
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
 import './globals.css';
-
-const archivo = Archivo({
-  subsets: ['latin'],
-  variable: '--font-archivo',
-  display: 'swap',
-  weight: ['300', '400', '500', '600'],
-});
-
-const instrument = Instrument_Serif({
-  subsets: ['latin'],
-  variable: '--font-instrument',
-  display: 'swap',
-  weight: ['400'],
-  style: ['normal', 'italic'],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -44,7 +36,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: site.title,
-    description: 'Independent thinker, builder and operator based in Lagos, Nigeria.',
+    description: site.description,
     url: '/',
     siteName: site.name,
     locale: 'en_NG',
@@ -98,7 +90,7 @@ const jsonLd = {
       inLanguage: 'en-NG',
       publisher: { '@id': personId },
       copyrightHolder: { '@id': personId },
-      copyrightYear: 2026,
+      copyrightYear: new Date().getFullYear(),
     },
     {
       '@type': 'ProfilePage',
@@ -130,7 +122,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${instrument.variable}`}>
+    <html lang="en">
       <head>
         <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt for Jafar Olawale" />
       </head>

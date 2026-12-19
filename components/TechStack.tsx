@@ -22,7 +22,11 @@ export function TechStack({
   return (
     <ul className={`flex flex-wrap items-center ${className}`} aria-label="Tech stack">
       {stack.map((t) => (
-        <li key={t} className={`inline-flex items-center ${itemClassName}`} title={showLabels ? undefined : TECH[t].label}>
+        <li
+          key={t}
+          className={`inline-flex items-center ${itemClassName}`}
+          title={showLabels ? undefined : TECH[t].label}
+        >
           <TechIcon tech={t} className={iconClassName} decorative={showLabels} />
           {showLabels ? <span>{TECH[t].label}</span> : null}
         </li>
