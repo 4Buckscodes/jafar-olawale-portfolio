@@ -77,13 +77,14 @@ function IntroGate({ contentRef }: { contentRef: React.RefObject<HTMLDivElement 
     }
   };
 
-  // Skip for reduced motion and for visitors who already saw it this session.
+  // Skip for reduced motion, for visitors who already saw it this session, and for
+  // links to a section (/#contact), which must land on that section.
   useEffect(() => {
     let seen = false;
     try {
       seen = sessionStorage.getItem(SEEN) === '1';
     } catch {}
-    if (reduce || seen) {
+    if (reduce || seen || window.location.hash.length > 1) {
       // Skip the scroll lock/focus trap too; the lock effect runs later in this
       // same commit and checks this flag.
       skipLockRef.current = true;
@@ -214,6 +215,15 @@ function IntroGate({ contentRef }: { contentRef: React.RefObject<HTMLDivElement 
       if ('scrollRestoration' in history) history.scrollRestoration = scrollRestorationRef.current;
     }
   }, [phase]);
+
+  // Leaving the page mid-intro (browser Back) must not leave the next page locked.
+  useEffect(
+    () => () => {
+      document.documentElement.classList.remove('intro-active');
+      document.documentElement.style.overflow = '';
+    },
+    [],
+  );
 
   if (phase === 'done') return null;
   const exiting = phase === 'exit';
