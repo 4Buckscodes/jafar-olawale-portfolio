@@ -65,7 +65,7 @@ ${experiments.map(projectEntry).join('\n\n')}
 - [Home](${base}): Introduction, the person behind the projects, selected work, what is in progress right now, the approach, and contact.
 - [About](${base}/#about): A multidisciplinary mind working across real estate, entrepreneurship, marketing and digital products.
 - [Selected work](${base}/#work): Index of every project with its stage and stack.
-- [Right now](${base}/#now): Current chapter — building Kautions and HAMLET, exploring software and AI workflows, studying Data Science at the University of Lagos, and growing Abundance Abodes.
+- [Right now](${base}/#now): Current chapter — building Kautions, operating HAMLET, exploring software and AI workflows, studying Data Science at the University of Lagos, and growing Abundance Abodes.
 - [The approach](${base}/#approach): Start with people; make it useful; keep getting better.
 - [Work](${base}/work): Full index of ventures, experiments and concepts.
 - [Contact](${base}/#contact): Email ${site.email} or reach out on the channels below.

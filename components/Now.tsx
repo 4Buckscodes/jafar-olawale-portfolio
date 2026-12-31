@@ -5,7 +5,7 @@ const items = [
   [
     '01 / Business',
     'Building ventures with real-world value.',
-    'Building Kautions for fairer caution deposits and developing HAMLET, a request-to-book shortlet marketplace for Lagos.',
+    'Building Kautions for fairer caution deposits and operating HAMLET, a live shortlet marketplace connecting guests with verified Lagos stays.',
   ],
   [
     '02 / Technology',
