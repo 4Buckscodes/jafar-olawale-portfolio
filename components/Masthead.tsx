@@ -118,9 +118,9 @@ export function Masthead() {
               <motion.div
                 className="absolute inset-0"
                 style={{ y: personY }}
-                initial={{ opacity: 0 }}
-                animate={go({ opacity: 1 })}
-                transition={{ duration: 1.2, ease: EASE, delay: 0.5 }}
+                initial={{ opacity: 0, clipPath: 'inset(100% 0 0 0)', scale: 0.96 }}
+                animate={go({ opacity: 1, clipPath: 'inset(0% 0 0 0)', scale: 1 })}
+                transition={{ duration: 1.4, ease: EASE, delay: 0.55 }}
               >
                 <Image
                   src="/img/jafar-cutout.webp"
@@ -133,9 +133,14 @@ export function Masthead() {
               </motion.div>
             </div>
             {/* Magazine spine caption: runs up the left edge, clear of the figure. */}
-            <figcaption className="label absolute left-0 top-1 rotate-180 whitespace-nowrap opacity-60 [writing-mode:vertical-rl]">
+            <motion.figcaption
+              className="label absolute left-0 top-1 rotate-180 whitespace-nowrap opacity-60 [writing-mode:vertical-rl]"
+              initial={{ opacity: 0, y: -12 }}
+              animate={go({ opacity: 0.6, y: 0 })}
+              transition={{ duration: 0.9, ease: EASE, delay: 1.2 }}
+            >
               Fig. 001 — Jafar Olawale · Lagos
-            </figcaption>
+            </motion.figcaption>
           </motion.figure>
         </div>
 
