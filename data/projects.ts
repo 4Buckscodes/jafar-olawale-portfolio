@@ -242,18 +242,18 @@ export const projects: Project[] = [
     slug: 'hamlet',
     number: '02',
     name: 'HAMLET',
-    type: 'Property technology',
-    status: 'In development',
+    type: 'Shortlet marketplace',
+    status: 'Live',
     category: 'Ventures',
     summary:
-      'A request-to-book shortlet marketplace for Lagos: guests request dates, a partner accepts, and payment only opens for two hours once the stay is confirmed.',
+      'A live shortlet marketplace connecting guests with owners, property managers and authorised agents. Guests request dates, a host confirms, and payment opens for two hours once the stay is accepted — shortlets, with accountability.',
     tags: ['Marketplace', 'Bookings & payments', 'Real estate'],
     image: '/img/projects/hamlet.webp',
     imageAlt:
       'HAMLET search page — “Find your place to belong.” with Lagos area filters and two verified shortlet cards showing nightly prices.',
     stack: ['nextjs', 'react', 'typescript', 'supabase', 'postgresql', 'tailwindcss'],
     context:
-      'Shortlet discovery in Lagos is scattered across agents, chat threads and listings that may never have been checked. Guests are asked to pay before availability is confirmed, and addresses and arrival details are often shared before anyone has verified the home. HAMLET is being built the other way round: discover a verified shortlet, send a free request, let the partner accept the dates, and only then pay inside a two-hour window. The exact address stays private until the booking is paid.',
+      'Shortlet discovery in Lagos is scattered across agents, chat threads and listings that may never have been checked. Guests are asked to pay before availability is confirmed, and addresses and arrival details are often shared before anyone has verified the home. HAMLET works the other way round: discover a verified shortlet, send a free request, let the host confirm the dates, and only then pay inside a two-hour window. The exact address stays private until the booking is paid. A live marketplace, built and operated under Abundance Abodes.',
     work: [
       'Request-to-book flow: guests request dates, partners accept, and payment opens for a two-hour window',
       'Verified-only discovery through an approved listings view, with four checks before a stay goes live',
@@ -261,8 +261,8 @@ export const projects: Project[] = [
       'Partner workspace for owners, managers, operators and closing agents, with explicit booking allocations',
       'Admin and operational workflows for listings, bookings and payment reconciliation',
     ],
-    stage: 'Product in development',
-    next: 'Complete production readiness — live Paystack credentials and webhook verification, a broader set of approved Lagos listings, and legal, privacy and operations sign-off — before opening bookings.',
+    stage: 'Live and operationally progressing',
+    next: 'Grow verified Lagos inventory, onboard more property owners, managers and authorised agents, and scale the marketplace.',
     link: 'https://hamlet.rest',
     linkLabel: 'Visit HAMLET',
     caseStudy: {
@@ -293,7 +293,7 @@ export const projects: Project[] = [
       screens: {
         title: 'One request, four checks, one payment.',
         intro:
-          'Captured from the public HAMLET site: a live listing, the guest steps, the verification promise and the partner side. The listings shown are early Lagos inventory while the marketplace is still in development.',
+          'Captured from the live HAMLET marketplace: the guest booking flow, verified discovery, the four-pillar safety check and the partner workspace, with verified Lagos inventory on the platform.',
         items: [
           {
             src: '/img/projects/hamlet-stay.webp',
@@ -372,7 +372,7 @@ export const projects: Project[] = [
           },
         ],
       },
-      note: 'Honest limits: HAMLET is in development. The public site currently shows two early Lagos listings; the booking and payment path is built but not yet open for production. Launch waits on live Paystack credentials and webhook verification, a broader set of approved real listings, and legal, privacy and operations sign-off. The screens above show early inventory, not a marketplace running at scale.',
+      note: 'Honest limits: HAMLET is a live marketplace, still growing its verified Lagos inventory and onboarding more property owners, managers and authorised agents. The booking request and host-confirmation workflow is available; the marketplace is operationally progressing and not yet at scale.',
     },
   },
   {
